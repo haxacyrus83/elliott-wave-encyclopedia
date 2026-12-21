@@ -62,7 +62,7 @@ def screen_classical_correction(data: dict[str, Any]) -> dict[str, Any]:
 
     a_len = abs(da)
     b_retrace = abs(db) / a_len
-    b_beyond_origin = (B[1] - A[0]) * (1 if da > 0 else -1) > 0
+    b_beyond_origin = (B[1] - A[0]) * (1 if da > 0 else -1) < 0
     c_beyond_a_end = (C[1] - A[1]) * (1 if da > 0 else -1) > 0
     c_reaches_a_end = (C[1] - A[1]) * (1 if da > 0 else -1) >= 0
 
