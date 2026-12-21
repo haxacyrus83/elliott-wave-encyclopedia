@@ -132,3 +132,7 @@ NEoWave candidate: مدت A=10، B=4، C=12.
 - C: 05،37،53،69
 - D: 18،43،51،55–67،69
 - E: 19،23،24،30،32،57،70
+
+
+### کنترل نسخه‌دار مدت B در NEoWave
+طبق QOW 12 (2005)، B زیگزاگ نباید از هر دو A و C کوتاه‌تر باشد. طبق QOW 509 (2008)، B کامل در Flat و Zigzag نباید از A کوتاه‌تر باشد. در پروفایل متأخر شرط دوم نیز اعمال شود؛ B ناقص با مدت فعلی کمتر از A هنوز UNKNOWN است. مثال A=10، B=8، C=6: شرط نخست PASS و شرط دوم FAIL. این قاعده کلاسیک نیست. مرجع: [فصل 67](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) و https://www.neowave.com/qow/qow-archive-509.asp .
