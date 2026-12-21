@@ -29,6 +29,12 @@ class TestTriangleScreen(unittest.TestCase):
         self.assertEqual(r["geometry"],"UNCLASSIFIED_OR_BARRIER_GEOMETRY")
         self.assertEqual(r["status"],"UNKNOWN")
 
+
+    def test_shrinking_leg_lengths_without_both_boundaries_is_unknown(self):
+        r=screen_triangle({"pivots":[0,10,5,8,4,6],"subdivisions":["3"]*5})
+        self.assertEqual(r["geometry"],"UNCLASSIFIED_OR_BARRIER_GEOMETRY")
+        self.assertEqual(r["status"],"UNKNOWN")
+
     def test_requires_six_pivots(self):
         self.assertEqual(screen_triangle({"pivots":[0,1,0],"subdivisions":["3"]*5})["status"],"UNKNOWN")
 
