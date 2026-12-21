@@ -117,3 +117,8 @@ OHLC ترتیب High و Low را نشان نمی‌دهد. اگر یک کندل 
 `UNKNOWN`: کیفیت یا منبع کافی برای حکم موجود نیست.
 
 Data Quality Gate مستقل از اعتبار شمارش است؛ PASS شدن داده به معنی درست بودن شمارش نیست.
+
+
+## پیاده‌سازی اجرایی Data Quality Gate
+ابزار [tools/ohlcv_integrity_gate.py](<tools/ohlcv_integrity_gate.py>) کنترل‌های محلی و قطعی روی timestamp دارای timezone، ترتیب/تکرار زمان، مقادیر متناهی OHLC، سازگاری High/Low، حجم و gap با interval اعلام‌شده اجرا می‌کند. ورودی JSON از stdin است؛ اجرا: `python tools/ohlcv_integrity_gate.py < bars.json`؛ تست: `python -m unittest discover -s tests -v`.
+خروجی PASS فقط کنترل‌های داخلی را می‌گذراند؛ اصالت منبع، کامل بودن در برابر تقویم صرافی، corporate action، roll، session و ترتیب درون‌کندلی را اثبات نمی‌کند. این ابزار باید قبل از pivot segmentation اجرا شود و جایگزین provenance metadata نیست.
