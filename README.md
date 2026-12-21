@@ -23,6 +23,7 @@
 - **[ممیزی تصویری فصل ششم: منطق تایید پس از تشکیل، ضربه، اصلاح و مثلث](<61 - NEoWave Chapter 6 Post-Constructive Confirmation Audit.md>)**
 - **[ممیزی تصویری منطق پیش از ساخت و Position Indicators فصل سوم نیلی](<62 - NEoWave Chapter 3 Preconstructive and Position Indicators.md>)**
 - **[ممیزی تصویری فصل هشتم نیلی: X-wave، موج‌های مرکب و تفاوت امتداد با تقسیمات](<63 - NEoWave Chapter 8 Complex Waves Audit.md>)**
+- **[ممیزی تصویری فصل نهم نیلی: Time Rule و استثناهای ساختاری](<64 - NEoWave Chapter 9 Basic Extensions and Exception Logic.md>)**
 
 ## دامنه
 
