@@ -11,6 +11,15 @@ class TestQOW509(unittest.TestCase):
     def test_b_shorter_a_flags_other_family(self):
         self.assertEqual(qow509({"A_duration":10,"B_duration":7})["early_family_diagnostic"],"TRIANGLE_DIAMETRIC_OR_SYMMETRICAL_CANDIDATES")
 
+
+    def test_deep_b_shorter_time_preserves_larger_b_alternative(self):
+        r=qow509({"A_duration":10,"B_duration":7,"A_price_span":100,"B_price_span":70})
+        self.assertIn("smaller wave-a within a larger B",r["deep_B_shorter_time_note"])
+
+    def test_approximate_38_2_rule_not_given_fake_tolerance(self):
+        r=qow509({"A_duration":10,"B_duration":8,"A_price_span":100,"B_price_span":38.2})
+        self.assertIn("no universal numeric tolerance",r["38_2_percent_note"])
+
     def test_missing_duration_unknown(self):
         self.assertEqual(qow509({"A_duration":10})["status"],"UNKNOWN")
 
