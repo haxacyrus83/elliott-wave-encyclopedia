@@ -57,8 +57,10 @@ def screen_classical_correction(data: dict[str, Any]) -> dict[str, Any]:
     ]
     if not alternating or not contiguous:
         overall = "FAIL" if not alternating or not contiguous else "UNKNOWN"
-        return {"status":overall,"candidates":[],"common_checks":common,
-                "reason":"leg directions or boundaries are inconsistent"}
+        return {"status":overall,"candidates":[
+                    {"candidate":"ZIGZAG_5_3_5","status":overall,"checks":common},
+                    {"candidate":"FLAT_3_3_5","status":overall,"checks":common}],
+                "common_checks":common,"reason":"leg directions or boundaries are inconsistent"}
 
     a_len = abs(da)
     b_retrace = abs(db) / a_len
