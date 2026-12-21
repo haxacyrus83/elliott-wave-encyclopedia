@@ -67,3 +67,7 @@ https://www.neowave.com/neowave-rules-of-reverse-logic.asp
 
 ## ممیزی مستقیم فصل نهم، صفحات چاپی ۹-۱ تا ۹-۱۰
 قواعد Trendline Touchpoints، Time Rule (سه موج مجاور هم‌درجه نمی‌توانند همه هم‌زمان تقریباً هم‌مدت باشند)، Independent Rule، Simultaneous Occurrence، دو وجه Exception Rule، ضرورت حفظ Structure و انعطاف Progress Labels از اسکن مستقیم بررسی و در [64 - NEoWave Chapter 9 Basic Extensions and Exception Logic](<64 - NEoWave Chapter 9 Basic Extensions and Exception Logic.md>) بازنویسی شد. تلورانس عددی عمومی یا استثنای نامحدود از این صفحات استنتاج نشده است.
+
+
+## ممیزی مستقیم فصل یازدهم، صفحات چاپی ۱۱-۱ تا ۱۱-۳۱
+از تصویر نسخه اسکن‌شده، ساختار Progress Label پس از Structural Label، ضوابط ویژه Trending و Terminal، تقسیم Flat به B-Failure، C-Failure، Common، Double Failure، Elongated، Irregular، Irregular Failure و Running؛ نسبت‌های زیگزاگ مکتب نیلی؛ انواع مثلث Contracting/Expanding و Limiting/Non-Limiting؛ و نمونه‌های پیوند در اصلاح مرکب بررسی شدند. خلاصهٔ آموزشی مشروط و آزمون در [65 - NEoWave Chapter 11 Advanced Progress Labels Audit](<65 - NEoWave Chapter 11 Advanced Progress Labels Audit.md>) ثبت شد. این نتایج درباره چاپ ۱۹۹۰ است و بدون شاهد به گونه‌های متأخر نیلی یا الیوت کلاسیک تعمیم داده نمی‌شود.
