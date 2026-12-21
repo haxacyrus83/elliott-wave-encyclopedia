@@ -46,3 +46,12 @@ Bailey و همکاران، The Probability of Backtest Overfitting، Journal of 
 
 ## یادداشت روش‌شناختی
 منابع EWI و NEoWave نماینده دو دستگاه نظری جدا هستند. هیچ‌یک به تنهایی شاهد تجربی مستقل برای سودآوری یا دقت پیش‌بینی نظریه نیستند. پژوهش تجربی باید بر اساس فصل 23 و 75 و با داده خارج از نمونه انجام شود.
+
+- Glenn Neely، [QOW 8 — Neutral Triangle](https://www.neowave.com/qow/qow-archive-8.asp)، ۲۹ اوت ۲۰۰۵.
+- Glenn Neely، [QOW 12 — Zigzag B duration](https://www.neowave.com/qow/qow-archive-12.asp)، ۲۶ سپتامبر ۲۰۰۵.
+- Glenn Neely، [QOW 16 — Triangle categories and Reverse Alternation](https://www.neowave.com/qow/qow-archive-16.asp)، ۲۴ اکتبر ۲۰۰۵.
+- Glenn Neely، [QOW 24 — Triangle classification](https://www.neowave.com/qow/qow-archive-24.asp)، ۱۹ دسامبر ۲۰۰۵.
+- Glenn Neely، [QOW 98 — Early triangle diagnosis](https://www.neowave.com/qow/qow-archive-98.asp)، ۲۵ اکتبر ۲۰۰۶.
+- Glenn Neely، [QOW 120 — Triangle vs Diametric/Symmetrical](https://www.neowave.com/qow/qow-archive-120.asp)، ۱۳ دسامبر ۲۰۰۶.
+- Glenn Neely، [QOW 852 — Nested triangle variations](https://www.neowave.com/qow/qow-archive-852.asp)، ۲۱ اکتبر ۲۰۰۹.
+- Glenn Neely، [QOW 3730 — B can exceed A; triangle type by A/C/E](https://www.neowave.com/qow/qow-archive-3730.asp)، ۲۷ سپتامبر ۲۰۲۲.
