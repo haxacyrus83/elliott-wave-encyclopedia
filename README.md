@@ -18,6 +18,7 @@
 - [آزمون تخصصی](<25 - Expert Examination.md>) و [پاسخ‌ها](<26 - Examination Answers.md>)
 - [مرز اعتبار منابع و کارهای باقی‌مانده](<54 - Source Register and Curriculum Addendum.md>)
 - **[ممیزی تصویری فصل سوم کتاب نیلی: هفت قاعده بازگشت و تمام شناسه‌های شرط](<58 - NEoWave Chapter 3 Retracement Audit.md>)**
+- **[ممیزی تصویری فصل هفتم نیلی: Compaction و ساختار سطوح پیچیدگی](<59 - NEoWave Chapter 7 Compaction and Complexity Audit.md>)**
 
 ## دامنه
 
