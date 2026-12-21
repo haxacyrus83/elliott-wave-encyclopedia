@@ -142,9 +142,13 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
         checks.append(result("CLASSIC_IMPULSE_W4_NO_OVERLAP", "UNKNOWN", {}, "wave-1 boundary or wave-4 internal extreme unavailable"))
     else:
         overlap = w4_extreme < w1_boundary if direction == "up" else w4_extreme > w1_boundary
+        evidence = {"wave1_boundary": w1_boundary, "wave4_extreme": w4_extreme,
+                    "market_type": data.get("market_type", "unspecified")}
+        reason = "wave 4 entered wave 1 price territory" if overlap else "wave 4 did not enter wave 1 price territory"
+        if overlap and data.get("market_type") == "futures":
+            evidence["source_qualification"] = "EWI notes leveraged futures may produce short-term extremes not seen in cash markets; investigate intraday/daily context, but do not automatically waive the overlap rule."
         checks.append(result("CLASSIC_IMPULSE_W4_NO_OVERLAP", "FAIL" if overlap else "PASS",
-                             {"wave1_boundary": w1_boundary, "wave4_extreme": w4_extreme},
-                             "wave 4 entered wave 1 price territory" if overlap else "wave 4 did not enter wave 1 price territory"))
+                             evidence, reason))
 
     statuses = [c["status"] for c in checks] + [c["status"] for c in input_checks]
     overall = "FAIL" if "FAIL" in statuses else ("UNKNOWN" if "UNKNOWN" in statuses else "PASS")
