@@ -1,0 +1,65 @@
+import unittest
+from tools.classical_impulse_checks import evaluate_standard_impulse
+
+def valid_up():
+    return {
+        "direction": "up",
+        "price_scale": "linear",
+        "waves": [
+            {"start": 100, "end": 120, "low": 100, "high": 120},
+            {"start": 120, "end": 108, "low": 108, "high": 120},
+            {"start": 108, "end": 145, "low": 108, "high": 145},
+            {"start": 145, "end": 130, "low": 130, "high": 145},
+            {"start": 130, "end": 153, "low": 130, "high": 153}
+        ]
+    }
+
+class TestClassicalImpulseChecks(unittest.TestCase):
+    def test_valid_geometry(self):
+        self.assertEqual(evaluate_standard_impulse(valid_up())["status"], "PASS")
+
+    def test_wave_two_origin_violation(self):
+        d = valid_up()
+        d["waves"][1]["low"] = 99
+        self.assertEqual(evaluate_standard_impulse(d)["checks"][0]["status"], "FAIL")
+
+    def test_wave_three_not_beyond_wave_one(self):
+        d = valid_up()
+        d["waves"][2]["high"] = 119
+        self.assertEqual(evaluate_standard_impulse(d)["checks"][1]["status"], "FAIL")
+
+    def test_wave_three_shortest(self):
+        d = valid_up()
+        d["waves"][0].update(start=100, end=130, high=130, low=100)
+        d["waves"][1].update(start=130, end=115, high=130, low=115)
+        d["waves"][2].update(start=115, end=140, high=140, low=115)
+        d["waves"][3].update(start=140, end=135, high=140, low=135)
+        d["waves"][4].update(start=135, end=175, high=175, low=135)
+        self.assertEqual(evaluate_standard_impulse(d)["checks"][2]["status"], "FAIL")
+
+    def test_internal_wave_four_overlap(self):
+        d = valid_up()
+        d["waves"][3]["low"] = 118
+        self.assertEqual(evaluate_standard_impulse(d)["checks"][3]["status"], "FAIL")
+
+    def test_missing_internal_extreme_is_unknown(self):
+        d = valid_up()
+        del d["waves"][3]["low"]
+        self.assertEqual(evaluate_standard_impulse(d)["checks"][3]["status"], "UNKNOWN")
+
+    def test_downward_impulse_mirror(self):
+        d = {
+            "direction": "down",
+            "price_scale": "linear",
+            "waves": [
+                {"start": 200, "end": 180, "high": 200, "low": 180},
+                {"start": 180, "end": 192, "high": 192, "low": 180},
+                {"start": 192, "end": 155, "high": 192, "low": 155},
+                {"start": 155, "end": 170, "high": 170, "low": 155},
+                {"start": 170, "end": 147, "high": 170, "low": 147}
+            ]
+        }
+        self.assertEqual(evaluate_standard_impulse(d)["status"], "PASS")
+
+if __name__ == "__main__":
+    unittest.main()
