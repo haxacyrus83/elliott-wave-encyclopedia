@@ -223,7 +223,7 @@ A=150→140، B=140→153، C=153→137. B از مبدأ A عبور کرده و 
 
 
 ### کنترل نسخه‌دار مدت B در NEoWave
-طبق QOW 12 (2005)، B زیگزاگ نباید از هر دو A و C کوتاه‌تر باشد. طبق QOW 509 (2008)، B کامل در Flat و Zigzag نباید از A کوتاه‌تر باشد. در پروفایل متأخر شرط دوم نیز اعمال شود؛ B ناقص با مدت فعلی کمتر از A هنوز UNKNOWN است. مثال A=10، B=8، C=6: شرط نخست PASS و شرط دوم FAIL. این قاعده کلاسیک نیست. مرجع: [فصل 67](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) و https://www.neowave.com/qow/qow-archive-509.asp .
+طبق QOW 12 (2005)، در یک Zigzag کامل، B نباید از هر دو A و C کوتاه‌تر باشد؛ این آزمون به تکمیل C و زمان‌های معتبر هر سه شاخه نیاز دارد. QOW 509 (2008) قاعده متفاوتی برای غربال زودهنگام A/B دارد: اگر B کوتاه‌تر از A باشد، خانواده Triangle/Diametric/Symmetrical مطرح می‌شود؛ اگر B مساوی یا طولانی‌تر باشد، Flat/Zigzag هنوز ممکن‌اند. QOW 509 به تنهایی تشخیص نهایی نیست و در تحلیل زنده باید provisional بودن B ثبت شود. مثال کامل A=10، B=5، C=8: QOW12 زیگزاگ را رد می‌کند؛ مثال زودهنگام A=10 و B=8: QOW509 خانواده‌های غیر Flat/Zigzag را مطرح می‌کند، نه اینکه ساختار نهایی را اثبات کند. هیچ‌یک به کلاسیک تعمیم داده نمی‌شوند. مرجع: [فصل 67](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) و [QOW12](https://www.neowave.com/qow/qow-archive-12.asp)، [QOW509](https://www.neowave.com/qow/qow-archive-509.asp).
 
 
 ## قاعده تشخیصی QOW 509
