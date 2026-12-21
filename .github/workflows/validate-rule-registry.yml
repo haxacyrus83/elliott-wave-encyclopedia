@@ -6,6 +6,7 @@ on:
       - "rules/**"
       - "tools/validate_rule_registry.py"
       - ".github/workflows/validate-rule-registry.yml"
+  workflow_dispatch:
   pull_request:
     paths:
       - "rules/**"
