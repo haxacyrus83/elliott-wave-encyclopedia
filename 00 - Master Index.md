@@ -140,3 +140,6 @@
 
 - [گیت کیفیت و یکپارچگی داده OHLCV](<tools/ohlcv_integrity_gate.py>)
 - [آزمون‌های گیت داده](<tests/test_ohlcv_integrity_gate.py>)
+
+- [غربال‌های محدود NEoWave برای QOW 509، 78 و 32](<tools/neo_wave_source_diagnostics.py>)
+- [تست‌های تشخیصی NEoWave](<tests/test_neo_wave_source_diagnostics.py>)
