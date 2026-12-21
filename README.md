@@ -42,3 +42,6 @@
 - **[ممیزی تکمیلی NEoWave: Similarity & Balance، Supplemental Price/Time و حدود X-wave](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>)**
 
 - **[پروتکل نهایی ممیزی دانشنامه و آزمون پذیرش Agent](<68 - Final Encyclopedia Validation and Agent Acceptance Protocol.md>)**
+- **[دستور زبان یکپارچه ساختارها و ماتریس تشخیص افتراقی](<69 - Integrated Pattern Grammar and Diagnostic Matrix.md>)**
+- **[معماری استدلال و موتور تحلیل Agent استاد الیوت](<70 - Master Elliott Agent Reasoning Architecture.md>)**
+- **[بانک آزمون مرجع و مجموعه‌داده مصنوعی ارزیابی Agent](<71 - Master Agent Benchmark and Test Bank.md>)**
