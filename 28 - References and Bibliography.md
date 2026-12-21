@@ -32,6 +32,7 @@ Bailey و همکاران، The Probability of Backtest Overfitting، Journal of 
 - Elliott Wave International، [Alternation](https://www.elliottwave.com/waveopedia/alternation/): تناوب به عنوان guideline و نمونه‌های آن در Impulse و اصلاح.
 
 ## منابع اولیه NEoWave — پرسش‌های رسمی هفته
+- Glenn Neely، [QOW 5 — Symmetrical formation](https://www.neowave.com/qow/qow-archive-5.asp)، ۸ اوت ۲۰۰۵: نه شاخه A-I بدون X؛ الگوی متأخر و خارج از کتاب ۱۹۹۰.
 - Glenn Neely، [QOW 3 — Diametric](https://www.neowave.com/qow/qow-archive-3.asp)، ۲۵ ژوئیه ۲۰۰۵: هفت شاخه A-G بدون X و تاریخ کشف پس از انتشار کتاب ۱۹۹۰.
 - Glenn Neely، [QOW 22 — Wave-5 confirmation](https://www.neowave.com/qow/qow-archive-22.asp)، ۵ دسامبر ۲۰۰۵: دو مرحله تایید پس از الگو و محدودیت زمانی خط ۲-۴/بازپس‌گیری.
 - Glenn Neely، [QOW 32 — Similarity and Balance](https://www.neowave.com/qow/qow-archive-32.asp)، ۱۳ فوریه ۲۰۰۶: افزودن Complexity به Price و Time پس از کتاب ۱۹۹۰.
