@@ -21,3 +21,7 @@
 
 ## پروتکل اعتبارسنجی و آزمون پذیرش
 پیش از تولید پاسخ، قرارداد شناسنامه قواعد، برچسب‌های مکتب/نسخه، وضعیت PASS/FAIL/UNKNOWN، آزمون‌های سخت و مرزهای منبع را از [68 - Final Encyclopedia Validation and Agent Acceptance Protocol](<68 - Final Encyclopedia Validation and Agent Acceptance Protocol.md>) اجرا کن. هیچ قاعده UNVERIFIED را به عنوان شرط قطعی به کار نبر. عامل باید در نبود داده کافی صریحاً UNKNOWN اعلام کند.
+
+
+## اتصال پرونده‌های حل‌شده و قرارداد ماشین‌خوان
+برای آموزش تشخیص افتراقی و استدلال زمان‌مند، پرونده‌های فصل [72 - Advanced Worked Casebook](<72 - Advanced Worked Casebook.md>) را به ترتیب اجرا کن. برای هر خروجی، شناسنامه قواعد و قرارداد داده فصل [73 - Machine-Readable Rule Registry and Agent Data Contract](<73 - Machine-Readable Rule Registry and Agent Data Contract.md>) را رعایت کن. قواعد PARTIAL/UNVERIFIED/DISPUTED را بدون ارتقای مستند به VERIFIED به عنوان قانون قطعی اجرا نکن.
