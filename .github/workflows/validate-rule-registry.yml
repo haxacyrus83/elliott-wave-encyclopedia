@@ -6,6 +6,7 @@ on:
       - "rules/**"
       - "tools/**"
       - "tests/**"
+      - "tools/**"
       - ".github/workflows/validate-rule-registry.yml"
   pull_request:
     paths:
