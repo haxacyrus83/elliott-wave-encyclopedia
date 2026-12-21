@@ -13,7 +13,7 @@ class TestTriangleScreen(unittest.TestCase):
         self.assertEqual(r["geometry"],"EXPANDING_GEOMETRY")
 
     def test_non_alternating_fails(self):
-        r=screen_triangle({"pivots":[0,10,2,12,4,14],"subdivisions":["3"]*5})
+        r=screen_triangle({"pivots":[0,10,12,8,4,6],"subdivisions":["3"]*5})
         self.assertEqual(r["status"],"FAIL")
 
     def test_wrong_subdivision_fails(self):
