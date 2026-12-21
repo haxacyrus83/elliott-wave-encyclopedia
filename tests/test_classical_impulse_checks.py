@@ -109,5 +109,14 @@ class TestClassicalImpulseChecks(unittest.TestCase):
         d["waves"][0]["start"]=0
         self.assertEqual(evaluate_standard_impulse(d)["checks"][2]["status"],"UNKNOWN")
 
+
+    def test_futures_overlap_keeps_failure_and_adds_source_caveat(self):
+        d=valid_up()
+        d["market_type"]="futures"
+        d["waves"][3]["low"]=118
+        check=evaluate_standard_impulse(d)["checks"][3]
+        self.assertEqual(check["status"],"FAIL")
+        self.assertIn("leveraged futures",check["evidence"]["source_qualification"])
+
 if __name__ == "__main__":
     unittest.main()
