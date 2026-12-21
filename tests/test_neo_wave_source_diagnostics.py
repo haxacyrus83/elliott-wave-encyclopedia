@@ -1,5 +1,5 @@
 import unittest
-from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical
+from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical, qow12_zigzag_b_duration, qow24_triangle, qow852_nested_triangle
 
 class TestQOW509(unittest.TestCase):
     def test_b_equal_a_keeps_flat_zigzag_possible(self):
@@ -81,5 +81,42 @@ class TestRareNEoWaveFamilies(unittest.TestCase):
     def test_wrong_rare_pattern_leg_count_fails(self):
         segs=[{"price_span":10,"duration":10,"monowave_count":3} for _ in range(8)]
         self.assertEqual(qow5_symmetrical({"segments":segs,"has_x_wave":False})["status"],"FAIL")
+
+
+class TestNEoWaveTriangleRules(unittest.TestCase):
+    def test_qow12_b_shorter_than_both_rejects_zigzag(self):
+        self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":5,"C_duration":8})["status"],"FAIL")
+
+    def test_qow12_b_not_shorter_than_both_does_not_reject(self):
+        self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":8,"C_duration":8})["status"],"PASS")
+
+    def test_qow12_missing_time_unknown(self):
+        self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":5})["status"],"UNKNOWN")
+
+    def test_qow24_contracting_type_uses_a(self):
+        r=qow24_triangle({"A_price_span":100,"C_price_span":62,"E_price_span":45,"B_price_span":30,"D_price_span":20})
+        self.assertEqual(r["family_candidate"],"CONTRACTING")
+        self.assertEqual(r["alternation_candidate"],"STANDARD")
+
+    def test_qow24_neutral_type_uses_c(self):
+        r=qow24_triangle({"A_price_span":60,"C_price_span":100,"E_price_span":65})
+        self.assertEqual(r["family_candidate"],"NEUTRAL")
+
+    def test_qow24_expanding_type_uses_e_even_if_b_large(self):
+        r=qow24_triangle({"A_price_span":40,"C_price_span":70,"E_price_span":100,"B_price_span":200,"D_price_span":50})
+        self.assertEqual(r["family_candidate"],"EXPANDING")
+        self.assertEqual(r["alternation_candidate"],"REVERSE")
+
+    def test_qow24_tied_largest_unknown(self):
+        self.assertEqual(qow24_triangle({"A_price_span":10,"C_price_span":10,"E_price_span":5})["status"],"UNKNOWN")
+
+    def test_qow852_neutral_parent_c_accepts_expanding_child(self):
+        self.assertEqual(qow852_nested_triangle({"parent_type":"NEUTRAL","child_position":"C","child_type":"EXPANDING"})["status"],"PASS")
+
+    def test_qow852_contracting_parent_e_rejects_expanding_child(self):
+        self.assertEqual(qow852_nested_triangle({"parent_type":"CONTRACTING","child_position":"E","child_type":"EXPANDING"})["status"],"FAIL")
+
+    def test_qow852_unspecified_parent_position_unknown(self):
+        self.assertEqual(qow852_nested_triangle({"parent_type":"EXPANDING","child_position":"C","child_type":"NEUTRAL"})["status"],"UNKNOWN")
 
 if __name__=="__main__": unittest.main()
