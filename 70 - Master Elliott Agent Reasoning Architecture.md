@@ -261,3 +261,6 @@ Scenario Manager باید خروجی را به دو لایه تقسیم کند: 
 از غربال QOW12 برای شرط زمانی B در Zigzag، QOW24 برای نوع A/C/E و Standard/Reverse Alternation و QOW852 برای nested-triangle table استفاده کن. هر خروجی باید QOW/نسخه داشته باشد؛ نوع مثلث را از B/D تعیین نکن.
 
 QOW16 را فقط پس از تعیین family از A/C/E اجرا کن؛ B/D صرفاً variation را مشخص می‌کند.
+
+
+در تشخیص زودهنگام NEoWave، QOW98 را به عنوان پالایش QOW509 اعمال کن: B عمیق (≥61.8% A) و کوتاه‌تر از A، Flat/Zigzag/Triangle را از همان سناریوی اولیه کنار می‌گذارد؛ Diametric/Symmetrical یا wave-a از B بزرگ‌تر را بررسی کن. این فیلتر ساختار نهایی را اثبات نمی‌کند.
