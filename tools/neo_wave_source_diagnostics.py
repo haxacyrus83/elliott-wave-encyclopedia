@@ -125,6 +125,8 @@ def qow5_symmetrical(data: dict[str,Any]) -> dict[str,Any]:
 
 def qow12_zigzag_b_duration(data: dict[str,Any]) -> dict[str,Any]:
     a=positive(data.get("A_duration")); b=positive(data.get("B_duration")); cc=positive(data.get("C_duration"))
+    if data.get("C_complete") is not True:
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_ZIGZAG_B_DURATION_QOW12","reason":"completed C-wave is required before applying the full A/B/C duration comparison"}
     if None in (a,b,cc):
         return {"status":"UNKNOWN","rule_id":"NEOWAVE_ZIGZAG_B_DURATION_QOW12","reason":"completed positive A/B/C durations required"}
     invalid=b<a and b<cc
