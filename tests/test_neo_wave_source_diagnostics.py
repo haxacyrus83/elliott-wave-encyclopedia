@@ -26,7 +26,7 @@ class TestQOW509(unittest.TestCase):
 
 class TestSimilarity(unittest.TestCase):
     def test_qow78_price_only_passes(self):
-        d={"group_1":{"price_span":40,"duration":5,"monowave_count":2},
+        d={"group_1":{"price_span":40,"duration":5,"monowave_count":3},
            "group_2":{"price_span":100,"duration":30,"monowave_count":8}}
         r=qow78_32(d)
         self.assertEqual(r["qow78_price_or_time_candidate"],"PASS")
