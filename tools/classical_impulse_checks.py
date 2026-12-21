@@ -38,6 +38,53 @@ def _length(wave: dict[str, Any], scale: str) -> float | None:
         return abs(math.log(end) - math.log(start))
     return None
 
+def _validate_wave_sequence(waves: list[dict[str, Any]], direction: str) -> list[dict[str, Any]]:
+    checks = []
+    endpoints = []
+    signs = []
+    for i, wave in enumerate(waves):
+        start, end = _num(wave, "start"), _num(wave, "end")
+        high, low = _num(wave, "high"), _num(wave, "low")
+        if None in (start, end, high, low):
+            checks.append(result(f"INPUT_WAVE_{i+1}_OHLC", "UNKNOWN", {}, "start/end/high/low incomplete"))
+            endpoints.append((start, end))
+            signs.append(None)
+            continue
+        if high < max(start, end) or low > min(start, end) or high < low:
+            checks.append(result(f"INPUT_WAVE_{i+1}_OHLC", "FAIL",
+                                 {"start": start, "end": end, "high": high, "low": low},
+                                 "wave extremes are inconsistent with endpoints"))
+        else:
+            checks.append(result(f"INPUT_WAVE_{i+1}_OHLC", "PASS",
+                                 {"start": start, "end": end, "high": high, "low": low},
+                                 "wave extremes contain both endpoints"))
+        endpoints.append((start, end))
+        signs.append(1 if end > start else (-1 if end < start else 0))
+
+    for i in range(4):
+        left_end, right_start = endpoints[i][1], endpoints[i+1][0]
+        if left_end is None or right_start is None:
+            status, reason = "UNKNOWN", "adjacent wave endpoint unavailable"
+        elif not math.isclose(left_end, right_start, rel_tol=1e-9, abs_tol=1e-9):
+            status, reason = "FAIL", "adjacent waves are not price-contiguous"
+        else:
+            status, reason = "PASS", "adjacent wave endpoints are contiguous"
+        checks.append(result(f"INPUT_CONTINUITY_{i+1}_{i+2}", status,
+                             {"left_end": left_end, "right_start": right_start}, reason))
+
+    expected_first = 1 if direction == "up" else -1
+    for i, sign in enumerate(signs):
+        expected = expected_first if i % 2 == 0 else -expected_first
+        if sign is None or sign == 0:
+            status, reason = "UNKNOWN", "wave direction unavailable or zero-length"
+        elif sign != expected:
+            status, reason = "FAIL", "wave direction does not alternate in the proposed impulse"
+        else:
+            status, reason = "PASS", "wave direction matches alternating impulse sequence"
+        checks.append(result(f"INPUT_DIRECTION_WAVE_{i+1}", status,
+                             {"observed_sign": sign, "expected_sign": expected}, reason))
+    return checks
+
 def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
     direction = data.get("direction")
     scale = data.get("price_scale", "linear")
@@ -47,6 +94,7 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(waves, list) or len(waves) != 5 or any(not isinstance(w, dict) for w in waves):
         return {"status": "UNKNOWN", "checks": [], "reason": "exactly five wave objects are required"}
     w1, w2, w3, w4, w5 = waves
+    input_checks = _validate_wave_sequence(waves, direction)
     checks = []
 
     # Wave 2 may not pass the origin of wave 1.
@@ -93,11 +141,12 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
                              {"wave1_boundary": w1_boundary, "wave4_extreme": w4_extreme},
                              "wave 4 entered wave 1 price territory" if overlap else "wave 4 did not enter wave 1 price territory"))
 
-    statuses = [c["status"] for c in checks]
+    statuses = [c["status"] for c in checks] + [c["status"] for c in input_checks]
     overall = "FAIL" if "FAIL" in statuses else ("UNKNOWN" if "UNKNOWN" in statuses else "PASS")
     return {
         "status": overall,
         "interpretation": "PASS means only these four geometric checks pass; subwave grammar, parent position, degree, data quality and source-profile checks remain separate.",
+        "input_checks": input_checks,
         "checks": checks
     }
 
