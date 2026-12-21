@@ -3,7 +3,7 @@
 
 ## نقطه شروع
 - **[دانشنامه پیوسته فارسی](<Elliott Wave Encyclopedia FA.md>)** — مبانی، ساختارهای کلاسیک، اندازه‌گیری، روش شمارش، استدلال و پیوست یکپارچه NEoWave.
-- **[فهرست کل ۷۷ فصل و سیلابس دانشگاهی](<00 - Master Index.md>)** — مسیر مطالعه و پیش‌نیازها.
+- **[فهرست کل ۷۸ فصل و سیلابس دانشگاهی](<00 - Master Index.md>)** — مسیر مطالعه و پیش‌نیازها.
 - **[چارچوب صلاحیت و استاندارد دانشگاهی Agent](<57 - Academic Quality and Agent Competency Framework.md>)**
 - **[پرامپت سیستم Agent استاد الیوت](<76 - Master Elliott Agent System Prompt FA.md>)**
 
