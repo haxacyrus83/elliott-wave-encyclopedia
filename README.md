@@ -22,6 +22,7 @@
 - **[ممیزی تصویری فصل دهم نیلی: جدول ۱۹ نوع Power Ratings و استثناها](<60 - NEoWave Chapter 10 Power Ratings Audit.md>)**
 - **[ممیزی تصویری فصل ششم: منطق تایید پس از تشکیل، ضربه، اصلاح و مثلث](<61 - NEoWave Chapter 6 Post-Constructive Confirmation Audit.md>)**
 - **[ممیزی تصویری منطق پیش از ساخت و Position Indicators فصل سوم نیلی](<62 - NEoWave Chapter 3 Preconstructive and Position Indicators.md>)**
+- **[ممیزی تصویری فصل هشتم نیلی: X-wave، موج‌های مرکب و تفاوت امتداد با تقسیمات](<63 - NEoWave Chapter 8 Complex Waves Audit.md>)**
 
 ## دامنه
 
