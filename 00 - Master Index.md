@@ -83,6 +83,9 @@
 - [28 - References and Bibliography](<28 - References and Bibliography.md>)
 - [54 - Source Register and Curriculum Addendum](<54 - Source Register and Curriculum Addendum.md>)
 - [29 - Agent Knowledge Guide](<29 - Agent Knowledge Guide.md>)
+- [69 - Integrated Pattern Grammar and Diagnostic Matrix](<69 - Integrated Pattern Grammar and Diagnostic Matrix.md>)
+- [70 - Master Elliott Agent Reasoning Architecture](<70 - Master Elliott Agent Reasoning Architecture.md>)
+- [71 - Master Agent Benchmark and Test Bank](<71 - Master Agent Benchmark and Test Bank.md>)
 - [57 - Academic Quality and Agent Competency Framework](<57 - Academic Quality and Agent Competency Framework.md>)
 
 ### پیوست اختیاری و خارج از برنامه فعلی
@@ -108,4 +111,4 @@
 ## کنترل تعارض
 فصل 49 مرجع سازمان‌دهی قواعد است. فصل‌های 51،55،56 قواعد خاص NEoWave را جدا از کلاسیک ارائه می‌کنند. در فصل 41، روش کانال 1-3 پس از سوم و روش 2-4 پس از چهارم باید از هم تفکیک شوند؛ فصل 10 نیز مطالعه شود. اختلاف منابع نیازمند تطبیق متن اصلی است.
 ## وضعیت علمی
-۶۷ سند آموزشی به‌علاوه فایل README در مخزن منتشر شده است. منابع عمومی و دانش آموزشی در کنار هم قرار دارند؛ تطبیق کامل کتاب‌های اصلی و همه قواعد NEoWave هنوز تایید نشده است. فصل 34 مطالعه موردی گذشته است و در برنامه نظری فعلی الزامی نیست. آزمون عملی و اجرای Agent خارج از دامنه فعلی‌اند. تعداد سند معیار تسلط نیست.
+۷۰ سند آموزشی به‌علاوه فایل‌های نمایه و README در مخزن منتشر شده است. اسناد ۶۹ تا ۷۱ دستور زبان یکپارچه ساختارها، معماری استدلال Agent و بانک آزمون پذیرش را اضافه می‌کنند. منابع عمومی و دانش آموزشی در کنار هم قرار دارند؛ تطبیق کامل کتاب‌های اصلی و همه قواعد NEoWave هنوز تایید نشده است. فصل 34 مطالعه موردی گذشته است و در برنامه نظری فعلی الزامی نیست. آزمون عملی و اجرای Agent خارج از دامنه فعلی‌اند. تعداد سند معیار تسلط نیست.
