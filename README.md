@@ -14,6 +14,7 @@
 - **[دانشنامه یکپارچه و بخش پیشرفته برای آموزش Agent](<Elliott Wave Encyclopedia FA.md>)**
 - [قواعد ساختاری برای آموزش عامل](<20 - Machine Readable Wave Rules.md>)
 - [دستورنامه آموزش متخصص الیوت](<29 - Agent Knowledge Guide.md>)
+- **[چارچوب دانشگاهی یکپارچه و ارزیابی صلاحیت Agent](<57 - Academic Quality and Agent Competency Framework.md>)**
 - [آزمون تخصصی](<25 - Expert Examination.md>) و [پاسخ‌ها](<26 - Examination Answers.md>)
 - [مرز اعتبار منابع و کارهای باقی‌مانده](<54 - Source Register and Curriculum Addendum.md>)
 
