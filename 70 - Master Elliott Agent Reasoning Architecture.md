@@ -255,3 +255,7 @@ Scenario Manager باید خروجی را به دو لایه تقسیم کند: 
 
 ## طبقه‌بندی پیشرفته مثلث NEoWave
 از فصل [77 - NEoWave Triangle Taxonomy](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>) استفاده کن. نوع با A/C/E تعیین می‌شود، B/D برای Standard/Reverse Alternation و کانال است. Neutral و قوانین nesting را فقط در پروفایل پس از ۱۹۹۰ فعال کن.
+
+
+## ابزارهای مثلث NEoWave
+از غربال QOW12 برای شرط زمانی B در Zigzag، QOW24 برای نوع A/C/E و Standard/Reverse Alternation و QOW852 برای nested-triangle table استفاده کن. هر خروجی باید QOW/نسخه داشته باشد؛ نوع مثلث را از B/D تعیین نکن.
