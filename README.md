@@ -68,15 +68,15 @@
 
 - [غربال‌گر نامزدهای اصلاحی کلاسیک](<tools/classical_correction_screen.py>) و [۱۰ تست واحد](<tests/test_classical_correction_screen.py>)
 
-- [غربال‌گر هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) و [۸ تست واحد](<tests/test_classical_triangle_screen.py>)
+- [غربال‌گر هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) و [۱۱ تست واحد](<tests/test_classical_triangle_screen.py>)
 
 - [گیت یکپارچگی OHLCV](<tools/ohlcv_integrity_gate.py>) و [۱۱ تست واحد](<tests/test_ohlcv_integrity_gate.py>)
 
 
 ## پوشش آزمون خودکار
-GitHub Actions run 23: JSON Schema، رجیستری قواعد و ۷۳ تست واحد پایتون موفق. این پوشش، اعتبار محتوایی کامل همه قواعد یا تایید تجربی نظریه را ادعا نمی‌کند؛ برای مرزهای ممیزی به فصل 68 مراجعه شود.
+GitHub Actions run 39: اعتبارسنجی JSON Schema، metadata رجیستری و ۷۳ تست واحد پایتون موفق. این پوشش، اعتبار محتوایی کامل همه قواعد یا تایید تجربی نظریه را ادعا نمی‌کند؛ برای مرزهای ممیزی به فصل 68 مراجعه شود.
 
-- [غربال‌های منبع‌محور NEoWave (QOW 509/78/32)](<tools/neo_wave_source_diagnostics.py>) و [۱۰ تست واحد](<tests/test_neo_wave_source_diagnostics.py>)
+- [غربال‌های منبع‌محور NEoWave (QOW 509/78/32)](<tools/neo_wave_source_diagnostics.py>) و [۳۱ تست واحد](<tests/test_neo_wave_source_diagnostics.py>)
 
 - [غربال ساختاری Diametric و Symmetrical (QOW 3/5)](<tools/neo_wave_source_diagnostics.py>)؛ شباهت بدون آستانه منبعی به صورت نامعین باقی می‌ماند.
 
@@ -84,8 +84,8 @@ GitHub Actions run 23: JSON Schema، رجیستری قواعد و ۷۳ تست و
 
 - ابزار NEoWave اکنون غربال‌های QOW12، QOW24 و QOW852 را نیز پوشش می‌دهد؛ محدودیت‌ها در فصل 77 و فصل 51 مستند شده‌اند.
 
-رجیستری ماشینی: ۱۴ قاعده؛ آخرین CI ثبت‌شده: ۶۹ تست واحد موفق. وضعیت قواعد منبع‌محور همچنان PARTIAL است مگر جایی که ممیزی مستقیم کامل ثبت شده باشد.
+
 
 ابزار NEoWave شامل حالت `QOW16_ALTERNATION` برای Standard/Reverse Alternation مثلث است.
 
-رجیستری فعلی ۱۵ قاعده دارد؛ CI run 39، شامل Schema، metadata و ۷۳ تست واحد، موفق است. وضعیت ممیزی منبعی هر قاعده در رجیستری جداگانه مشخص شده است.
+رجیستری فعلی ۱۵ قاعده دارد؛ CI run 39، شامل Schema، metadata و ۷۳ تست واحد، موفق است. ۷۷ فصل شماره‌دار و یک دانشنامه پیوسته در کنار هم نگهداری می‌شوند. وضعیت ممیزی منبعی هر قاعده در رجیستری جداگانه مشخص شده است.
