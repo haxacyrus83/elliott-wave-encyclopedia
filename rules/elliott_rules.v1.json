@@ -90,10 +90,11 @@
       "predicate": "wave_4_must_not_enter_wave_1_price_territory",
       "measurement": "Use actual internal extremes, not close-only values.",
       "exceptions": [
-        "Diagonal is a distinct pattern family and must be tested separately."
+        "Diagonal is a distinct pattern family and must be tested separately.",
+        "EWI notes that short-term price extremes in leveraged futures may create apparent overlaps not seen in cash markets; investigate the instrument/timeframe and do not silently waive the rule."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
+      "source_locator": "Frost and Prechter, Elliott Wave Principle (edition/page to pin); Elliott Wave International Waveopedia, Impulse: https://www.elliottwave.com/waveopedia/impulse/",
       "tests": {
         "positive": "W4 remains outside W1 territory",
         "negative": "W4 enters W1 territory",
