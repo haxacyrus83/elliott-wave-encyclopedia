@@ -213,3 +213,7 @@ tests:
 
 ## ۱۴) آزمون پذیرش Data Quality Gate
 فصل 74 اکنون ابزار [tools/ohlcv_integrity_gate.py](<tools/ohlcv_integrity_gate.py>) دارد. پذیرش باید شامل OHLC نامعتبر، timestamp تکراری/نامرتب/بدون timezone، حجم مفقود/منفی، gap و سری خالی باشد. این تست‌ها تنها invariantهای محلی را پوشش می‌دهند و provenance، تقویم بازار، roll، corporate action یا ترتیب High/Low در کندل را تایید نمی‌کنند.
+
+
+## ۱۵) وضعیت اجرای آزمون‌های ماشینی — ۲۱ دسامبر ۲۰۲۶
+GitHub Actions run 23، commit `8ad3245290a0fa5bba0296905f75d9f104811678`، با نتیجه success کامل شد. JSON Schema و رجیستری اجرا شدند و مجموعه تست پایتون **۴۲ تست** را با نتیجه OK گذراند: ۱۰ Impulse، ۱۰ Correction، ۱۱ Triangle و ۱۱ OHLCV Integrity. این نتیجه فقط اجرای موفق کنترل‌های پیاده‌سازی‌شده را ثابت می‌کند؛ ممیزی همه گزاره‌های نظری، تطبیق صفحه‌به‌صفحه منابع و آزمون زنده Agent را جایگزین نمی‌کند.
