@@ -35,3 +35,7 @@
 پیش از هر شمارش، از [74 - Market Data Engineering and Integrity Protocol](<74 - Market Data Engineering and Integrity Protocol.md>) برای هویت ابزار، کیفیت OHLC، timezone، تعدیلات، pivot latency و وضعیت UNKNOWN استفاده کن. داده PASS به معنی شمارش درست نیست.
 برای هر ادعای عملکرد یا احتمال، [75 - Empirical Validation and Probability Calibration](<75 - Empirical Validation and Probability Calibration.md>) را رعایت کن. احتمال عددی بدون تعریف رویداد، افق، مجموعه کالیبراسیون مستقل و آزمون reliability ممنوع است.
 رجیستری را با [JSON Schema](<rules/elliott_rules.schema.json>) و [اعتبارسنج Python](<tools/validate_rule_registry.py>) بررسی کن؛ اعتبار ساختاری را با صحت علمی قاعده اشتباه نگیر.
+
+
+## استفاده از ارزیاب اجرایی محدود
+برای چهار قاعده هندسی Impulse کلاسیک می‌توان از [tools/classical_impulse_checks.py](<tools/classical_impulse_checks.py>) استفاده کرد. این ماژول فقط پس از segmentation و تامین افراط‌های واقعی معتبر است؛ PASS به معنی تایید کامل ساختار یا تحلیل بازار نیست. تست‌های [tests/test_classical_impulse_checks.py](<tests/test_classical_impulse_checks.py>) باید پیش از تغییر کد اجرا شوند.
