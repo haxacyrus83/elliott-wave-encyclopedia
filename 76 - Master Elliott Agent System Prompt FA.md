@@ -192,3 +192,7 @@ Primary صرفاً بهترین سناریوی فعلی است، نه حقیقت
 
 ## ابزار غربال اصلاحات کلاسیک
 پس از تعیین مستقل مرز A/B/C و برچسب زیرتقسیم، از [tools/classical_correction_screen.py](<tools/classical_correction_screen.py>) فقط به عنوان غربال نامزد Zigzag/Flat استفاده کن. هر PASS صرفاً سازگاری ورودی با شروط محدود را می‌گوید؛ ساختار داخلی، درجه و جایگاه والد باید مستقل ممیزی شوند. تست‌ها: [tests/test_classical_correction_screen.py](<tests/test_classical_correction_screen.py>).
+
+
+## غربال مثلث
+ابزار [tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) تنها بررسی اولیه هندسه پنج‌ضلعی و برچسب‌های تقسیمات ورودی است. در حالت Barrier/نامشخص، UNKNOWN بده؛ ابزار جایگزین تشخیص کامل مثلث، جایگاه یا تأیید پس از الگو نیست.
