@@ -55,3 +55,6 @@ Bailey و همکاران، The Probability of Backtest Overfitting، Journal of 
 - Glenn Neely، [QOW 120 — Triangle vs Diametric/Symmetrical](https://www.neowave.com/qow/qow-archive-120.asp)، ۱۳ دسامبر ۲۰۰۶.
 - Glenn Neely، [QOW 852 — Nested triangle variations](https://www.neowave.com/qow/qow-archive-852.asp)، ۲۱ اکتبر ۲۰۰۹.
 - Glenn Neely، [QOW 3730 — B can exceed A; triangle type by A/C/E](https://www.neowave.com/qow/qow-archive-3730.asp)، ۲۷ سپتامبر ۲۰۲۲.
+
+- Glenn Neely، [QOW 852 — Nested triangle variations](https://www.neowave.com/qow/qow-archive-852.asp)، ۲۱ اکتبر ۲۰۰۹.
+- Glenn Neely، [QOW 3730 — B can exceed A; triangle type by A/C/E](https://www.neowave.com/qow/qow-archive-3730.asp)، ۲۷ سپتامبر ۲۰۲۲.
