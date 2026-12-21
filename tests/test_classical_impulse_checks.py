@@ -77,5 +77,37 @@ class TestClassicalImpulseChecks(unittest.TestCase):
         }
         self.assertEqual(evaluate_standard_impulse(d)["status"], "PASS")
 
+
+    def test_wave_three_shortest_uses_percentage_by_default(self):
+        d = {
+            "direction":"up","waves":[
+                {"start":100,"end":120,"low":100,"high":120},
+                {"start":120,"end":50,"low":50,"high":120},
+                {"start":50,"end":68,"low":50,"high":68},
+                {"start":68,"end":40,"low":40,"high":68},
+                {"start":40,"end":60,"low":40,"high":60}
+            ]
+        }
+        check=evaluate_standard_impulse(d)["checks"][2]
+        self.assertEqual(check["status"],"PASS")
+        self.assertEqual(check["evidence"]["measurement"],"percentage")
+
+    def test_linear_measurement_can_differ_from_percentage(self):
+        d = {
+            "direction":"up","wave3_measurement":"linear","waves":[
+                {"start":100,"end":120,"low":100,"high":120},
+                {"start":120,"end":50,"low":50,"high":120},
+                {"start":50,"end":68,"low":50,"high":68},
+                {"start":68,"end":40,"low":40,"high":68},
+                {"start":40,"end":60,"low":40,"high":60}
+            ]
+        }
+        self.assertEqual(evaluate_standard_impulse(d)["checks"][2]["status"],"FAIL")
+
+    def test_percentage_measurement_requires_positive_start(self):
+        d=valid_up()
+        d["waves"][0]["start"]=0
+        self.assertEqual(evaluate_standard_impulse(d)["checks"][2]["status"],"UNKNOWN")
+
 if __name__ == "__main__":
     unittest.main()
