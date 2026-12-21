@@ -208,3 +208,7 @@ Primary صرفاً بهترین سناریوی فعلی است، نه حقیقت
 
 ## قواعد منبع‌محور NEoWave قابل غربال
 از [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) فقط برای QOW509 و QOW78/32 استفاده کن. هر نتیجه را به شماره QOW، مقدار ورودی و محدودیت آن متصل کن. هرگز نتیجه QOW را به کلاسیک تعمیم نده و غربال اولیه را تایید ساختاری ننام.
+
+
+## Diametric و Symmetrical
+در NEoWave متأخر، Diametric هفت شاخه A-G بدون X و Symmetrical نه شاخه A-I بدون X دارد. این ساختارها در کتاب ۱۹۹۰ نیستند. از ابزار QOW3/QOW5 فقط برای تعداد شاخه و محاسبه نسبت‌های توصیفی استفاده کن؛ similarity بدون تلورانس منبعی باید `UNQUANTIFIED_REVIEW_REQUIRED` بماند.
