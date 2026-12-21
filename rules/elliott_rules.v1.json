@@ -241,28 +241,28 @@
       }
     },
     {
-      "rule_id": "NEOWAVE_FLAT_ZIGZAG_B_DURATION_QOW509",
-      "school": "NEOWAVE",
-      "source_profile": "LATER_NEOWAVE_QOW_509_2008",
-      "rule_class": "SOURCE_SPECIFIC_TIME_CONSTRAINT",
+      "rule_id": "NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS",
+      "school": "NEOWAVE_POST1990",
+      "source_profile": "QOW_509_2008-11-05",
+      "rule_class": "SOURCE_SPECIFIC_EARLY_DIAGNOSTIC",
       "scope": {
-        "pattern": "COMPLETED_FLAT_OR_ZIGZAG",
-        "position": "WAVE_B"
+        "pattern": "EARLY_CORRECTIVE_PATTERN_DIAGNOSIS",
+        "position": "WAVES_A_AND_B"
       },
-      "predicate": "for_a_completed_flat_or_zigzag_wave_B_duration_must_not_be_less_than_wave_A_duration",
-      "measurement": "Compare elapsed durations from source-defined wave start/end anchors in the same time unit; an unfinished B remains UNKNOWN.",
+      "predicate": "if_B_duration_is_at_least_A_duration_Flat_or_Zigzag_remain_possible; if_B_duration_is_less_than_A_duration_consider_Triangle_Diametric_or_Symmetrical; in_expanding_or_contracting_Triangles_A_is_the_most_violent_segment",
+      "measurement": "Use source-defined A/B start and completion times. Most violent means greatest price travel per unit time from high to low or low to high; do not infer from duration or price length alone.",
       "exceptions": [
-        "Applies only to completed B in the stated NEoWave Flat/Zigzag context.",
-        "Do not generalize to Classical Elliott.",
-        "Keep distinct from the earlier QOW 12 zigzag comparison against both A and C."
+        "Early diagnostic clue, not standalone proof of final pattern.",
+        "The source says a Neutral Triangle or a non-Triangle pattern may be forming if A is not the most violent segment in an expanding/contracting triangle.",
+        "Do not generalize to Classical Elliott or to every correction."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "NEoWave QOW 509 (2008-11-05): https://www.neowave.com/qow/qow-archive-509.asp",
+      "source_locator": "NEoWave QOW 509, 2008-11-05: https://www.neowave.com/qow/qow-archive-509.asp",
       "tests": {
-        "positive": "Completed B duration equals or exceeds A duration",
-        "negative": "Completed B duration is less than A duration",
-        "boundary": "Completed B duration exactly equals A duration",
-        "unknown": "B is incomplete or time anchors are unavailable"
+        "positive": "B duration >= A duration leaves Flat/Zigzag possible; B duration < A duration triggers Triangle/Diametric/Symmetrical candidate family; A has greatest price/time velocity for expanding/contracting Triangle",
+        "negative": "Classify B shorter than A as a Flat/Zigzag diagnostic under this QOW, or assert A is not required to be most violent in expanding/contracting Triangle",
+        "boundary": "B duration exactly equals A duration; Flat/Zigzag remain possible",
+        "unknown": "A/B time anchors or price extremes are unavailable, or segment is incomplete"
       }
     }
   ]
