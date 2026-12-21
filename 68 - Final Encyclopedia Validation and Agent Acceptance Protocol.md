@@ -225,3 +225,7 @@ GitHub Actions run 23، commit `8ad3245290a0fa5bba0296905f75d9f104811678`، با
 
 ## ۱۷) ابزارهای محدود منبع‌محور NEoWave
 ابزار [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) برای QOW509 و QOW78/32 با ۱۰ تست واحد افزوده شد. پذیرش خروجی باید مرز مکتب را رعایت کند: QOW509 غربال زودهنگام، QOW78 نامزد هم‌درجه براساس قیمت یا زمان، و QOW32 سنجه پیچیدگی تکمیلی است. خروجی این ابزارها تشخیص کامل یا جایگزین ممیزی فصل‌های اصلی نیست.
+
+
+## ۱۸) پوشش CI پس از افزودن غربال‌های NEoWave
+GitHub Actions run 28 روی commit `154bc0af7d200597247614210f5d54a5dcd1a241` با نتیجه success کامل شد. Schema و رجیستری معتبر بودند و ۵۲ تست واحد گذشتند: ۱۰ Impulse، ۱۰ Correction، ۱۱ Triangle، ۱۱ OHLCV و ۱۰ تشخیص منبع‌محور NEoWave. آزمون‌های NEoWave فقط QOW 509، QOW 78 و QOW 32 را در دامنه محدود پیاده‌سازی‌شده پوشش می‌دهند.
