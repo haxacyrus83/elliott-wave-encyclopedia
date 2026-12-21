@@ -1,0 +1,38 @@
+import unittest
+from tools.classical_triangle_screen import screen_triangle
+
+class TestTriangleScreen(unittest.TestCase):
+    def test_contracting_triangle(self):
+        r=screen_triangle({"pivots":[0,10,2,8,4,6],"subdivisions":["3"]*5})
+        self.assertEqual(r["status"],"PASS")
+        self.assertEqual(r["geometry"],"CONTRACTING_GEOMETRY")
+
+    def test_expanding_triangle(self):
+        r=screen_triangle({"pivots":[4,6,2,8,0,10],"subdivisions":["3"]*5})
+        self.assertEqual(r["status"],"PASS")
+        self.assertEqual(r["geometry"],"EXPANDING_GEOMETRY")
+
+    def test_non_alternating_fails(self):
+        r=screen_triangle({"pivots":[0,10,2,12,4,14],"subdivisions":["3"]*5})
+        self.assertEqual(r["status"],"FAIL")
+
+    def test_wrong_subdivision_fails(self):
+        r=screen_triangle({"pivots":[0,10,2,8,4,6],"subdivisions":["3","3","5","3","3"]})
+        self.assertEqual(r["status"],"FAIL")
+
+    def test_missing_subdivision_unknown(self):
+        r=screen_triangle({"pivots":[0,10,2,8,4,6],"subdivisions":["3","3",None,"3","3"]})
+        self.assertEqual(r["status"],"UNKNOWN")
+
+    def test_equal_ranges_not_forced_into_contracting(self):
+        r=screen_triangle({"pivots":[0,10,1,11,2,12],"subdivisions":["3"]*5})
+        self.assertEqual(r["geometry"],"UNCLASSIFIED_OR_BARRIER_GEOMETRY")
+        self.assertEqual(r["status"],"UNKNOWN")
+
+    def test_requires_six_pivots(self):
+        self.assertEqual(screen_triangle({"pivots":[0,1,0],"subdivisions":["3"]*5})["status"],"UNKNOWN")
+
+    def test_zero_leg_fails(self):
+        self.assertEqual(screen_triangle({"pivots":[0,10,10,8,4,6],"subdivisions":["3"]*5})["status"],"FAIL")
+
+if __name__=="__main__": unittest.main()
