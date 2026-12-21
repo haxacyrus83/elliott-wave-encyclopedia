@@ -21,7 +21,7 @@ https://www.neowave.com/neowave-rules-of-reverse-logic.asp
 هر قاعده باید مکتب، نسخه، محل منبع، دامنه کاربرد، نوع الزام، استثنا، مثال مثبت و مثال نقض داشته باشد. موارد فاقد شاهد به عنوان نامعلوم باقی بمانند. سازگاری درونی جایگزین تطبیق با منبع نیست. هیچ آزمون آموزشی به تنهایی اثبات توان پیش‌بینی بازار نیست.
 
 ## شکاف‌های باز
-نگاشت کامل شروط به برچسب‌ها در Pre-Constructive Logic، Power Ratings، جزئیات Compaction، Pattern Mimicry و استثناهای تایید NEoWave؛ تطبیق مستقل قواعد کلاسیک با نسخه معتبر کتاب؛ ممیزی همه مثال‌ها و پاسخ‌های آزمون. وضعیت نهایی: هنوز تایید کامل نشده است.
+نگاشت کامل شروط به برچسب‌ها در Pre-Constructive Logic، Power Ratings، استثناهای Compaction و نحوهٔ ترکیب ساختارهای فصل هشتم، Pattern Mimicry و استثناهای تایید NEoWave؛ تطبیق مستقل قواعد کلاسیک با نسخه معتبر کتاب؛ ممیزی همه مثال‌ها و پاسخ‌های آزمون. وضعیت نهایی: هنوز تایید کامل نشده است.
 
 
 ## ممیزی تکمیلی پاسخ 875 و ناسازگاری در قاعده زمانی دیامتریک
@@ -43,3 +43,7 @@ https://www.neowave.com/neowave-rules-of-reverse-logic.asp
 
 ## ممیزی مستقیم نسخه اسکن‌شده، فصل سوم تا صفحه ۳-۳۵
 از نسخه آپلودشده Mastering Elliott Wave v2.0 صفحات چاپی ۳-۲۰ تا ۳-۳۵ به صورت تصویری بررسی شد. هفت Rule بازگشت، مرزها، ۴/۵/۶/۵/۴/۴/۴ زیرشرط حروفی، سه دسته رومی برای Rule4، هشدار گروهی بودن m0 و m2، و تمایز Rule identification از Pre-Constructive Logic با متن چاپی تطبیق داده شد. نتیجه و مثال‌ها در فایل [58 - NEoWave Chapter 3 Retracement Audit](<58 - NEoWave Chapter 3 Retracement Audit.md>) ثبت شده است. این کار کامل‌بودن تمام گزاره‌های منطق پیش از ساخت و فصل‌های ۶ تا ۱۲ کتاب را اثبات نمی‌کند.
+
+
+## ممیزی مستقیم فصل هفتم Mastering Elliott Wave از نسخه اسکن‌شده
+صفحات چاپی ۷-۱ تا ۷-۱۵ و فلوچارت پایان فصل از نسخه ارسالی بررسی شدند. برچسب‌های پایه Compaction برای ضربهٔ رونددار، زیگزاگ، تخت، مثلث، Terminal و ساختارهای x-wave، مراحل Regrouping/Integration، Complexity Levelهای ۰ تا ۳ و مرز Degree به صورت فارسی بازآرایی شدند. فایل مرجع: [59 - NEoWave Chapter 7 Compaction and Complexity Audit](<59 - NEoWave Chapter 7 Compaction and Complexity Audit.md>). این ممیزی شامل جزئیات کامل فصل هشتم یا Power Ratings فصل دهم نمی‌شود.
