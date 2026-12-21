@@ -212,3 +212,7 @@ Primary صرفاً بهترین سناریوی فعلی است، نه حقیقت
 
 ## Diametric و Symmetrical
 در NEoWave متأخر، Diametric هفت شاخه A-G بدون X و Symmetrical نه شاخه A-I بدون X دارد. این ساختارها در کتاب ۱۹۹۰ نیستند. از ابزار QOW3/QOW5 فقط برای تعداد شاخه و محاسبه نسبت‌های توصیفی استفاده کن؛ similarity بدون تلورانس منبعی باید `UNQUANTIFIED_REVIEW_REQUIRED` بماند.
+
+
+## مثلث‌های NEoWave
+برای طبقه‌بندی Contracting/Neutral/Expanding و شش گونه Standard/Reverse Alternation به فصل 77 رجوع کن. نوع را با A/C/E تعیین کن؛ اندازه B یا D را معیار نوع قرار نده. قواعد تودرتویی QOW852 فقط در پروفایل NEoWave متأخر مجازند.
