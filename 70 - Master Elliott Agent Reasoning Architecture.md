@@ -227,3 +227,15 @@ Scenario Manager باید خروجی را به دو لایه تقسیم کند: 
 - ساختار رسمی: [rules/elliott_rules.schema.json](<rules/elliott_rules.schema.json>)
 - ابزار بررسی metadata: [tools/validate_rule_registry.py](<tools/validate_rule_registry.py>)
 اعتبارسنج ساختاری جایگزین تست predicate، منبع مستقیم یا بازبینی متخصص نیست. هر rule غیر VERIFIED باید در خروجی با همین محدودیت حفظ شود.
+
+
+## ۱۵. ابزارهای غربال محاسباتی محدود و ترتیب استفاده
+ابزارها پس از Data Quality Gate و segmentation مستقل قابل استفاده‌اند؛ هیچ‌کدام pivot یا زیرساخت را از نمودار کشف نمی‌کنند.
+
+| ابزار | ورودی | کنترل محدود | خروجی که نباید بیش‌تعبیر شود |
+|---|---|---|---|
+| `tools/classical_impulse_checks.py` | پنج شاخه با start/end/high/low | چهار قانون هندسی Impulse، OHLC، پیوستگی و تناوب | PASS فقط چهار قانون هندسی و precheck را می‌گذراند |
+| `tools/classical_correction_screen.py` | شاخه‌های A/B/C و برچسب subdivision | غربال هندسه Zigzag/Flat، تناوب، پیوستگی، B و C | برچسب subdivision ورودی است؛ PASS تایید کامل نیست |
+| `tools/classical_triangle_screen.py` | شش پیوت و پنج برچسب A-E | تناوب، 3-3-3-3-3 ورودی، تغییر دامنه انقباضی/انبساطی | Barrier و مثلث کامل را تشخیص نمی‌دهد؛ UNKNOWN را حفظ کن |
+
+همه ابزارها از stdin JSON می‌خوانند و در `tests/` تست واحد دارند. هر تغییری باید در CI با Schema رجیستری و کل مجموعه تست‌ها اجرا شود. هیچ ابزار محدود را به عنوان موتور کامل Agent، پیش‌بینی‌گر یا تاییدکننده بازار معرفی نکن.
