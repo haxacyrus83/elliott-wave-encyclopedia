@@ -40,3 +40,5 @@
 متن کتاب‌های منتشرشده یا اسکن‌های دارای حق نشر در این مخزن بارگذاری نشده‌اند. ارجاع به منابع به معنی انتقال حقوق آثار نیست.
 
 - **[ممیزی تکمیلی NEoWave: Similarity & Balance، Supplemental Price/Time و حدود X-wave](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>)**
+
+- **[پروتکل نهایی ممیزی دانشنامه و آزمون پذیرش Agent](<68 - Final Encyclopedia Validation and Agent Acceptance Protocol.md>)**
