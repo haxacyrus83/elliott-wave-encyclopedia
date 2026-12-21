@@ -85,10 +85,14 @@ class TestRareNEoWaveFamilies(unittest.TestCase):
 
 class TestNEoWaveTriangleRules(unittest.TestCase):
     def test_qow12_b_shorter_than_both_rejects_zigzag(self):
-        self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":5,"C_duration":8})["status"],"FAIL")
+        self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":5,"C_duration":8,"C_complete":True})["status"],"FAIL")
 
     def test_qow12_b_not_shorter_than_both_does_not_reject(self):
-        self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":8,"C_duration":8})["status"],"PASS")
+        self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":8,"C_duration":8,"C_complete":True})["status"],"PASS")
+
+
+    def test_qow12_incomplete_c_unknown(self):
+        self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":5,"C_duration":8,"C_complete":False})["status"],"UNKNOWN")
 
     def test_qow12_missing_time_unknown(self):
         self.assertEqual(qow12_zigzag_b_duration({"A_duration":10,"B_duration":5})["status"],"UNKNOWN")
