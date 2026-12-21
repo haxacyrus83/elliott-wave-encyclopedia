@@ -58,3 +58,5 @@ Zigzag = M_A C_B M_C؛ A ضربه یا مورب آغازین، C ضربه یا �
 
 اجرا: `python tools/classical_impulse_checks.py < input.json`؛ آزمون‌ها: `python -m unittest discover -s tests -v`.
 این ماژول Pivot detection، زیرموج‌ها، جایگاه والد، درجه، کیفیت داده، قواعد NEoWave یا کل تشخیص Impulse را پیاده‌سازی نمی‌کند. PASS فقط به معنی عبور از چهار کنترل فوق است. تست‌ها در GitHub Actions اجرا می‌شوند.
+
+اعتبارسنجی خود Schema: `python tools/validate_rule_schema.py`؛ اعتبارسنجی metadata: `python tools/validate_rule_registry.py rules/elliott_rules.v1.json`. هر دو در CI اجرا می‌شوند، همراه تست‌های واحد ارزیاب Impulse.
