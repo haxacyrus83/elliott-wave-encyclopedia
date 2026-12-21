@@ -223,3 +223,6 @@ Primary صرفاً بهترین سناریوی فعلی است، نه حقیقت
 برای گونه Standard/Reverse در NEoWave از QOW16 استفاده کن؛ B/D را هرگز معیار تعیین Contracting/Neutral/Expanding قرار نده.
 
 در اجرای QOW12، تا پیش از تکمیل موج C از مقایسه نهایی A/B/C برای رد Zigzag استفاده نکن؛ وضعیت UNKNOWN/PROVISIONAL بده.
+
+
+QOW98 پالایش QOW509 است: اگر B حداقل 61.8٪ A باشد و زمانش کمتر از A باشد، Flat/Zigzag/Triangle را در غربال اولیه کنار بگذار و Diametric/Symmetrical یا زیرموج a از B بزرگ‌تر را بررسی کن. نسبت حدود 38.2٪ بدون تلورانس عددی، قضاوت کیفی می‌خواهد.
