@@ -364,6 +364,32 @@
         "boundary": "B equals D so alternation direction is not distinguished",
         "unknown": "Triangle type or B/D price spans unavailable"
       }
+    },
+    {
+      "rule_id": "NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98",
+      "school": "NEOWAVE",
+      "source_profile": "QOW_98_2006-10-25_POST_1990",
+      "rule_class": "SOURCE_SPECIFIC_EARLY_DIAGNOSTIC",
+      "scope": {
+        "pattern": "EARLY_CORRECTIVE_PATTERN_DIAGNOSIS",
+        "position": "WAVES_A_AND_B"
+      },
+      "predicate": "if_B_price_span_is_at_least_61_8_percent_of_A_and_B_duration_is_less_than_A_then_Flat_Zigzag_and_Triangle_are_not_forming; consider_Diametric_Symmetrical_or_B_as_subwave_a_of_larger_B",
+      "measurement": "Compare B/A price coverage and elapsed duration using consistent anchors. The approximate 38.2% case has no numeric tolerance and must remain a qualitative note.",
+      "exceptions": [
+        "Post-1990 NEoWave only.",
+        "QOW 98 refines the broader QOW 509 early diagnostic; do not treat them as contradictory universal hard rules.",
+        "Do not invent a tolerance for 'around 38.2%'.",
+        "A developing B may be only subwave-a of a larger B."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "NEoWave QOW 98, 2006-10-25: https://www.neowave.com/qow/qow-archive-98.asp",
+      "tests": {
+        "positive": "B/A price >=61.8% and B duration < A duration narrows candidates to Diametric/Symmetrical or a subwave-a of larger B",
+        "negative": "Classify the same deep/short B as Flat, Zigzag or Triangle under this QOW refinement",
+        "boundary": "B/A price exactly 61.8% with B shorter in time; threshold is inclusive",
+        "unknown": "A/B price spans or durations unavailable"
+      }
     }
   ]
 }
