@@ -91,3 +91,6 @@ Reverse Alternation می‌تواند رفتار نوع مثلث را حفظ ک�
 
 ## اجرای ماتریس Standard/Reverse Alternation
 حالت `QOW16_ALTERNATION` در [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) با دریافت triangle_type و دامنه قیمت B/D، گونه Standard یا Reverse را غربال می‌کند. این نتیجه نوع مثلث را تعیین نمی‌کند؛ نوع باید از A/C/E معلوم شده باشد.
+
+
+**گیت تکمیل QOW12:** مقایسه B با هر دو A و C فقط پس از تکمیل C قابل اعمال است. پیش از تکمیل C، مدت جاری B برای رد قطعی Zigzag کافی نیست و باید UNKNOWN/PROVISIONAL ثبت شود.
