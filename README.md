@@ -50,3 +50,5 @@
 [کتابشناسی و منابع اولیه کلاسیک و NEoWave](<28 - References and Bibliography.md>)؛ [دفتر ثبت منبع و وضعیت ممیزی](<54 - Source Register and Curriculum Addendum.md>).
 
 آثار کتابی دارای حق نشر در مخزن بازنشر نشده‌اند؛ اسناد حاضر خلاصه و بازآرایی آموزشی با ارجاع به منابع هستند.
+
+- **[Diametric و Symmetrical در NEoWave](<78 - NEoWave Diametric and Symmetrical Structures.md>)** — دستور زبان ۷/۹ شاخه، تمایز از Triangle و مرزهای منبع.
