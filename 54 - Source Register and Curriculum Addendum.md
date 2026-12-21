@@ -83,3 +83,9 @@ https://www.neowave.com/neowave-rules-of-reverse-logic.asp
 
 ## ممیزی قواعد تکمیلی NEoWave از QOWهای رسمی
 QOW 78 معیار یک‌سوم قیمت/زمان و شرط حداقل یکی از دو بعد برای نامزد هم‌درجه را شرح می‌دهد؛ QOW 32 بعد سوم Complexity را به عنوان توسعه متأخر اضافه می‌کند؛ QOW 12 محدودیت مدت B در Zigzag را بیان می‌کند؛ QOW 3518 حدود زمانی/قیمتی ضلع پایانی و استثنای Supplemental برای Triangle/Terminal را مشخص می‌کند؛ QOW 34 محدودیت X در Double Three Running Correction را ارائه می‌دهد. جمع‌بندی، مثال و مرزبندی تاریخ انتشار در [67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) ثبت شد. اینها پاسخ‌های رسمی پس از ۱۹۹۰ هستند و نباید بی‌برچسب به متن چاپی یا نظریه کلاسیک نسبت داده شوند.
+
+
+## اتصال نسخه جدید رجیستری و پرونده‌های حل‌شده
+- [72 - Advanced Worked Casebook](<72 - Advanced Worked Casebook.md>) شامل پرونده‌های مصنوعی برای تمرین مرحله‌ای است؛ این نمونه‌ها داده تاریخی واقعی محسوب نمی‌شوند.
+- [73 - Machine-Readable Rule Registry and Agent Data Contract](<73 - Machine-Readable Rule Registry and Agent Data Contract.md>) قرارداد شناسنامه و وضعیت قاعده را تعریف می‌کند.
+- [rules/elliott_rules.v1.json](<rules/elliott_rules.v1.json>) رجیستری ماشینی اولیه شامل ۱۰ قاعده است. اعتبار JSON، یکتایی شناسه‌ها و وجود چهار fixture متنی بررسی شده؛ اما predicateهای اجرایی و تطبیق صفحه‌ای منابع هنوز کامل نیستند. وضعیت همه قواعد PARTIAL است.
