@@ -60,6 +60,7 @@
 - [60 - NEoWave Chapter 10 Power Ratings Audit](<60 - NEoWave Chapter 10 Power Ratings Audit.md>)
 - [61 - NEoWave Chapter 6 Post-Constructive Confirmation Audit](<61 - NEoWave Chapter 6 Post-Constructive Confirmation Audit.md>)
 - [62 - NEoWave Chapter 3 Preconstructive and Position Indicators](<62 - NEoWave Chapter 3 Preconstructive and Position Indicators.md>)
+- [63 - NEoWave Chapter 8 Complex Waves Audit](<63 - NEoWave Chapter 8 Complex Waves Audit.md>)
 - [52 - Crowd Psychology and Wave Narratives](<52 - Crowd Psychology and Wave Narratives.md>)
 - [55 - NEoWave Terminal and Extension](<55 - NEoWave Terminal and Extension.md>)
 - [56 - NEoWave Confirmation Logic](<56 - NEoWave Confirmation Logic.md>)
@@ -103,4 +104,4 @@
 ## کنترل تعارض
 فصل 49 مرجع سازمان‌دهی قواعد است. فصل‌های 51،55،56 قواعد خاص NEoWave را جدا از کلاسیک ارائه می‌کنند. در فصل 41، روش کانال 1-3 پس از سوم و روش 2-4 پس از چهارم باید از هم تفکیک شوند؛ فصل 10 نیز مطالعه شود. اختلاف منابع نیازمند تطبیق متن اصلی است.
 ## وضعیت علمی
-۶۳ سند آموزشی به‌علاوه فایل README در مخزن منتشر شده است. منابع عمومی و دانش آموزشی در کنار هم قرار دارند؛ تطبیق کامل کتاب‌های اصلی و همه قواعد NEoWave هنوز تایید نشده است. فصل 34 مطالعه موردی گذشته است و در برنامه نظری فعلی الزامی نیست. آزمون عملی و اجرای Agent خارج از دامنه فعلی‌اند. تعداد سند معیار تسلط نیست.
+۶۴ سند آموزشی به‌علاوه فایل README در مخزن منتشر شده است. منابع عمومی و دانش آموزشی در کنار هم قرار دارند؛ تطبیق کامل کتاب‌های اصلی و همه قواعد NEoWave هنوز تایید نشده است. فصل 34 مطالعه موردی گذشته است و در برنامه نظری فعلی الزامی نیست. آزمون عملی و اجرای Agent خارج از دامنه فعلی‌اند. تعداد سند معیار تسلط نیست.
