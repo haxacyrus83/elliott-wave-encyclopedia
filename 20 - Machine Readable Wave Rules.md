@@ -32,3 +32,7 @@ Zigzag = M_A C_B M_C؛ A ضربه یا مورب آغازین، C ضربه یا �
 
 ## وضعیت‌های اجباری برای قواعد منبع‌محور پیشرفته
 برای Missing Wave، Pattern Mimicry و Reverse Logic از وضعیت سه‌ارزشی استفاده شود: `pass`, `fail`, `unknown`. فرضیه Missing Wave تا مشاهده در داده ریزتر یا شاهد مستقل `unknown` می‌ماند. Reverse Logic تنها روی مجموعه شمارش‌هایی اجرا می‌شود که قوانین ساختاری و سازگاری درجه را گذرانده‌اند. شباهت بصری به الگو هیچ برچسب ساختاری را به `pass` تبدیل نمی‌کند. هر گزاره باید با school, edition, source_url, source_date, evidence_type و limitation ذخیره شود. قراردادهای آموزشی Agent نباید به عنوان الگوریتم رسمی نیلی معرفی شوند.
+
+
+## فیلدهای داده برای Similarity و حدود NEoWave
+برای هر مقایسه ثبت شود: price_span, elapsed_time, monowave_count, measurement_scale, anchor_start, anchor_end, school, source_version, qow_id. حد یک‌سوم قیمت/زمان از QOW 78 است؛ Complexity به عنوان بعد سوم از QOW 32 و پس از چاپ کتاب ۱۹۹۰ آمده است. supplemental_price_time فقط وقتی قابل بررسی است که pattern_family=Triangle یا Terminal و شواهد مستقل ساختار برقرار باشد. حد B در Zigzag از QOW 12 و حد X در Double Three Running از QOW 34 است؛ هیچ‌کدام به همه الگوها تعمیم داده نشوند.
