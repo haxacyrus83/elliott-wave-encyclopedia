@@ -145,3 +145,7 @@
 - Triangle: `tools/classical_triangle_screen.py`
 
 این ابزارها زیرمجموعه‌ای از predicateها را اجرا می‌کنند و اجرای کامل رجیستری نیستند. وضعیت PARTIAL در JSON تا ممیزی صفحه‌به‌صفحه و تست مستقل هر predicate حفظ شود.
+
+
+## ۷. ابزار غربال NEoWave
+[tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) predicateهای محدود QOW 509 و QOW 78/32 را اجرا می‌کند. خروجی QOW78 به معنای same-degree candidate است؛ Complexity QOW32 جدا گزارش می‌شود و به صورت خودکار با QOW78 ادغام نمی‌شود. تست‌ها در [tests/test_neo_wave_source_diagnostics.py](<tests/test_neo_wave_source_diagnostics.py>) قرار دارند.
