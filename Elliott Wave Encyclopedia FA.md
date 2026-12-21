@@ -484,3 +484,7 @@ Combination = Pattern X Pattern [X Pattern]
 - [GitHub Actions workflow](<.github/workflows/validate-rule-registry.yml>) — اجرای خودکار گیت‌ها.
 
 این ابزارها اجزای اولیه و محدودند؛ جایگزین موتور کامل تشخیص ساختار، segmentation، درجه، یا تحلیلگر بازار نیستند.
+
+
+## پرامپت سیستم نهایی برای ساخت Agent
+[76 - Master Elliott Agent System Prompt FA](<76 - Master Elliott Agent System Prompt FA.md>) سند تجمیعی آماده انتقال به System/Developer Instructions است و باید همراه فصل‌های تخصصی و فایل رجیستری استفاده شود.
