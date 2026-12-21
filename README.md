@@ -63,3 +63,5 @@
 - [GitHub Actions — اعتبارسنجی رجیستری و تست‌های Impulse](<.github/workflows/validate-rule-registry.yml>)
 
 - [اعتبارسنج JSON Schema](<tools/validate_rule_schema.py>)
+
+- **[پرامپت سیستم جامع Agent استاد الیوت](<76 - Master Elliott Agent System Prompt FA.md>)**
