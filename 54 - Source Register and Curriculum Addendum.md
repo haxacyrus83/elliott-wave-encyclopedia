@@ -79,3 +79,7 @@ https://www.neowave.com/neowave-rules-of-reverse-logic.asp
 
 ## تفکیک سه معنای Mimicry در منابع رسمی
 در QOW 1630 (۲۰۱۴)، شباهت ساختاری ضلع مثلث با مثلث والد مطرح می‌شود. در مقالهٔ تاریخی [The Long-Term Wave Count](https://www.neowave.com/downloads/articles/StockMktForecastto2060byGlennNeely.pdf)، نیلی از شباهت رفتار قیمتی موج‌های ۱ و ۲ در درجات متفاوت سخن می‌گوید. این دو مثال به‌تنهایی فهرست کامل Pattern Mimicry فصل دوازدهم را تشکیل نمی‌دهند؛ اصطلاحات «شباهت درون‌ساختاری»، «خودهمانندی والد/جزء» و «شباهت میان‌درجه‌ای» در آموزش Agent جدا ثبت شوند.
+
+
+## ممیزی قواعد تکمیلی NEoWave از QOWهای رسمی
+QOW 78 معیار یک‌سوم قیمت/زمان و شرط حداقل یکی از دو بعد برای نامزد هم‌درجه را شرح می‌دهد؛ QOW 32 بعد سوم Complexity را به عنوان توسعه متأخر اضافه می‌کند؛ QOW 12 محدودیت مدت B در Zigzag را بیان می‌کند؛ QOW 3518 حدود زمانی/قیمتی ضلع پایانی و استثنای Supplemental برای Triangle/Terminal را مشخص می‌کند؛ QOW 34 محدودیت X در Double Three Running Correction را ارائه می‌دهد. جمع‌بندی، مثال و مرزبندی تاریخ انتشار در [67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) ثبت شد. اینها پاسخ‌های رسمی پس از ۱۹۹۰ هستند و نباید بی‌برچسب به متن چاپی یا نظریه کلاسیک نسبت داده شوند.
