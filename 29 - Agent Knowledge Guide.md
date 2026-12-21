@@ -49,3 +49,7 @@
 
 ## غربال اصلاحات کلاسیک با ابزار
 پس از segmentation مستقل A/B/C، می‌توان [tools/classical_correction_screen.py](<tools/classical_correction_screen.py>) را برای غربال هندسه Zigzag و Flat اجرا کرد. ابزار برچسب‌های تقسیم داخلی را از ورودی می‌گیرد و صحت آن‌ها را ثابت نمی‌کند؛ نتیجه PASS را تایید کامل ساختار تلقی نکن. آزمون‌های بازگشتی را پیش از انتشار تغییرات اجرا کن.
+
+
+## غربال هندسی مثلث
+پس از تعیین شش پیوت و تقسیمات A-E، از [tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) برای کنترل هندسه محدود استفاده کن. هرگز نتیجه را تشخیص کامل Triangle ننام؛ جایگاه، ساختار درونی، Barrier، درجه و thrust بعدی نیازمند ارزیابی جداگانه‌اند.
