@@ -64,3 +64,7 @@ Zigzag = M_A C_B M_C؛ A ضربه یا مورب آغازین، C ضربه یا �
 
 ## ابزار غربال نامزدهای اصلاحی
 [tools/classical_correction_screen.py](<tools/classical_correction_screen.py>) یک غربال محدود برای نامزدهای کلاسیک Zigzag و Flat است. این ابزار از تقسیمات A/B/C که از قبل به آن داده می‌شود استفاده می‌کند و آن‌ها را مستقلاً اعتبارسنجی نمی‌کند. نتایج UNKNOWN را برای تقسیم داخلی نامعلوم حفظ می‌کند. تست‌های بازگشتی در [tests/test_classical_correction_screen.py](<tests/test_classical_correction_screen.py>) هستند.
+
+
+## غربال محدود مثلث
+ابزار [tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) تنها پنج‌ضلعی هندسی A-E را غربال می‌کند؛ برچسب‌های 3 موجی باید مستقلاً تامین شوند. حالت Barrier یا هندسه غیرقابل طبقه‌بندی به صورت UNKNOWN باقی می‌ماند. تست‌ها: [tests/test_classical_triangle_screen.py](<tests/test_classical_triangle_screen.py>).
