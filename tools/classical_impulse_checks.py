@@ -105,13 +105,18 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
     # Wave 2 may not pass the origin of wave 1.
     origin = _num(w1, "start")
     w2_extreme = _num(w2, "low" if direction == "up" else "high")
-    if origin is None or w2_extreme is None:
-        checks.append(result("CLASSIC_IMPULSE_W2_ORIGIN", "UNKNOWN", {}, "wave-1 origin or wave-2 internal extreme unavailable"))
+    w2_boundary_policy = data.get("wave2_origin_boundary", "strict")
+    if origin is None or w2_extreme is None or w2_boundary_policy not in {"strict", "allow_touch"}:
+        checks.append(result("CLASSIC_IMPULSE_W2_ORIGIN", "UNKNOWN", {}, "wave-1 origin, wave-2 internal extreme or boundary policy unavailable/unsupported"))
     else:
-        failed = w2_extreme < origin if direction == "up" else w2_extreme > origin
+        if direction == "up":
+            failed = w2_extreme <= origin if w2_boundary_policy == "strict" else w2_extreme < origin
+        else:
+            failed = w2_extreme >= origin if w2_boundary_policy == "strict" else w2_extreme > origin
         checks.append(result("CLASSIC_IMPULSE_W2_ORIGIN", "FAIL" if failed else "PASS",
-                             {"wave1_origin": origin, "wave2_extreme": w2_extreme},
-                             "wave 2 passed wave 1 origin" if failed else "wave 2 did not pass wave 1 origin"))
+                             {"wave1_origin": origin, "wave2_extreme": w2_extreme,
+                              "boundary_policy": w2_boundary_policy},
+                             "wave 2 reached/passed wave 1 origin under the selected boundary policy" if failed else "wave 2 remained within the selected origin boundary policy"))
 
     # Wave 3 must pass the end of wave 1.
     w1_end = _num(w1, "end")
