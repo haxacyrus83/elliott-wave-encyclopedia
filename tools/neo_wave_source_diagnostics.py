@@ -33,8 +33,9 @@ def qow509(data: dict[str,Any]) -> dict[str,Any]:
         price_ratio=pb/pa
         result["B_to_A_price_ratio"]=price_ratio
         if price_ratio>=0.618 and b<a:
-            result["deep_B_shorter_time_note"]="QOW 509 also allows a Triangle/Diametric/Symmetrical candidate OR the observed B may be a smaller wave-a within a larger B."
-        result["38_2_percent_note"]="If B is approximately 38.2% of A in price, QOW 509 says a NEoWave Neutral Triangle requires B to take less time than A. The source supplies no universal numeric tolerance for 'approximately'; assess manually."
+            result["deep_B_shorter_time_note"]="QOW 509's broad family filter is refined by QOW 98: Flat, Zigzag and Triangle are not forming; consider Diametric, Symmetrical, or the possibility that observed B is only subwave-a of a larger B."
+            result["qow98_refined_family_diagnostic"]="DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B"
+        result["38_2_percent_note"]="If B is approximately 38.2% of A in price, QOW 509 says a NEoWave Neutral Triangle requires B to take less time than A; QOW 98 says if B instead takes more time than A, Triangle is not forming and Zigzag may be forming. The sources supply no universal numeric tolerance for 'approximately'; assess manually."
     segs=data.get("triangle_segments")
     if segs is not None:
         if not isinstance(segs,list) or len(segs)!=3:
