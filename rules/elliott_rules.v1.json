@@ -264,6 +264,31 @@
         "boundary": "B duration exactly equals A duration; Flat/Zigzag remain possible",
         "unknown": "A/B time anchors or price extremes are unavailable, or segment is incomplete"
       }
+    },
+    {
+      "rule_id": "NEOWAVE_SYMMETRICAL_NINE_LEGS_QOW5",
+      "school": "NEOWAVE",
+      "source_profile": "QOW_5_2005-08-08_POST_1990",
+      "rule_class": "PATTERN_GRAMMAR",
+      "scope": {
+        "pattern": "SYMMETRICAL",
+        "position": "CORRECTIVE_FORMATION"
+      },
+      "predicate": "candidate_has_nine_segments_A_through_I_without_X_wave_and_exhibits_price_time_complexity_similarity_across_most_segments",
+      "measurement": "Record price span, elapsed duration and monowave count for each segment. QOW 5 does not define a universal numeric tolerance for similarity; do not invent one.",
+      "exceptions": [
+        "Post-1990 NEoWave pattern; not part of Mastering Elliott Wave 1990.",
+        "Generally develops between parallel lines, but expansion/contraction may occur.",
+        "Nine legs and no X are necessary grammar clues, not sufficient confirmation."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "NEoWave QOW 5, 2005-08-08: https://www.neowave.com/qow/qow-archive-5.asp",
+      "tests": {
+        "positive": "Nine ordered segments A-I, no X, with source-reviewed similarity evidence",
+        "negative": "Wrong segment count or an X-wave is used within the claimed Symmetrical",
+        "boundary": "Nine legs and no X but similarity evidence is incomplete or unquantified",
+        "unknown": "Segment boundaries or X-wave status unavailable"
+      }
     }
   ]
 }
