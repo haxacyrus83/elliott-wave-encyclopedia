@@ -123,3 +123,7 @@
 - [74 - Market Data Engineering and Integrity Protocol](<74 - Market Data Engineering and Integrity Protocol.md>)
 - [75 - Empirical Validation and Probability Calibration](<75 - Empirical Validation and Probability Calibration.md>)
 - [JSON Schema رجیستری قواعد](<rules/elliott_rules.schema.json>) و [اعتبارسنج ساختاری Python](<tools/validate_rule_registry.py>)
+
+### ۱۰. ارزیاب اجرایی و تست‌های واحد
+- [tools/classical_impulse_checks.py](<tools/classical_impulse_checks.py>)
+- [tests/test_classical_impulse_checks.py](<tests/test_classical_impulse_checks.py>)
