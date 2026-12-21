@@ -242,7 +242,7 @@
     },
     {
       "rule_id": "NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS",
-      "school": "NEOWAVE_POST1990",
+      "school": "NEOWAVE",
       "source_profile": "QOW_509_2008-11-05",
       "rule_class": "SOURCE_SPECIFIC_EARLY_DIAGNOSTIC",
       "scope": {
