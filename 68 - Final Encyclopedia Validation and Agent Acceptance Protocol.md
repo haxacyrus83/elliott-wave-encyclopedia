@@ -301,3 +301,7 @@ GitHub Actions run 53 روی commit `3efa5e52b1d1b5ec2c468cd8e499ab557079d8ee` �
 
 ## ۳۶) هم‌پوشانی B/D در Triangle کلاسیک
 غربال‌گر مثلث اکنون هم‌پوشانی واقعی B/D را کنترل می‌کند و تست عدم هم‌پوشانی نیز افزوده شد. این شرط با QOW2301 برای تمایز Triangle از Diametric مستند شده است؛ نبود overlap در Diametric به تنهایی دلیل رد نیست.
+
+
+## ۳۷) اجرای CI پس از شرط B/D Triangle
+GitHub Actions run 55 روی commit `ee07e0e6242890ade6ad7edbe3ee631ae0bc5930` با نتیجه success کامل شد: Schema، metadata رجیستری و **۸۱ تست واحد** موفق شدند. تست جدید تضمین می‌کند غربال مثلث، عدم هم‌پوشانی قلمرو B/D را رد می‌کند.
