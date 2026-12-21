@@ -59,3 +59,7 @@ https://www.neowave.com/neowave-rules-of-reverse-logic.asp
 
 ## ممیزی متن اصلی منطق پیش از ساخت فصل سوم، صفحات چاپی ۳-۳۶ تا ۳-۶۱
 تصاویر تمام صفحات این بازه بررسی شدند. شاخه‌های R1 تا R7، روابط زمان/بازگشت/قلمرو قیمت، احتمال X پنهان، گروه‌بندی m0 و m2، شروط چندلایه Rule4 و شاخص‌های جایگاه F/c/L/sL در [62 - NEoWave Chapter 3 Preconstructive and Position Indicators](<62 - NEoWave Chapter 3 Preconstructive and Position Indicators.md>) بازآرایی شدند. **خلاصه آموزشی هنوز جایگزین تبدیل همه حالت‌های شرطی کتاب به موتور قواعد و آزمون واحد نیست**؛ هر زیرشرط ماشین‌خوان باید مستقیماً با متن صفحه چاپی کنترل شود.
+
+
+## ممیزی مستقیم فصل هشتم، صفحات چاپی ۸-۱ تا ۸-۲۷
+تصاویر تمام این صفحات بازبینی و تعریف Complex Polywave، Multiwave، Macrowave، شروط X کوچک و بزرگ، الگوهای Double/Triple Zigzag و Double/Triple Three، دو بعد Intricacy/Construction تناوب و استقلال Extension و Subdivision در [63 - NEoWave Chapter 8 Complex Waves Audit](<63 - NEoWave Chapter 8 Complex Waves Audit.md>) بازآرایی شدند. اعداد نسبت‌ها در این بخش به زمینهٔ ساختار فشرده‌شده تعلق دارند؛ به کل NEoWave تعمیم بی‌منبع نده.
