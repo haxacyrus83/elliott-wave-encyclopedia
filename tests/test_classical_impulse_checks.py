@@ -118,5 +118,32 @@ class TestClassicalImpulseChecks(unittest.TestCase):
         self.assertEqual(check["status"],"FAIL")
         self.assertIn("leveraged futures",check["evidence"]["source_qualification"])
 
+
+    def test_wave_two_touching_origin_fails_strict_policy(self):
+        d=valid_up()
+        d["waves"][1]["low"]=100
+        check=evaluate_standard_impulse(d)["checks"][0]
+        self.assertEqual(check["status"],"FAIL")
+        self.assertEqual(check["evidence"]["boundary_policy"],"strict")
+
+    def test_wave_two_touching_origin_allowed_only_when_explicit(self):
+        d=valid_up()
+        d["waves"][1]["low"]=100
+        d["wave2_origin_boundary"]="allow_touch"
+        check=evaluate_standard_impulse(d)["checks"][0]
+        self.assertEqual(check["status"],"PASS")
+
+    def test_down_wave_two_touching_origin_fails_strict_policy(self):
+        d={
+            "direction":"down","waves":[
+                {"start":200,"end":180,"high":200,"low":180},
+                {"start":180,"end":200,"high":200,"low":180},
+                {"start":200,"end":155,"high":200,"low":155},
+                {"start":155,"end":170,"high":170,"low":155},
+                {"start":170,"end":147,"high":170,"low":147}
+            ]
+        }
+        self.assertEqual(evaluate_standard_impulse(d)["checks"][0]["status"],"FAIL")
+
 if __name__ == "__main__":
     unittest.main()
