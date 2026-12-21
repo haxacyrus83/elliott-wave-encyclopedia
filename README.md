@@ -65,3 +65,5 @@
 - [اعتبارسنج JSON Schema](<tools/validate_rule_schema.py>)
 
 - **[پرامپت سیستم جامع Agent استاد الیوت](<76 - Master Elliott Agent System Prompt FA.md>)**
+
+- [غربال‌گر نامزدهای اصلاحی کلاسیک](<tools/classical_correction_screen.py>) و [۱۰ تست واحد](<tests/test_classical_correction_screen.py>)
