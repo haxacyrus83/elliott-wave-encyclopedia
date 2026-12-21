@@ -394,6 +394,32 @@
         "boundary": "B/A price exactly 61.8% with B shorter in time; threshold is inclusive",
         "unknown": "A/B price spans or durations unavailable"
       }
+    },
+    {
+      "rule_id": "CLASSIC_DIAGONAL_GRAMMAR_EWI",
+      "school": "CLASSICAL",
+      "source_profile": "EWI_WAVEOPEDIA_DIAGONALS_2023",
+      "rule_class": "PATTERN_GRAMMAR_WITH_SOURCE_VARIATION",
+      "scope": {
+        "pattern": "DIAGONAL",
+        "position": "LEADING_OR_ENDING"
+      },
+      "predicate": "five_wave_motive_diagonal_with_wave4_overlap_wave1_and_wave3_not_shortest; ending_diagonal_3_3_3_3_3; leading_diagonal_subdivision_mostly_3_3_3_3_3_with_rare_5_3_5_3_5_label_variants",
+      "measurement": "Verify five parent waves, subwave mode, parent position, overlap using internal extremes and relative motive-wave lengths using a consistent declared convention.",
+      "exceptions": [
+        "Leading Diagonal strict subdivision is unsettled in EWI's account: a few observed examples were 3-3-3-3-3 and two could be labeled 5-3-5-3-5.",
+        "Ending Diagonal is most common in wave 5; a small percentage appear in C; in Double/Triple Threes it appears only as final C.",
+        "Rare truncation and expanding forms are source observations, not broad permission to ignore grammar.",
+        "Do not classify every wedge or every impulse overlap as a Diagonal."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "Elliott Wave International, Waveopedia Diagonals: https://www.elliottwave.com/waveopedia/elliott-wave-pattern-diagonals/",
+      "tests": {
+        "positive": "Five-wave candidate in an allowed parent position, wave-4/wave-1 overlap and non-shortest wave 3 with source-compatible subdivisions",
+        "negative": "Wrong parent position or a required diagonal condition is contradicted",
+        "boundary": "Leading subdivision label disputed between source-observed variants",
+        "unknown": "Internal subwaves or parent position unavailable"
+      }
     }
   ]
 }
