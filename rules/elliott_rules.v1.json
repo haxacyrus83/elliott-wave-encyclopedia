@@ -222,24 +222,27 @@
     {
       "rule_id": "NEOWAVE_DIAMETRIC_SEVEN_LEGS",
       "school": "NEOWAVE",
-      "source_profile": "POST_1990_NEO_WAVE",
+      "source_profile": "QOW_3_2005-07-25_and_QOW_2301_2020-06-02_POST_1990",
       "rule_class": "PATTERN_GRAMMAR",
       "scope": {
         "pattern": "DIAMETRIC",
         "position": "A_TO_G"
       },
-      "predicate": "candidate_contains_seven_structural_legs_A_through_G",
-      "measurement": "Leg subdivision, similarity and source-specific constraints must also be tested.",
+      "predicate": "candidate_has_seven_ordered_segments_A_through_G_without_X_and_shows_substantial_time_and_complexity_similarity_across_segments_while_price_coverage_differs",
+      "measurement": "Record each segment's price span, elapsed duration and monowave count. QOW3 describes expansion followed by contraction or the reverse. QOW2301 states overlap between B/D or D/F is not required. Do not invent a universal numeric similarity tolerance.",
       "exceptions": [
-        "Not part of the 1990 book's original taxonomy according to the source audit."
+        "Post-1990 NEoWave pattern; not included in Mastering Elliott Wave 1990.",
+        "No overlap between B/D or D/F is required by QOW2301.",
+        "Seven legs and absence of X are necessary grammar clues, not sufficient confirmation.",
+        "Similarity criteria remain qualitative unless a source-specific numeric threshold is available."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "NEoWave QOW 3 and QOW 2301; see chapter 54 source audit",
+      "source_locator": "NEoWave QOW 3, 2005-07-25: https://www.neowave.com/qow/qow-archive-3.asp; QOW 2301, 2020-06-02: https://www.neowave.com/qow/qow-archive-2301.asp",
       "tests": {
-        "positive": "Seven legs with compatible structure",
-        "negative": "Leg count or required grammar fails",
-        "boundary": "Overlap absent where not required",
-        "unknown": "Leg segmentation incomplete"
+        "positive": "Seven ordered A-G segments without X and source-reviewed time/complexity similarity",
+        "negative": "Wrong leg count or X-wave used in the claimed Diametric",
+        "boundary": "Seven legs/no X but similarity remains unquantified",
+        "unknown": "Segment boundaries or X-wave status unavailable"
       }
     },
     {
