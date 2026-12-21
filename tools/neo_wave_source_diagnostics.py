@@ -122,6 +122,57 @@ def qow3_diametric(data: dict[str,Any]) -> dict[str,Any]:
 def qow5_symmetrical(data: dict[str,Any]) -> dict[str,Any]:
     return _pattern_geometry(data,9,"SYMMETRICAL")
 
+
+def qow12_zigzag_b_duration(data: dict[str,Any]) -> dict[str,Any]:
+    a=positive(data.get("A_duration")); b=positive(data.get("B_duration")); cc=positive(data.get("C_duration"))
+    if None in (a,b,cc):
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_ZIGZAG_B_DURATION_QOW12","reason":"completed positive A/B/C durations required"}
+    invalid=b<a and b<cc
+    return {"status":"FAIL" if invalid else "PASS",
+            "rule_id":"NEOWAVE_ZIGZAG_B_DURATION_QOW12",
+            "A_duration":a,"B_duration":b,"C_duration":cc,
+            "interpretation":"B is shorter than both A and C; NEoWave QOW12 rejects a Zigzag candidate. The first three legs of a Neutral (more likely) or Expanding Triangle may be forming; Contracting Triangle is not an option under this stated condition." if invalid else "QOW12 does not reject the Zigzag on the specific shorter-than-both test.",
+            "limitation":"NEoWave-specific; never transfer this rule to Classical Elliott."}
+
+def qow24_triangle(data: dict[str,Any]) -> dict[str,Any]:
+    vals={k:positive(data.get(k+"_price_span")) for k in ("A","C","E")}
+    if any(v is None for v in vals.values()):
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_TRIANGLE_CLASSIFICATION_QOW24","reason":"positive A/C/E price spans required"}
+    largest=max(vals.values())
+    winners=[k for k,v in vals.items() if math.isclose(v,largest,rel_tol=1e-9,abs_tol=1e-12)]
+    if len(winners)!=1:
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_TRIANGLE_CLASSIFICATION_QOW24","reason":"no unique largest A/C/E segment","A_C_E_price_spans":vals}
+    family={"A":"CONTRACTING","C":"NEUTRAL","E":"EXPANDING"}[winners[0]]
+    out={"status":"SCREENED","rule_id":"NEOWAVE_TRIANGLE_CLASSIFICATION_QOW24","family_candidate":family,
+         "largest_trending_segment":winners[0],"A_C_E_price_spans":vals,
+         "limitation":"Type is classified by A/C/E only. QOW24 ratios are guidelines with approximate/usually/rarely language, not universal hard thresholds."}
+    b=positive(data.get("B_price_span")); d=positive(data.get("D_price_span"))
+    if b is not None and d is not None:
+        if family=="CONTRACTING": alternation="STANDARD" if b>d else ("REVERSE" if d>b else "UNKNOWN")
+        elif family=="EXPANDING": alternation="REVERSE" if b>d else ("STANDARD" if d>b else "UNKNOWN")
+        else: alternation="REVERSE" if b>d else ("STANDARD" if d>b else "UNKNOWN")
+        out["B_D_price_spans"]={"B":b,"D":d}
+        out["alternation_candidate"]=alternation
+    return out
+
+def qow852_nested_triangle(data: dict[str,Any]) -> dict[str,Any]:
+    parent=data.get("parent_type"); pos=data.get("child_position"); child=data.get("child_type")
+    if parent not in ("CONTRACTING","EXPANDING","NEUTRAL") or pos not in ("C","E") or child not in ("CONTRACTING","EXPANDING","NEUTRAL"):
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_NESTED_TRIANGLE_VARIATIONS_QOW852","reason":"valid parent type, child position C/E and child type required"}
+    allowed={
+        ("EXPANDING","E"):("NEUTRAL","EXPANDING"),
+        ("CONTRACTING","E"):("CONTRACTING","NEUTRAL"),
+        ("NEUTRAL","C"):("CONTRACTING","NEUTRAL","EXPANDING"),
+        ("NEUTRAL","E"):("CONTRACTING","NEUTRAL","EXPANDING")
+    }
+    options=allowed.get((parent,pos))
+    if options is None:
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_NESTED_TRIANGLE_VARIATIONS_QOW852","reason":"QOW852 does not specify this parent/child position"}
+    return {"status":"PASS" if child in options else "FAIL",
+            "rule_id":"NEOWAVE_NESTED_TRIANGLE_VARIATIONS_QOW852",
+            "allowed_child_types":list(options),"parent_type":parent,"child_position":pos,"child_type":child,
+            "limitation":"Post-1990 NEoWave nesting rule; not Classical Elliott."}
+
 def main():
     try:
         x=json.load(sys.stdin)
@@ -131,7 +182,10 @@ def main():
         elif mode=="QOW78_32": out=qow78_32(x)
         elif mode=="QOW3_DIAMETRIC": out=qow3_diametric(x)
         elif mode=="QOW5_SYMMETRICAL": out=qow5_symmetrical(x)
-        else: raise ValueError("mode must be QOW509, QOW78_32, QOW3_DIAMETRIC or QOW5_SYMMETRICAL")
+        elif mode=="QOW12_ZIGZAG": out=qow12_zigzag_b_duration(x)
+        elif mode=="QOW24_TRIANGLE": out=qow24_triangle(x)
+        elif mode=="QOW852_NESTING": out=qow852_nested_triangle(x)
+        else: raise ValueError("mode must be QOW509, QOW78_32, QOW3_DIAMETRIC, QOW5_SYMMETRICAL, QOW12_ZIGZAG, QOW24_TRIANGLE or QOW852_NESTING")
         print(json.dumps(out,ensure_ascii=False,indent=2))
     except Exception as e:
         print(json.dumps({"status":"UNKNOWN","reason":str(e)},ensure_ascii=False,indent=2));raise SystemExit(2)
