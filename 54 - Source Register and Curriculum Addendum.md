@@ -71,3 +71,7 @@ https://www.neowave.com/neowave-rules-of-reverse-logic.asp
 
 ## ممیزی مستقیم فصل یازدهم، صفحات چاپی ۱۱-۱ تا ۱۱-۳۱
 از تصویر نسخه اسکن‌شده، ساختار Progress Label پس از Structural Label، ضوابط ویژه Trending و Terminal، تقسیم Flat به B-Failure، C-Failure، Common، Double Failure، Elongated، Irregular، Irregular Failure و Running؛ نسبت‌های زیگزاگ مکتب نیلی؛ انواع مثلث Contracting/Expanding و Limiting/Non-Limiting؛ و نمونه‌های پیوند در اصلاح مرکب بررسی شدند. خلاصهٔ آموزشی مشروط و آزمون در [65 - NEoWave Chapter 11 Advanced Progress Labels Audit](<65 - NEoWave Chapter 11 Advanced Progress Labels Audit.md>) ثبت شد. این نتایج درباره چاپ ۱۹۹۰ است و بدون شاهد به گونه‌های متأخر نیلی یا الیوت کلاسیک تعمیم داده نمی‌شود.
+
+
+## پژوهش منابع رسمی برای موضوعات فصل دوازدهم
+مصاحبه رسمی نیلی، فصل دوازدهم را شامل کانال‌کشی و تغییرات هندسی، نسبت‌های فیبوناچی، Missing Waves و الگوهای Mimicry معرفی می‌کند. پاسخ QOW 79 چارچوب محدود Missing Wave در الگوهای سه/پنج واحد زمانی و عدم علیت X-wave را توضیح می‌دهد؛ QOW 1117 هشدار می‌دهد Gap می‌تواند از خبر نیز ناشی شود؛ QOW 3976 و مقاله Reverse Logic معیارهای مرکز، زمان تکمیل طولانی‌تر و مسیر کم‌هیجان‌تر را پس از حذف نقض‌های ساختاری بیان می‌کنند؛ QOW 1630 نمونهٔ Mimicry میان مثلث والد و اجزای آن را ارائه می‌دهد. جمع‌بندی و پروتکل آموزشی در [66 - NEoWave Chapter 12 Logic, Missing Waves and Pattern Mimicry](<66 - NEoWave Chapter 12 Logic, Missing Waves and Pattern Mimicry.md>) ثبت شد. متن کامل فصل دوازدهم، تمام جداول فیبوناچی/کانال و همه انواع Mimicry هنوز از منبع چاپی تطبیق داده نشده‌اند.
