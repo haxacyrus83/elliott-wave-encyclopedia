@@ -69,3 +69,5 @@
 - [غربال‌گر نامزدهای اصلاحی کلاسیک](<tools/classical_correction_screen.py>) و [۱۰ تست واحد](<tests/test_classical_correction_screen.py>)
 
 - [غربال‌گر هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) و [۸ تست واحد](<tests/test_classical_triangle_screen.py>)
+
+- [گیت یکپارچگی OHLCV](<tools/ohlcv_integrity_gate.py>) و [۱۱ تست واحد](<tests/test_ohlcv_integrity_gate.py>)
