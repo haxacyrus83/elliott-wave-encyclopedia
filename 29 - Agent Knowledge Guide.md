@@ -25,3 +25,7 @@
 
 ## اتصال پرونده‌های حل‌شده و قرارداد ماشین‌خوان
 برای آموزش تشخیص افتراقی و استدلال زمان‌مند، پرونده‌های فصل [72 - Advanced Worked Casebook](<72 - Advanced Worked Casebook.md>) را به ترتیب اجرا کن. برای هر خروجی، شناسنامه قواعد و قرارداد داده فصل [73 - Machine-Readable Rule Registry and Agent Data Contract](<73 - Machine-Readable Rule Registry and Agent Data Contract.md>) را رعایت کن. قواعد PARTIAL/UNVERIFIED/DISPUTED را بدون ارتقای مستند به VERIFIED به عنوان قانون قطعی اجرا نکن.
+
+
+## رجیستری ماشینی قواعد
+فایل [rules/elliott_rules.v1.json](<rules/elliott_rules.v1.json>) نمونه اولیه ساختاریافته برای ۱۰ قاعده کلاسیک و NEoWave است. همه موارد فعلاً PARTIAL هستند؛ Agent نباید آنها را VERIFIED یا اجرای کامل موتور قواعد تلقی کند. قبل از استفاده تولیدی، source locator دقیق، پیاده‌سازی predicate و اجرای fixtureها لازم است.
