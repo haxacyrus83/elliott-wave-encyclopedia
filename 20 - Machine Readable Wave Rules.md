@@ -68,3 +68,7 @@ Zigzag = M_A C_B M_C؛ A ضربه یا مورب آغازین، C ضربه یا �
 
 ## غربال محدود مثلث
 ابزار [tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) تنها پنج‌ضلعی هندسی A-E را غربال می‌کند؛ برچسب‌های 3 موجی باید مستقلاً تامین شوند. حالت Barrier یا هندسه غیرقابل طبقه‌بندی به صورت UNKNOWN باقی می‌ماند. تست‌ها: [tests/test_classical_triangle_screen.py](<tests/test_classical_triangle_screen.py>).
+
+
+## روش اندازه‌گیری موج سوم
+ارزیاب `tools/classical_impulse_checks.py` اکنون درصد حرکت را به عنوان روش پیش‌فرض مقایسه ۱،۳،۵ به کار می‌برد؛ مقدار برابر قدر مطلق تغییر تقسیم بر قیمت آغاز هر موج است. برای پژوهش‌های حساسیت می‌توان `wave3_measurement` را صریحاً `linear` یا `log` قرار داد. روش جایگزین نباید به قاعده منبعی درصدی نسبت داده شود.
