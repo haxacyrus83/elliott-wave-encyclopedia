@@ -35,6 +35,17 @@ class TestTriangleScreen(unittest.TestCase):
         self.assertEqual(r["geometry"],"UNCLASSIFIED_OR_BARRIER_GEOMETRY")
         self.assertEqual(r["status"],"UNKNOWN")
 
+
+    def test_downward_first_leg_contracting_triangle(self):
+        r=screen_triangle({"pivots":[10,0,8,2,6,4],"subdivisions":["3"]*5})
+        self.assertEqual(r["status"],"PASS")
+        self.assertEqual(r["geometry"],"CONTRACTING_GEOMETRY")
+
+    def test_downward_first_leg_expanding_triangle(self):
+        r=screen_triangle({"pivots":[6,4,8,2,10,0],"subdivisions":["3"]*5})
+        self.assertEqual(r["status"],"PASS")
+        self.assertEqual(r["geometry"],"EXPANDING_GEOMETRY")
+
     def test_requires_six_pivots(self):
         self.assertEqual(screen_triangle({"pivots":[0,1,0],"subdivisions":["3"]*5})["status"],"UNKNOWN")
 
