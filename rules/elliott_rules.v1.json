@@ -203,18 +203,20 @@
         "pattern": "NEOWAVE_ZIGZAG",
         "position": "WAVE_B"
       },
-      "predicate": "apply_QOW12_B_duration_constraint_only_within_its_stated_scope",
-      "measurement": "Use source-defined time boundaries and units.",
+      "predicate": "wave_B_in_a_NEoWave_Zigzag_must_not_be_shorter_in_time_than_both_waves_A_and_C",
+      "measurement": "Compare completed A, B and C elapsed durations on the same time basis; B shorter than both A and C invalidates the Zigzag candidate.",
       "exceptions": [
-        "Never generalize to all classical zigzags."
+        "This is a NEoWave-specific rule, not part of R.N. Elliott's original discoveries.",
+        "If B is shorter than both A and C, the observed three legs may be the first legs of a Neutral Triangle (more likely) or Expanding Triangle; Contracting Triangle is not an option under the stated condition.",
+        "Do not generalize to Classical Zigzags."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "NEoWave QOW 12; full source text should be retained",
+      "source_locator": "NEoWave QOW 12, 2005-09-26: https://www.neowave.com/qow/qow-archive-12.asp",
       "tests": {
-        "positive": "B duration satisfies source condition",
-        "negative": "B duration violates source condition",
-        "boundary": "Equal duration boundary",
-        "unknown": "Wave completion times unavailable"
+        "positive": "B duration is not shorter than both A and C",
+        "negative": "B duration is shorter than both A and C",
+        "boundary": "B duration equals the shorter of A/C",
+        "unknown": "Any of A/B/C completion times unavailable"
       }
     },
     {
@@ -288,6 +290,55 @@
         "negative": "Wrong segment count or an X-wave is used within the claimed Symmetrical",
         "boundary": "Nine legs and no X but similarity evidence is incomplete or unquantified",
         "unknown": "Segment boundaries or X-wave status unavailable"
+      }
+    },
+    {
+      "rule_id": "NEOWAVE_TRIANGLE_CLASSIFICATION_QOW24",
+      "school": "NEOWAVE",
+      "source_profile": "QOW_24_2005-12-19_POST_1990",
+      "rule_class": "PATTERN_CLASSIFICATION_GUIDELINE",
+      "scope": {
+        "pattern": "NEOWAVE_TRIANGLE",
+        "position": "A_C_E"
+      },
+      "predicate": "triangle_type_is_classified_by_the_largest_price_segment_among_A_C_E_not_by_B_or_D",
+      "measurement": "Compare price spans of A, C and E. A largest => Contracting; C largest => Neutral; E largest => Expanding. Record QOW-specific ratio guidelines separately and do not treat approximate/usually/rarely language as hard thresholds.",
+      "exceptions": [
+        "Neutral Triangle is a post-1990 NEoWave discovery, not orthodox Elliott.",
+        "B may exceed A in price without determining triangle type.",
+        "Standard/reverse alternation changes B/D relationships and channel geometry; see QOW 16."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "NEoWave QOW 24, 2005-12-19: https://www.neowave.com/qow/qow-archive-24.asp; QOW 3730, 2022-09-27: https://www.neowave.com/qow/qow-archive-3730.asp",
+      "tests": {
+        "positive": "A/C/E unique largest leg determines source family",
+        "negative": "Classify type using B or D as the decisive largest segment",
+        "boundary": "A, C and E tied or too close for a unique classification",
+        "unknown": "One or more A/C/E price spans missing"
+      }
+    },
+    {
+      "rule_id": "NEOWAVE_NESTED_TRIANGLE_VARIATIONS_QOW852",
+      "school": "NEOWAVE",
+      "source_profile": "QOW_852_2009-10-21_POST_1990",
+      "rule_class": "SOURCE_SPECIFIC_NESTING_RULE",
+      "scope": {
+        "pattern": "NEOWAVE_TRIANGLE",
+        "position": "NESTED_SUBWAVE"
+      },
+      "predicate": "expanding_E_may_be_neutral_or_expanding; contracting_E_may_be_contracting_or_neutral; neutral_C_or_E_may_be_contracting_neutral_or_expanding",
+      "measurement": "Record parent triangle type and nested child position explicitly.",
+      "exceptions": [
+        "Post-1990 Neutral Triangle discovery changed earlier nesting assumptions from Mastering Elliott Wave 1990.",
+        "Do not transfer this nesting table to Classical Elliott."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "NEoWave QOW 852, 2009-10-21: https://www.neowave.com/qow/qow-archive-852.asp",
+      "tests": {
+        "positive": "Nested child family matches the QOW852 parent-position table",
+        "negative": "Child family occupies a position excluded by the source table",
+        "boundary": "Incomplete child or parent type",
+        "unknown": "Parent or child type/position not established"
       }
     }
   ]
