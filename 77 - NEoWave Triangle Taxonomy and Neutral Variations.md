@@ -83,3 +83,7 @@ Reverse Alternation می‌تواند رفتار نوع مثلث را حفظ ک�
 
 ## ۱۲. مرز ادعا
 این فصل بازسازی آموزشی از پاسخ‌های رسمی QOW است، نه جایگزین کتاب، کل کتابخانه QOW یا مشاوره تخصصی. بعضی QOWها قواعد دقیق را در پرسش‌های دیگر تکمیل می‌کنند. هرجا متن مستقیم یا تلورانس عددی کافی نیست، وضعیت PARTIAL/UNKNOWN حفظ شود.
+
+
+## ابزار محاسباتی منبع‌محور
+[tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) حالت‌های QOW12 Zigzag-B duration، QOW24 triangle family/alternation و QOW852 nested triangle را اجرا می‌کند. خروجی QOW24 بر اساس بزرگ‌ترین A/C/E یک family candidate می‌دهد؛ نسبت‌های درصدی منبع همچنان guideline هستند. اجرا با JSON و `mode`های `QOW12_ZIGZAG`، `QOW24_TRIANGLE` و `QOW852_NESTING` انجام می‌شود. تست‌ها در `tests/test_neo_wave_source_diagnostics.py` هستند.
