@@ -269,3 +269,7 @@ GitHub Actions run 41 روی commit `bcc680ae4e41062d9441df3f49030d1c0b687b81` �
 
 ## ۲۸) اجرای CI پس از QOW98
 GitHub Actions run 44 روی commit `71b6dcad6c875fd125264c0e2f648c65fd38ff7c` با نتیجه success کامل شد: Schema، metadata رجیستری و **۷۵ تست واحد** موفق شدند. رجیستری اکنون ۱۶ قاعده دارد؛ QOW98 به عنوان پالایش منبع‌محور QOW509 ثبت شده است.
+
+
+## ۲۹) پوشش ساختاری Diametric و Symmetrical
+فصل 78 با QOW3، QOW5، QOW98، QOW120، QOW875، QOW1003، QOW2301 و QOW2360 اضافه شد. مرزهای تعداد شاخه، نبود X، تفاوت Similarity و تمایز از Triangle مستند شده‌اند. چون منابع مستقیم برای similarity تلورانس جامع نمی‌دهند، نتیجه ماشینی فقط candidate است و ارزیابی نهایی نامعین باقی می‌ماند.
