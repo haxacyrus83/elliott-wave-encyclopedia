@@ -293,3 +293,7 @@ GitHub Actions run 48 روی commit `8d16f79412601e25ebc9670c199c3cb5ad483bbe` �
 
 ## ۳۴) اجرای CI پس از قید Futures
 GitHub Actions run 51 روی commit `0e7017559756481c16352b2609d12e9d0ceaa602` با نتیجه success کامل شد: Schema، metadata رجیستری و **۷۹ تست واحد** موفق شدند. آزمون تازه هشدار Futures را ثبت می‌کند بدون آنکه قاعده هم‌پوشانی را خودکار لغو کند.
+
+
+## ۳۵) اجرای CI پس از کنترل Complexity
+GitHub Actions run 53 روی commit `3efa5e52b1d1b5ec2c468cd8e499ab557079d8ee` با نتیجه success کامل شد: Schema، metadata رجیستری و **۸۰ تست واحد** موفق شدند. QOW32 اکنون Monowave count کسری را UNKNOWN نگه می‌دارد.
