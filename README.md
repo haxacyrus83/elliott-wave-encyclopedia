@@ -57,3 +57,5 @@
 - [75 - اعتبارسنجی تجربی و کالیبراسیون احتمال](<75 - Empirical Validation and Probability Calibration.md>)
 - [JSON Schema رجیستری قواعد](<rules/elliott_rules.schema.json>)
 - [اعتبارسنج ساختاری رجیستری با Python استاندارد](<tools/validate_rule_registry.py>)
+
+- [ارزیاب اجرایی چهار قاعده Impulse کلاسیک](<tools/classical_impulse_checks.py>) و [آزمون‌های واحد](<tests/test_classical_impulse_checks.py>)
