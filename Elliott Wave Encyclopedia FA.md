@@ -625,3 +625,7 @@ Reverse Alternation می‌تواند رفتار نوع مثلث را حفظ ک�
 - [فصل 75 — اعتبارسنجی تجربی و کالیبراسیون احتمال](<75 - Empirical Validation and Probability Calibration.md>)
 - [فصل 76 — پرامپت سیستم Agent استاد الیوت](<76 - Master Elliott Agent System Prompt FA.md>)
 - [فصل 77 — طبقه‌بندی پیشرفته مثلث NEoWave](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>)
+
+
+### پالایش QOW 98 در تشخیص زودهنگام A/B
+اگر B حداقل 61.8٪ دامنه A را پوشش دهد ولی زمان کمتری از A ببرد، در پروفایل NEoWave، Flat/Zigzag/Triangle از تشخیص اولیه کنار می‌روند؛ Diametric/Symmetrical یا احتمال اینکه حرکت مشاهده‌شده فقط wave-a از B بزرگ‌تر باشد بررسی می‌شود. در B حدود 38.2٪ A، اگر مدت B بیشتر از A باشد، Triangle مطرح نیست و Zigzag می‌تواند نامزد باشد. تلورانس «حدود» در منبع عددی نشده است. منبع: https://www.neowave.com/qow/qow-archive-98.asp .
