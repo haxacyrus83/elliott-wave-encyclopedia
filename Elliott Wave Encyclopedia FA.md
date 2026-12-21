@@ -466,3 +466,5 @@ Combination = Pattern X Pattern [X Pattern]
 ## ضمائم تکمیلی برای آموزش و پیاده‌سازی Agent
 - [72 - Advanced Worked Casebook](<72 - Advanced Worked Casebook.md>) — دوازده پرونده مصنوعی مرحله‌به‌مرحله، شامل ضربه، اصلاح، مورب، درجه، پیوت و خطاهای پس‌نگر.
 - [73 - Machine-Readable Rule Registry and Agent Data Contract](<73 - Machine-Readable Rule Registry and Agent Data Contract.md>) — شناسنامه قاعده، وضعیت‌های سه‌حالته، قرارداد JSON و گیت انتشار.
+
+- [Machine-readable starter registry — rules/elliott_rules.v1.json](<rules/elliott_rules.v1.json>)
