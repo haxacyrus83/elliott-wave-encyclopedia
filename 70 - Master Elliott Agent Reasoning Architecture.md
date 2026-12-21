@@ -239,3 +239,7 @@ Scenario Manager باید خروجی را به دو لایه تقسیم کند: 
 | `tools/classical_triangle_screen.py` | شش پیوت و پنج برچسب A-E | تناوب، 3-3-3-3-3 ورودی، تغییر دامنه انقباضی/انبساطی | Barrier و مثلث کامل را تشخیص نمی‌دهد؛ UNKNOWN را حفظ کن |
 
 همه ابزارها از stdin JSON می‌خوانند و در `tests/` تست واحد دارند. هر تغییری باید در CI با Schema رجیستری و کل مجموعه تست‌ها اجرا شود. هیچ ابزار محدود را به عنوان موتور کامل Agent، پیش‌بینی‌گر یا تاییدکننده بازار معرفی نکن.
+
+
+## گیت اجرایی کیفیت OHLCV
+پیش از pivot detection، [tools/ohlcv_integrity_gate.py](<tools/ohlcv_integrity_gate.py>) را روی snapshot اجرا کن. FAIL یعنی تحلیل ساختاری متوقف شود؛ WARN یعنی اثر هشدار در شمارش/نتیجه درج شود؛ PASS فقط سازگاری محلی OHLCV است. provenance، venue، تعدیل قیمت و intrabar ordering همچنان باید جداگانه بررسی شوند.
