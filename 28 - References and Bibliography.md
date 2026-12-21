@@ -10,7 +10,7 @@ Lo, Mamaysky and Wang، Foundations of Technical Analysis: Computational Algorit
 Halbert White، A Reality Check for Data Snooping، Econometrica، ۲۰۰۰.
 Bailey و همکاران، The Probability of Backtest Overfitting، Journal of Computational Finance، ۲۰۱۷.
 ## وضعیت استناد
-این فهرست راهنمای مطالعه بر اساس دانش عمومی است. نسخه و صفحه قواعد هنوز با متن اصلی تطبیق داده نشده‌اند. برای هر قاعده در نسخه بعد، عنوان، ویرایش، صفحه، خلاصه و اختلاف منابع ثبت شود.
+این فهرست ترکیبی از آثار بنیادی، منابع اولیه برخط و منابع روش‌شناختی است. وضعیت هر قاعده در فصل ممیزی مربوط تعیین می‌شود؛ وجود یک منبع در این فهرست به معنی تایید همه ادعاهای منتسب به آن نیست. برای ادعاهای منبع‌محور، شناسه فصل/صفحه یا QOW و وضعیت تطبیق باید کنار همان قاعده باقی بماند.
 
 
 ## منابع رسمی NEoWave برای فصل دوازدهم و موضوعات مکمل
@@ -20,3 +20,28 @@ Bailey و همکاران، The Probability of Backtest Overfitting، Journal of 
 - Glenn Neely، [QOW 3976: Reverse Logic](https://www.neowave.com/qow/qow-archive-3976.asp)، ۲۵ اکتبر ۲۰۲۲.
 - Glenn Neely، [How to use the NEoWave Rule of Reverse Logic](https://www.neowave.com/neowave-rules-of-reverse-logic.asp)، مقاله آموزشی پس از وبینار ۲۰۲۳.
 - Glenn Neely، [QOW 1630: Triangle legs and mimicry](https://www.neowave.com/qow/qow-archive-1630.asp)، ۲ دسامبر ۲۰۱۴.
+
+
+## منابع اولیه کلاسیک — Elliott Wave International / Waveopedia
+- Elliott Wave International، [Motive Waves](https://www.elliottwave.com/waveopedia/motive-waves/): تمایز motive/corrective و قاعده موج سوم در قیاس با موج‌های کنشی.
+- Elliott Wave International، [Impulse](https://www.elliottwave.com/waveopedia/impulse/): ساختار 5-3-5-3-5، عدم هم‌پوشانی در Impulse و ملاحظات بازارهای cash در برابر futures.
+- Elliott Wave International، [Diagonals](https://www.elliottwave.com/waveopedia/elliott-wave-pattern-diagonals/): جایگاه Ending/Leading Diagonal، اختلاف تقسیم داخلی Leading و ساختار معمول 3-3-3-3-3.
+- Elliott Wave International، [Corrective Waves](https://www.elliottwave.com/waveopedia/corrective-waves/): خانواده Zigzag، Flat، Triangle و Combination.
+- Elliott Wave International، [Triangles](https://www.elliottwave.com/waveopedia/triangles/): جایگاه مثلث، پنج شاخه، انواع contracting/barrier/expanding، Running Triangle، thrust و استثنای نه‌شاخه.
+- Elliott Wave International، [Combinations](https://www.elliottwave.com/waveopedia/combinations/): Double/Triple Three، W-X-Y و تفاوت هدف زمانی ترکیب با هدف قیمتی زیگزاگ چندگانه.
+- Elliott Wave International، [Alternation](https://www.elliottwave.com/waveopedia/alternation/): تناوب به عنوان guideline و نمونه‌های آن در Impulse و اصلاح.
+
+## منابع اولیه NEoWave — پرسش‌های رسمی هفته
+- Glenn Neely، [QOW 3 — Diametric](https://www.neowave.com/qow/qow-archive-3.asp)، ۲۵ ژوئیه ۲۰۰۵: هفت شاخه A-G بدون X و تاریخ کشف پس از انتشار کتاب ۱۹۹۰.
+- Glenn Neely، [QOW 22 — Wave-5 confirmation](https://www.neowave.com/qow/qow-archive-22.asp)، ۵ دسامبر ۲۰۰۵: دو مرحله تایید پس از الگو و محدودیت زمانی خط ۲-۴/بازپس‌گیری.
+- Glenn Neely، [QOW 32 — Similarity and Balance](https://www.neowave.com/qow/qow-archive-32.asp)، ۱۳ فوریه ۲۰۰۶: افزودن Complexity به Price و Time پس از کتاب ۱۹۹۰.
+- Glenn Neely، [QOW 78 — Price or Time Similarity](https://www.neowave.com/qow/qow-archive-78.asp)، ۲۰ سپتامبر ۲۰۰۶: حد یک‌سوم در قیمت یا زمان و کافی بودن یکی از دو بعد برای نامزد هم‌درجه.
+- Glenn Neely، [QOW 509 — Early corrective diagnosis](https://www.neowave.com/qow/qow-archive-509.asp)، ۵ نوامبر ۲۰۰۸: غربال اولیه خانواده با مدت B در برابر A و شدت A در مثلث‌های انقباضی/انبساطی.
+- Glenn Neely، [QOW 875 — Diametric time similarity](https://www.neowave.com/qow/qow-archive-875.asp)، ۳۰ دسامبر ۲۰۰۹: زمان شاخه‌ها، سقف پیچیدگی و یک استثنای معمول؛ عبارت درصدی متن منبع ابهام تایپی دارد و نباید بی‌قید به قانون سخت تبدیل شود.
+- Glenn Neely، [QOW 2301 — Diametric overlap](https://www.neowave.com/qow/qow-archive-2301.asp)، ۲ ژوئن ۲۰۲۰: هم‌پوشانی B/D و D/F برای Diametric الزامی نیست و شباهت زمانی چند شاخه ویژگی کلیدی است.
+
+## منبع اولیه توسعه NEoWave در دهه ۱۹۹۰
+- Glenn Neely، [Futures, September 1996 — selected article PDF](https://www.neowave.com/downloads/articles/1996-FuturesArticlesSmall.pdf): تمایز Neutral Triangle، سه بعد Extension (price/time/complexity) و self-confirmation؛ منبع متأخر نسبت به کتاب ۱۹۹۰ و باید با تاریخ انتشار برچسب بخورد.
+
+## یادداشت روش‌شناختی
+منابع EWI و NEoWave نماینده دو دستگاه نظری جدا هستند. هیچ‌یک به تنهایی شاهد تجربی مستقل برای سودآوری یا دقت پیش‌بینی نظریه نیستند. پژوهش تجربی باید بر اساس فصل 23 و 75 و با داده خارج از نمونه انجام شود.
