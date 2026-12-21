@@ -259,3 +259,5 @@ Scenario Manager باید خروجی را به دو لایه تقسیم کند: 
 
 ## ابزارهای مثلث NEoWave
 از غربال QOW12 برای شرط زمانی B در Zigzag، QOW24 برای نوع A/C/E و Standard/Reverse Alternation و QOW852 برای nested-triangle table استفاده کن. هر خروجی باید QOW/نسخه داشته باشد؛ نوع مثلث را از B/D تعیین نکن.
+
+QOW16 را فقط پس از تعیین family از A/C/E اجرا کن؛ B/D صرفاً variation را مشخص می‌کند.
