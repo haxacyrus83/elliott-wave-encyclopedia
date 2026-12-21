@@ -63,3 +63,7 @@ https://www.neowave.com/neowave-rules-of-reverse-logic.asp
 
 ## ممیزی مستقیم فصل هشتم، صفحات چاپی ۸-۱ تا ۸-۲۷
 تصاویر تمام این صفحات بازبینی و تعریف Complex Polywave، Multiwave، Macrowave، شروط X کوچک و بزرگ، الگوهای Double/Triple Zigzag و Double/Triple Three، دو بعد Intricacy/Construction تناوب و استقلال Extension و Subdivision در [63 - NEoWave Chapter 8 Complex Waves Audit](<63 - NEoWave Chapter 8 Complex Waves Audit.md>) بازآرایی شدند. اعداد نسبت‌ها در این بخش به زمینهٔ ساختار فشرده‌شده تعلق دارند؛ به کل NEoWave تعمیم بی‌منبع نده.
+
+
+## ممیزی مستقیم فصل نهم، صفحات چاپی ۹-۱ تا ۹-۱۰
+قواعد Trendline Touchpoints، Time Rule (سه موج مجاور هم‌درجه نمی‌توانند همه هم‌زمان تقریباً هم‌مدت باشند)، Independent Rule، Simultaneous Occurrence، دو وجه Exception Rule، ضرورت حفظ Structure و انعطاف Progress Labels از اسکن مستقیم بررسی و در [64 - NEoWave Chapter 9 Basic Extensions and Exception Logic](<64 - NEoWave Chapter 9 Basic Extensions and Exception Logic.md>) بازنویسی شد. تلورانس عددی عمومی یا استثنای نامحدود از این صفحات استنتاج نشده است.
