@@ -297,3 +297,7 @@ GitHub Actions run 51 روی commit `0e7017559756481c16352b2609d12e9d0ceaa602` �
 
 ## ۳۵) اجرای CI پس از کنترل Complexity
 GitHub Actions run 53 روی commit `3efa5e52b1d1b5ec2c468cd8e499ab557079d8ee` با نتیجه success کامل شد: Schema، metadata رجیستری و **۸۰ تست واحد** موفق شدند. QOW32 اکنون Monowave count کسری را UNKNOWN نگه می‌دارد.
+
+
+## ۳۶) هم‌پوشانی B/D در Triangle کلاسیک
+غربال‌گر مثلث اکنون هم‌پوشانی واقعی B/D را کنترل می‌کند و تست عدم هم‌پوشانی نیز افزوده شد. این شرط با QOW2301 برای تمایز Triangle از Diametric مستند شده است؛ نبود overlap در Diametric به تنهایی دلیل رد نیست.
