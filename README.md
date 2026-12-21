@@ -81,3 +81,5 @@ GitHub Actions run 23: JSON Schema، رجیستری قواعد و ۵۲ تست و
 - [غربال ساختاری Diametric و Symmetrical (QOW 3/5)](<tools/neo_wave_source_diagnostics.py>)؛ شباهت بدون آستانه منبعی به صورت نامعین باقی می‌ماند.
 
 - [NEoWave Triangle Taxonomy and Neutral Variations](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>) — طبقه‌بندی Contracting/Neutral/Expanding، Reverse Alternation و تودرتویی.
+
+- ابزار NEoWave اکنون غربال‌های QOW12، QOW24 و QOW852 را نیز پوشش می‌دهد؛ محدودیت‌ها در فصل 77 و فصل 51 مستند شده‌اند.
