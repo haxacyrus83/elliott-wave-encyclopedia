@@ -28,6 +28,13 @@ def qow509(data: dict[str,Any]) -> dict[str,Any]:
             "A_duration":a,"B_duration":b,"B_to_A_duration_ratio":b/a,
             "early_family_diagnostic":family,
             "limitation":"Early family filter only; it does not prove a pattern or replace later structural rules."}
+    pa=positive(data.get("A_price_span")); pb=positive(data.get("B_price_span"))
+    if pa is not None and pb is not None:
+        price_ratio=pb/pa
+        result["B_to_A_price_ratio"]=price_ratio
+        if price_ratio>=0.618 and b<a:
+            result["deep_B_shorter_time_note"]="QOW 509 also allows a Triangle/Diametric/Symmetrical candidate OR the observed B may be a smaller wave-a within a larger B."
+        result["38_2_percent_note"]="If B is approximately 38.2% of A in price, QOW 509 says a NEoWave Neutral Triangle requires B to take less time than A. The source supplies no universal numeric tolerance for 'approximately'; assess manually."
     segs=data.get("triangle_segments")
     if segs is not None:
         if not isinstance(segs,list) or len(segs)!=3:
