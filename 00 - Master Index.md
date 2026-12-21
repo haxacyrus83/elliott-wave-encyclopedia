@@ -137,3 +137,6 @@
 
 - [غربال‌گر محدود مثلث A-E](<tools/classical_triangle_screen.py>)
 - [تست‌های مثلث](<tests/test_classical_triangle_screen.py>)
+
+- [گیت کیفیت و یکپارچگی داده OHLCV](<tools/ohlcv_integrity_gate.py>)
+- [آزمون‌های گیت داده](<tests/test_ohlcv_integrity_gate.py>)
