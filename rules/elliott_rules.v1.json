@@ -423,6 +423,30 @@
         "boundary": "Leading subdivision label disputed between source-observed variants",
         "unknown": "Internal subwaves or parent position unavailable"
       }
+    },
+    {
+      "rule_id": "CLASSIC_IMPULSE_W4_NOT_FULL_RETRACE",
+      "school": "CLASSICAL",
+      "source_profile": "EWI_WAVEOPEDIA_MOTIVE_WAVES_2023",
+      "rule_class": "HARD",
+      "scope": {
+        "pattern": "STANDARD_IMPULSE",
+        "position": "WAVE_4_VS_WAVE_3"
+      },
+      "predicate": "wave_4_must_retrace_less_than_100_percent_of_wave_3",
+      "measurement": "For an up impulse, wave-4 internal low must remain strictly above wave-3 start; for a down impulse, wave-4 internal high must remain strictly below wave-3 start. Exact touch is a 100% retracement and fails under the EWI wording.",
+      "exceptions": [
+        "Keep distinct from the separate wave-4/no-overlap-with-wave-1 rule.",
+        "Source edition and boundary convention must be recorded if another text uses a non-strict boundary."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "Elliott Wave International Waveopedia, Motive Waves: https://www.elliottwave.com/waveopedia/motive-waves/",
+      "tests": {
+        "positive": "Wave 4 retraces strictly less than 100% of wave 3",
+        "negative": "Wave 4 touches or passes the start of wave 3",
+        "boundary": "Exact touch at wave-3 origin fails under strict EWI profile",
+        "unknown": "Wave-3 start or wave-4 internal extreme unavailable"
+      }
     }
   ]
 }
