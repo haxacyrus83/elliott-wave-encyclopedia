@@ -34,5 +34,5 @@ jobs:
         run: python tools/validate_rule_schema.py
       - name: Validate registry structure
         run: python tools/validate_rule_registry.py rules/elliott_rules.v1.json
-      - name: Run classical impulse unit tests
+      - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
