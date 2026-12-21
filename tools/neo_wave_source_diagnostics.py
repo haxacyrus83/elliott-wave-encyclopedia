@@ -14,6 +14,11 @@ def positive(v: Any) -> float | None:
     except (TypeError,ValueError): return None
     return x if math.isfinite(x) and x>0 else None
 
+def positive_count(v: Any) -> int | None:
+    n=positive(v)
+    if n is None or not n.is_integer(): return None
+    return int(n)
+
 def ratio_small_large(a: float,b: float) -> float:
     return min(a,b)/max(a,b)
 
@@ -68,7 +73,7 @@ def qow78_32(data: dict[str,Any]) -> dict[str,Any]:
         return {"status":"UNKNOWN","reason":"two adjacent wave-group records required"}
     p1=positive(g1.get("price_span"));p2=positive(g2.get("price_span"))
     t1=positive(g1.get("duration"));t2=positive(g2.get("duration"))
-    n1=positive(g1.get("monowave_count"));n2=positive(g2.get("monowave_count"))
+    n1=positive_count(g1.get("monowave_count"));n2=positive_count(g2.get("monowave_count"))
     if None in (p1,p2,t1,t2):
         return {"status":"UNKNOWN","reason":"positive price spans and durations required"}
     pr=ratio_small_large(p1,p2);tr=ratio_small_large(t1,t2)
@@ -103,7 +108,7 @@ def _pattern_geometry(data: dict[str,Any], expected_legs: int, family: str) -> d
     dimensions=("duration","monowave_count") if family=="DIAMETRIC" else ("price_span","duration","monowave_count")
     ratios={}
     for dim in dimensions:
-        values=[positive(s.get(dim)) if isinstance(s,dict) else None for s in segs]
+        values=[(positive_count(s.get(dim)) if dim=="monowave_count" else positive(s.get(dim))) if isinstance(s,dict) else None for s in segs]
         if any(v is None for v in values):
             ratios[dim]="UNKNOWN"
         else:
