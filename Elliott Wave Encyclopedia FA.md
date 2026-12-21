@@ -468,3 +468,10 @@ Combination = Pattern X Pattern [X Pattern]
 - [73 - Machine-Readable Rule Registry and Agent Data Contract](<73 - Machine-Readable Rule Registry and Agent Data Contract.md>) — شناسنامه قاعده، وضعیت‌های سه‌حالته، قرارداد JSON و گیت انتشار.
 
 - [Machine-readable starter registry — rules/elliott_rules.v1.json](<rules/elliott_rules.v1.json>)
+
+
+## ضمائم مهندسی داده و اعتبارسنجی تجربی
+- [74 - Market Data Engineering and Integrity Protocol](<74 - Market Data Engineering and Integrity Protocol.md>)
+- [75 - Empirical Validation and Probability Calibration](<75 - Empirical Validation and Probability Calibration.md>)
+- [rules/elliott_rules.schema.json](<rules/elliott_rules.schema.json>)
+- [tools/validate_rule_registry.py](<tools/validate_rule_registry.py>)
