@@ -340,6 +340,30 @@
         "boundary": "Incomplete child or parent type",
         "unknown": "Parent or child type/position not established"
       }
+    },
+    {
+      "rule_id": "NEOWAVE_TRIANGLE_REVERSE_ALTERNATION_QOW16",
+      "school": "NEOWAVE",
+      "source_profile": "QOW_16_2005-10-24_POST_1990",
+      "rule_class": "SOURCE_SPECIFIC_VARIATION_RULE",
+      "scope": {
+        "pattern": "NEOWAVE_TRIANGLE",
+        "position": "B_VS_D"
+      },
+      "predicate": "B_D_relative_size_identifies_standard_or_reverse_alternation_given_triangle_type",
+      "measurement": "Contracting: standard B>D, reverse D>B. Expanding: standard D>B, reverse B>D. Neutral: standard B<D, reverse B>D. Determine triangle type separately from A/C/E.",
+      "exceptions": [
+        "B/D relationship does not determine triangle type.",
+        "Do not apply to Classical Elliott triangle taxonomy."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "NEoWave QOW 16, 2005-10-24: https://www.neowave.com/qow/qow-archive-16.asp",
+      "tests": {
+        "positive": "B/D relation matches the standard or reverse relationship for a known triangle type",
+        "negative": "B/D relation is incorrectly mapped for the selected type",
+        "boundary": "B equals D so alternation direction is not distinguished",
+        "unknown": "Triangle type or B/D price spans unavailable"
+      }
     }
   ]
 }
