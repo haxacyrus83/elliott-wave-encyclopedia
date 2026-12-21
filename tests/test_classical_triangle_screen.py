@@ -46,6 +46,13 @@ class TestTriangleScreen(unittest.TestCase):
         self.assertEqual(r["status"],"PASS")
         self.assertEqual(r["geometry"],"EXPANDING_GEOMETRY")
 
+
+    def test_b_d_price_territory_must_overlap(self):
+        r=screen_triangle({"pivots":[0,10,2,15,12,18],"subdivisions":["3"]*5})
+        self.assertEqual(r["status"],"FAIL")
+        check=next(x for x in r["checks"] if x["rule_id"]=="TRIANGLE_B_D_PRICE_OVERLAP")
+        self.assertEqual(check["status"],"FAIL")
+
     def test_requires_six_pivots(self):
         self.assertEqual(screen_triangle({"pivots":[0,1,0],"subdivisions":["3"]*5})["status"],"UNKNOWN")
 
