@@ -50,3 +50,10 @@
 - [73 - Machine-Readable Rule Registry and Agent Data Contract](<73 - Machine-Readable Rule Registry and Agent Data Contract.md>)
 
 - [Machine-readable starter registry — rules/elliott_rules.v1.json](<rules/elliott_rules.v1.json>)
+
+
+## ضمائم تکمیلی مهندسی و اعتبارسنجی
+- [74 - مهندسی داده بازار و کنترل یکپارچگی](<74 - Market Data Engineering and Integrity Protocol.md>)
+- [75 - اعتبارسنجی تجربی و کالیبراسیون احتمال](<75 - Empirical Validation and Probability Calibration.md>)
+- [JSON Schema رجیستری قواعد](<rules/elliott_rules.schema.json>)
+- [اعتبارسنج ساختاری رجیستری با Python استاندارد](<tools/validate_rule_registry.py>)
