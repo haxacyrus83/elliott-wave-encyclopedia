@@ -36,20 +36,23 @@ def screen_triangle(data: dict[str,Any]) -> dict[str,Any]:
     subdivision_status=["UNKNOWN" if s is None else ("PASS" if s=="3" else "FAIL") for s in subdivisions]
     # Alternating pivot sequence: p0,p2,p4 are one side; p1,p3,p5 the other.
     even=p[0::2]; odd=p[1::2]
-    contracting=all(even[i]<even[i+1] for i in range(2)) and all(odd[i]>odd[i+1] for i in range(2))
-    expanding=all(even[i]>even[i+1] for i in range(2)) and all(odd[i]<odd[i+1] for i in range(2))
-    # Orientation may be mirrored; classify contraction/expansion by range width
-    # at successive alternating pivot pairs rather than assuming even pivots are lows.
-    widths=[abs(odd[i]-even[i]) for i in range(3)]
+    # Both boundary lines must converge/diverge; shrinking A/C/E legs alone is insufficient.
+    if directions[0] > 0:
+        lower, upper = even, odd
+    else:
+        upper, lower = even, odd
+    widths=[upper[i]-lower[i] for i in range(3)]
+    boundaries_contract=(all(upper[i]>upper[i+1] for i in range(2)) and all(lower[i]<lower[i+1] for i in range(2)))
+    boundaries_expand=(all(upper[i]<upper[i+1] for i in range(2)) and all(lower[i]>lower[i+1] for i in range(2)))
     width_contract=widths[0]>widths[1]>widths[2]
     width_expand=widths[0]<widths[1]<widths[2]
-    if width_contract: geometry="CONTRACTING_GEOMETRY"
-    elif width_expand: geometry="EXPANDING_GEOMETRY"
+    if boundaries_contract and width_contract: geometry="CONTRACTING_GEOMETRY"
+    elif boundaries_expand and width_expand: geometry="EXPANDING_GEOMETRY"
     else: geometry="UNCLASSIFIED_OR_BARRIER_GEOMETRY"
     checks=[
         {"rule_id":"TRIANGLE_ALTERNATING_LEGS","status":"PASS" if alternating else "FAIL"},
         {"rule_id":"TRIANGLE_A_TO_E_SUBDIVISION_3","status":"FAIL" if "FAIL" in subdivision_status else ("UNKNOWN" if "UNKNOWN" in subdivision_status else "PASS")},
-        {"rule_id":"TRIANGLE_CONTRACTING_OR_EXPANDING_RANGE","status":"PASS" if width_contract or width_expand else "UNKNOWN"}
+        {"rule_id":"TRIANGLE_BOTH_BOUNDARIES_AND_RANGE","status":"PASS" if (boundaries_contract and width_contract) or (boundaries_expand and width_expand) else "UNKNOWN"}
     ]
     statuses=[x["status"] for x in checks]
     status="FAIL" if "FAIL" in statuses else ("UNKNOWN" if "UNKNOWN" in statuses else "PASS")
