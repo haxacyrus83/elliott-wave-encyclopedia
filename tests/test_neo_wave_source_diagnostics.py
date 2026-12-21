@@ -56,6 +56,12 @@ class TestSimilarity(unittest.TestCase):
            "group_2":{"price_span":100,"duration":30,"monowave_count":8}}
         self.assertEqual(qow78_32(d)["qow78_price_or_time_candidate"],"FAIL")
 
+
+    def test_fractional_monowave_count_is_unknown(self):
+        d={"group_1":{"price_span":40,"duration":5,"monowave_count":2.5},
+           "group_2":{"price_span":100,"duration":30,"monowave_count":8}}
+        self.assertEqual(qow78_32(d)["qow32_complexity_similarity"],"UNKNOWN")
+
     def test_complexity_unknown_when_counts_missing(self):
         d={"group_1":{"price_span":40,"duration":5},
            "group_2":{"price_span":100,"duration":30}}
