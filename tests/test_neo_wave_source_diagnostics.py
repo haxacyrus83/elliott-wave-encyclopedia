@@ -1,5 +1,5 @@
 import unittest
-from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical, qow12_zigzag_b_duration, qow24_triangle, qow852_nested_triangle
+from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical, qow12_zigzag_b_duration, qow24_triangle, qow852_nested_triangle, qow16_triangle_alternation
 
 class TestQOW509(unittest.TestCase):
     def test_b_equal_a_keeps_flat_zigzag_possible(self):
@@ -118,5 +118,18 @@ class TestNEoWaveTriangleRules(unittest.TestCase):
 
     def test_qow852_unspecified_parent_position_unknown(self):
         self.assertEqual(qow852_nested_triangle({"parent_type":"EXPANDING","child_position":"C","child_type":"NEUTRAL"})["status"],"UNKNOWN")
+
+
+    def test_qow16_contracting_standard(self):
+        self.assertEqual(qow16_triangle_alternation({"triangle_type":"CONTRACTING","B_price_span":8,"D_price_span":5})["alternation_candidate"],"STANDARD")
+
+    def test_qow16_expanding_reverse(self):
+        self.assertEqual(qow16_triangle_alternation({"triangle_type":"EXPANDING","B_price_span":8,"D_price_span":5})["alternation_candidate"],"REVERSE")
+
+    def test_qow16_neutral_standard(self):
+        self.assertEqual(qow16_triangle_alternation({"triangle_type":"NEUTRAL","B_price_span":4,"D_price_span":6})["alternation_candidate"],"STANDARD")
+
+    def test_qow16_equal_b_and_d_unknown(self):
+        self.assertEqual(qow16_triangle_alternation({"triangle_type":"NEUTRAL","B_price_span":5,"D_price_span":5})["status"],"UNKNOWN")
 
 if __name__=="__main__": unittest.main()
