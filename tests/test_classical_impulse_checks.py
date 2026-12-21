@@ -25,7 +25,7 @@ class TestClassicalImpulseChecks(unittest.TestCase):
 
     def test_wave_three_not_beyond_wave_one(self):
         d = valid_up()
-        d["waves"][2]["high"] = 119
+        d["waves"][2].update(end=119, high=119)
         self.assertEqual(evaluate_standard_impulse(d)["checks"][1]["status"], "FAIL")
 
     def test_wave_three_shortest(self):
