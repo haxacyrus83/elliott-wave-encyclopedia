@@ -87,3 +87,7 @@ Reverse Alternation می‌تواند رفتار نوع مثلث را حفظ ک�
 
 ## ابزار محاسباتی منبع‌محور
 [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) حالت‌های QOW12 Zigzag-B duration، QOW24 triangle family/alternation و QOW852 nested triangle را اجرا می‌کند. خروجی QOW24 بر اساس بزرگ‌ترین A/C/E یک family candidate می‌دهد؛ نسبت‌های درصدی منبع همچنان guideline هستند. اجرا با JSON و `mode`های `QOW12_ZIGZAG`، `QOW24_TRIANGLE` و `QOW852_NESTING` انجام می‌شود. تست‌ها در `tests/test_neo_wave_source_diagnostics.py` هستند.
+
+
+## اجرای ماتریس Standard/Reverse Alternation
+حالت `QOW16_ALTERNATION` در [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) با دریافت triangle_type و دامنه قیمت B/D، گونه Standard یا Reverse را غربال می‌کند. این نتیجه نوع مثلث را تعیین نمی‌کند؛ نوع باید از A/C/E معلوم شده باشد.
