@@ -5,79 +5,79 @@
 هشت ترم پیشنهادی به ترتیب پیش‌نیاز. هر ترم پس از تسلط نظری بر ترم قبلی آغاز شود.
 
 ### ۱. مبانی و زبان
-- [[Elliott Wave Encyclopedia FA]] (مرجع پیوسته، فصل‌های ۱ تا ۹ پیشرفته)
-- [[02 - Advanced Wave Theory]]
-- [[03 - Hard Rules and Guidelines]]
-- [[09 - Wave Degrees and Fractals]]
-- [[35 - Wave Degree and Time Semantics]]
-- [[36 - Terminology and Rule Boundaries]]
-- [[50 - Bilingual Elliott Glossary]]
+- [Elliott Wave Encyclopedia FA](<Elliott Wave Encyclopedia FA.md>) (مرجع پیوسته، فصل‌های ۱ تا ۹ پیشرفته)
+- [02 - Advanced Wave Theory](<02 - Advanced Wave Theory.md>)
+- [03 - Hard Rules and Guidelines](<03 - Hard Rules and Guidelines.md>)
+- [09 - Wave Degrees and Fractals](<09 - Wave Degrees and Fractals.md>)
+- [35 - Wave Degree and Time Semantics](<35 - Wave Degree and Time Semantics.md>)
+- [36 - Terminology and Rule Boundaries](<36 - Terminology and Rule Boundaries.md>)
+- [50 - Bilingual Elliott Glossary](<50 - Bilingual Elliott Glossary.md>)
 
 ### ۲. ساختارهای انگیزشی
-- [[04 - Impulse Wave Mastery]]
-- [[05 - Diagonal Wave Mastery]]
-- [[37 - Diagonal Structures]]
-- [[42 - Extensions, Truncations and Failure Patterns]]
+- [04 - Impulse Wave Mastery](<04 - Impulse Wave Mastery.md>)
+- [05 - Diagonal Wave Mastery](<05 - Diagonal Wave Mastery.md>)
+- [37 - Diagonal Structures](<37 - Diagonal Structures.md>)
+- [42 - Extensions, Truncations and Failure Patterns](<42 - Extensions, Truncations and Failure Patterns.md>)
 
 ### ۳. اصلاح‌ها
-- [[06 - Corrective Wave Mastery]]
-- [[07 - Complex Corrections]]
-- [[38 - Triangle Structures]]
-- [[39 - Complex Corrections and Combinations]]
-- [[53 - Rare Structures and Exceptions]]
-- [[33 - Advanced Correction Laboratory]]
+- [06 - Corrective Wave Mastery](<06 - Corrective Wave Mastery.md>)
+- [07 - Complex Corrections](<07 - Complex Corrections.md>)
+- [38 - Triangle Structures](<38 - Triangle Structures.md>)
+- [39 - Complex Corrections and Combinations](<39 - Complex Corrections and Combinations.md>)
+- [53 - Rare Structures and Exceptions](<53 - Rare Structures and Exceptions.md>)
+- [33 - Advanced Correction Laboratory](<33 - Advanced Correction Laboratory.md>)
 
 ### ۴. اندازه‌گیری و هندسه
-- [[08 - Fibonacci Mastery]]
-- [[10 - Channeling Techniques]]
-- [[11 - Visual Pattern Atlas]]
-- [[40 - Fibonacci Measurement Framework]]
-- [[41 - Elliott Channeling Methods]]
-- [[44 - Wave Time and Duration]]
-- [[45 - Advanced Alternation Principles]]
+- [08 - Fibonacci Mastery](<08 - Fibonacci Mastery.md>)
+- [10 - Channeling Techniques](<10 - Channeling Techniques.md>)
+- [11 - Visual Pattern Atlas](<11 - Visual Pattern Atlas.md>)
+- [40 - Fibonacci Measurement Framework](<40 - Fibonacci Measurement Framework.md>)
+- [41 - Elliott Channeling Methods](<41 - Elliott Channeling Methods.md>)
+- [44 - Wave Time and Duration](<44 - Wave Time and Duration.md>)
+- [45 - Advanced Alternation Principles](<45 - Advanced Alternation Principles.md>)
 
 ### ۵. استدلال ساختاری
-- [[12 - Differential Pattern Diagnosis]]
-- [[13 - Alternative Wave Counts]]
-- [[14 - Invalidation Rules]]
-- [[15 - Expert Decision Framework]]
-- [[22 - Common and Advanced Mistakes]]
-- [[30 - Structural Reasoning Workshop]]
-- [[31 - Advanced Grammar Laboratory]]
-- [[43 - Multidegree Structural Integration]]
-- [[47 - Structural Diagnosis Manual]]
-- [[48 - Alternative Counts and Invalidation]]
-- [[49 - Rule Hierarchy and Evidence]]
+- [12 - Differential Pattern Diagnosis](<12 - Differential Pattern Diagnosis.md>)
+- [13 - Alternative Wave Counts](<13 - Alternative Wave Counts.md>)
+- [14 - Invalidation Rules](<14 - Invalidation Rules.md>)
+- [15 - Expert Decision Framework](<15 - Expert Decision Framework.md>)
+- [22 - Common and Advanced Mistakes](<22 - Common and Advanced Mistakes.md>)
+- [30 - Structural Reasoning Workshop](<30 - Structural Reasoning Workshop.md>)
+- [31 - Advanced Grammar Laboratory](<31 - Advanced Grammar Laboratory.md>)
+- [43 - Multidegree Structural Integration](<43 - Multidegree Structural Integration.md>)
+- [47 - Structural Diagnosis Manual](<47 - Structural Diagnosis Manual.md>)
+- [48 - Alternative Counts and Invalidation](<48 - Alternative Counts and Invalidation.md>)
+- [49 - Rule Hierarchy and Evidence](<49 - Rule Hierarchy and Evidence.md>)
 
 ### ۶. مکاتب و روان‌شناسی
-- [[16 - Market Psychology]]
-- [[17 - Classical and Modern Schools]]
-- [[18 - Advanced NEoWave Theory]]
-- [[46 - Elliott Schools and Source Boundaries]]
-- [[51 - NEoWave Advanced Source Notes]]
-- [[52 - Crowd Psychology and Wave Narratives]]
-- [[55 - NEoWave Terminal and Extension]]
-- [[56 - NEoWave Confirmation Logic]]
+- [16 - Market Psychology](<16 - Market Psychology.md>)
+- [17 - Classical and Modern Schools](<17 - Classical and Modern Schools.md>)
+- [18 - Advanced NEoWave Theory](<18 - Advanced NEoWave Theory.md>)
+- [46 - Elliott Schools and Source Boundaries](<46 - Elliott Schools and Source Boundaries.md>)
+- [51 - NEoWave Advanced Source Notes](<51 - NEoWave Advanced Source Notes.md>)
+- [52 - Crowd Psychology and Wave Narratives](<52 - Crowd Psychology and Wave Narratives.md>)
+- [55 - NEoWave Terminal and Extension](<55 - NEoWave Terminal and Extension.md>)
+- [56 - NEoWave Confirmation Logic](<56 - NEoWave Confirmation Logic.md>)
 
 ### ۷. روش علمی و محاسبات
-- [[19 - Computational Wave Recognition]]
-- [[20 - Machine Readable Wave Rules]]
-- [[23 - Scientific Evidence]]
-- [[24 - Research and Validation]]
-- [[32 - Causal Analysis Laboratory]]
+- [19 - Computational Wave Recognition](<19 - Computational Wave Recognition.md>)
+- [20 - Machine Readable Wave Rules](<20 - Machine Readable Wave Rules.md>)
+- [23 - Scientific Evidence](<23 - Scientific Evidence.md>)
+- [24 - Research and Validation](<24 - Research and Validation.md>)
+- [32 - Causal Analysis Laboratory](<32 - Causal Analysis Laboratory.md>)
 
 ### ۸. ارزیابی نظری و منابع
-- [[25 - Expert Examination]]
-- [[26 - Examination Answers]]
-- [[27 - Mastery Evaluation]]
-- [[28 - References and Bibliography]]
-- [[54 - Source Register and Curriculum Addendum]]
-- [[29 - Agent Knowledge Guide]]
-- [[57 - Academic Quality and Agent Competency Framework]]
+- [25 - Expert Examination](<25 - Expert Examination.md>)
+- [26 - Examination Answers](<26 - Examination Answers.md>)
+- [27 - Mastery Evaluation](<27 - Mastery Evaluation.md>)
+- [28 - References and Bibliography](<28 - References and Bibliography.md>)
+- [54 - Source Register and Curriculum Addendum](<54 - Source Register and Curriculum Addendum.md>)
+- [29 - Agent Knowledge Guide](<29 - Agent Knowledge Guide.md>)
+- [57 - Academic Quality and Agent Competency Framework](<57 - Academic Quality and Agent Competency Framework.md>)
 
 ### پیوست اختیاری و خارج از برنامه فعلی
-- [[21 - Real Market Case Studies]]
-- [[34 - BTC Historical Case Study]]
+- [21 - Real Market Case Studies](<21 - Real Market Case Studies.md>)
+- [34 - BTC Historical Case Study](<34 - BTC Historical Case Study.md>)
 
 ## اهداف قابل سنجش
 | ترم | خروجی نظری |
