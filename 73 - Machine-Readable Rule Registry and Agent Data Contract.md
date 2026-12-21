@@ -164,3 +164,7 @@
 
 
 برای اجرای QOW12، ورودی باید `C_complete=true` داشته باشد؛ بدون تکمیل C، predicate نتیجه UNKNOWN می‌دهد.
+
+
+## ۱۱. پالایش QOW98
+قاعده `NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98` رابطه B/A price و time را برای پالایش QOW509 ثبت می‌کند. در B/A قیمتی حداقل 61.8% و مدت B کوتاه‌تر از A، Flat/Zigzag/Triangle از نامزدهای این تشخیص کنار می‌روند؛ Diametric/Symmetrical یا زیرموج a از B بزرگ‌تر بررسی می‌شود. مورد حدود 38.2% به علت نبود تلورانس عددی، یادداشت کیفی باقی می‌ماند.
