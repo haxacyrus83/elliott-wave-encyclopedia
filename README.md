@@ -61,3 +61,5 @@
 - [ارزیاب اجرایی چهار قاعده Impulse کلاسیک](<tools/classical_impulse_checks.py>) و [آزمون‌های واحد](<tests/test_classical_impulse_checks.py>)
 
 - [GitHub Actions — اعتبارسنجی رجیستری و تست‌های Impulse](<.github/workflows/validate-rule-registry.yml>)
+
+- [اعتبارسنج JSON Schema](<tools/validate_rule_schema.py>)
