@@ -251,3 +251,7 @@ Scenario Manager باید خروجی را به دو لایه تقسیم کند: 
 
 ## خانواده‌های کمیاب NEoWave
 برای Diametric و Symmetrical از غربال محدود QOW3/QOW5 استفاده کن. هفت شاخه A-G بدون X برای Diametric و نه شاخه A-I بدون X برای Symmetrical، فقط شرط ابتدایی‌اند. شباهت زمان/پیچیدگی یا قیمت/زمان/پیچیدگی را با نسبت‌های مشاهده‌شده نمایش بده، اما چون تلورانس عددی قطعی از این منابع استخراج نشده، هرگز آستانه ساختگی برای PASS/FAIL به کار نبر.
+
+
+## طبقه‌بندی پیشرفته مثلث NEoWave
+از فصل [77 - NEoWave Triangle Taxonomy](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>) استفاده کن. نوع با A/C/E تعیین می‌شود، B/D برای Standard/Reverse Alternation و کانال است. Neutral و قوانین nesting را فقط در پروفایل پس از ۱۹۹۰ فعال کن.
