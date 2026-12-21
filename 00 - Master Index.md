@@ -55,6 +55,7 @@
 - [18 - Advanced NEoWave Theory](<18 - Advanced NEoWave Theory.md>)
 - [46 - Elliott Schools and Source Boundaries](<46 - Elliott Schools and Source Boundaries.md>)
 - [51 - NEoWave Advanced Source Notes](<51 - NEoWave Advanced Source Notes.md>)
+- [58 - NEoWave Chapter 3 Retracement Audit](<58 - NEoWave Chapter 3 Retracement Audit.md>)
 - [52 - Crowd Psychology and Wave Narratives](<52 - Crowd Psychology and Wave Narratives.md>)
 - [55 - NEoWave Terminal and Extension](<55 - NEoWave Terminal and Extension.md>)
 - [56 - NEoWave Confirmation Logic](<56 - NEoWave Confirmation Logic.md>)
@@ -98,4 +99,4 @@
 ## کنترل تعارض
 فصل 49 مرجع سازمان‌دهی قواعد است. فصل‌های 51،55،56 قواعد خاص NEoWave را جدا از کلاسیک ارائه می‌کنند. در فصل 41، روش کانال 1-3 پس از سوم و روش 2-4 پس از چهارم باید از هم تفکیک شوند؛ فصل 10 نیز مطالعه شود. اختلاف منابع نیازمند تطبیق متن اصلی است.
 ## وضعیت علمی
-۵۸ سند آموزشی به‌علاوه فایل README در مخزن منتشر شده است. منابع عمومی و دانش آموزشی در کنار هم قرار دارند؛ تطبیق کامل کتاب‌های اصلی و همه قواعد NEoWave هنوز تایید نشده است. فصل 34 مطالعه موردی گذشته است و در برنامه نظری فعلی الزامی نیست. آزمون عملی و اجرای Agent خارج از دامنه فعلی‌اند. تعداد سند معیار تسلط نیست.
+۵۹ سند آموزشی به‌علاوه فایل README در مخزن منتشر شده است. منابع عمومی و دانش آموزشی در کنار هم قرار دارند؛ تطبیق کامل کتاب‌های اصلی و همه قواعد NEoWave هنوز تایید نشده است. فصل 34 مطالعه موردی گذشته است و در برنامه نظری فعلی الزامی نیست. آزمون عملی و اجرای Agent خارج از دامنه فعلی‌اند. تعداد سند معیار تسلط نیست.
