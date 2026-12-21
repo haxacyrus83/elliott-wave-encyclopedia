@@ -246,3 +246,14 @@ A=10 واحد زمان و B=12: Flat/Zigzag همچنان ممکن است؛ تش�
 4. نه شاخه با X: با تعریف QOW5 ناسازگار.
 5. تعداد شاخه درست اما داده زمان/قیمت/پیچیدگی ناقص: similarity UNKNOWN.
 6. نسبت‌های زوجی مشابه بدون تلورانس عددی منبع: هرگز PASS قطعی نساز؛ `UNQUANTIFIED_REVIEW_REQUIRED`.
+
+
+## بخش G — طبقه‌بندی مثلث NEoWave
+1. A بزرگ‌ترین میان A/C/E: Contracting candidate.
+2. C بزرگ‌ترین میان A/C/E: Neutral candidate؛ نه طبقه‌بندی کلاسیک.
+3. E بزرگ‌ترین میان A/C/E: Expanding candidate.
+4. B بزرگ‌تر از A است ولی A بزرگ‌ترین میان A/C/E: نوع همچنان Contracting.
+5. A/C/E برابر یا داده ناقص: نوع قطعی نده.
+6. در Contracting استاندارد B>D و در Reverse D>B؛ نوع مثلث را از این نسبت به تنهایی تعیین نکن.
+7. Neutral parent: child در C یا E می‌تواند Contracting/Neutral/Expanding طبق QOW852 باشد.
+8. B در Zigzag کوتاه‌تر از هر دو A و C در زمان: QOW12 Zigzag را رد می‌کند؛ به کلاسیک تعمیم نده.
