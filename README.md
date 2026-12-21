@@ -20,6 +20,7 @@
 - **[ممیزی تصویری فصل سوم کتاب نیلی: هفت قاعده بازگشت و تمام شناسه‌های شرط](<58 - NEoWave Chapter 3 Retracement Audit.md>)**
 - **[ممیزی تصویری فصل هفتم نیلی: Compaction و ساختار سطوح پیچیدگی](<59 - NEoWave Chapter 7 Compaction and Complexity Audit.md>)**
 - **[ممیزی تصویری فصل دهم نیلی: جدول ۱۹ نوع Power Ratings و استثناها](<60 - NEoWave Chapter 10 Power Ratings Audit.md>)**
+- **[ممیزی تصویری فصل ششم: منطق تایید پس از تشکیل، ضربه، اصلاح و مثلث](<61 - NEoWave Chapter 6 Post-Constructive Confirmation Audit.md>)**
 
 ## دامنه
 
