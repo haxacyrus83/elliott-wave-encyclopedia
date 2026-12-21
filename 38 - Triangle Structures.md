@@ -35,3 +35,7 @@
 
 ## شرط هم‌پوشانی B/D در غربال کلاسیک
 در تشخیص افتراقی NEoWave، QOW 2301 تصریح می‌کند هم‌پوشانی B/D یا D/F برای Diametric لازم نیست؛ در مقابل، هم‌پوشانی B/D برای Triangle لازم است. ارزیاب کلاسیک [tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) اکنون اشتراک واقعی قلمرو قیمت B و D را نیز بررسی می‌کند. تماس صرف در یک نقطه هم‌پوشانی مثبت محسوب نمی‌شود.
+
+
+## جزئیات تکمیلی Waveopedia — جایگاه و تکمیل
+EWI سه نوع هندسی Contracting، Barrier و Expanding را می‌شمارد و Running را variation مثلث می‌داند. مثلث معمولاً در موج ۴، موج B، آخرین موج X در Double/Triple Zigzag یا Combination و گاهی به عنوان الگوی پایانی یک اصلاح مرکب دیده می‌شود. مثلث مستقل در موج ۲ بسیار نادر است و معمولاً به این دلیل است که خود مثلث بخشی از یک Double Three است. موج C اغلب پیچیده است، اما B یا D نیز می‌تواند پیچیده شود؛ خطوط مرزی مثلث نباید به‌طور غیرواقعی سریع به رأس برسند. E می‌تواند خط AC را undershoot یا overshoot کند و در تجربه EWI این رخداد رایج است. پس از مثلث، thrust معمولاً Impulse است اما Ending Diagonal نیز ممکن است؛ در بازار قدرتمند، به جای thrust کوتاه ممکن است موج پنجم ممتد شکل بگیرد. منبع: https://www.elliottwave.com/waveopedia/triangles/ .
