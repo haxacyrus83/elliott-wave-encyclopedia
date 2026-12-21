@@ -155,6 +155,18 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
         checks.append(result("CLASSIC_IMPULSE_W4_NO_OVERLAP", "FAIL" if overlap else "PASS",
                              evidence, reason))
 
+    # Wave 4 must not fully retrace wave 3 (strictly less than 100%).
+    w3_start = _num(w3, "start")
+    w4_retrace_extreme = _num(w4, "low" if direction == "up" else "high")
+    if w3_start is None or w4_retrace_extreme is None:
+        checks.append(result("CLASSIC_IMPULSE_W4_NOT_FULL_RETRACE", "UNKNOWN", {},
+                             "wave-3 start or wave-4 internal extreme unavailable"))
+    else:
+        full_retrace = w4_retrace_extreme <= w3_start if direction == "up" else w4_retrace_extreme >= w3_start
+        checks.append(result("CLASSIC_IMPULSE_W4_NOT_FULL_RETRACE", "FAIL" if full_retrace else "PASS",
+                             {"wave3_start": w3_start, "wave4_extreme": w4_retrace_extreme},
+                             "wave 4 retraced 100% or more of wave 3" if full_retrace else "wave 4 retraced less than 100% of wave 3"))
+
     statuses = [c["status"] for c in checks] + [c["status"] for c in input_checks]
     overall = "FAIL" if "FAIL" in statuses else ("UNKNOWN" if "UNKNOWN" in statuses else "PASS")
     return {
