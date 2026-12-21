@@ -243,3 +243,7 @@ Scenario Manager باید خروجی را به دو لایه تقسیم کند: 
 
 ## گیت اجرایی کیفیت OHLCV
 پیش از pivot detection، [tools/ohlcv_integrity_gate.py](<tools/ohlcv_integrity_gate.py>) را روی snapshot اجرا کن. FAIL یعنی تحلیل ساختاری متوقف شود؛ WARN یعنی اثر هشدار در شمارش/نتیجه درج شود؛ PASS فقط سازگاری محلی OHLCV است. provenance، venue، تعدیل قیمت و intrabar ordering همچنان باید جداگانه بررسی شوند.
+
+
+## ابزارهای محدود NEoWave
+پس از ثبت مرزهای زمانی و دامنه‌ای، [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) را برای QOW509 یا QOW78/32 اجرا کن. مکتب و QOW را در trace ثبت کن. QOW509 فقط غربال اولیه خانواده‌هاست؛ QOW78 فقط نامزد هم‌درجه را می‌سنجد؛ Complexity QOW32 بعدی جداگانه است. هیچ‌یک به تنهایی ساختار یا درجه را اثبات نمی‌کند.
