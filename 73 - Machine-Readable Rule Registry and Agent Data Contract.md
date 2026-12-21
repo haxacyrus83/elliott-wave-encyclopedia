@@ -136,8 +136,8 @@
 این فایل قرارداد است، نه گزارش اجرای validator.
 
 
-## ۵. قاعده زمانی مستقل QOW 509
-`NEOWAVE_FLAT_ZIGZAG_B_DURATION_QOW509` یک رکورد جدا از `NEOWAVE_ZIGZAG_B_DURATION_QOW12` است. در پروفایل متأخر، برای B کامل Flat یا Zigzag مدت B نباید از A کمتر باشد؛ B ناقص یا زمان‌های نامعلوم UNKNOWN است. این شرط به کلاسیک تعمیم داده نمی‌شود. منبع: https://www.neowave.com/qow/qow-archive-509.asp .
+## ۵. غربال زودهنگام A/B در QOW 509
+`NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS` یک تشخیص اولیه و مختص NEoWave است: اگر مدت B مساوی یا بیشتر از A باشد، Flat/Zigzag هنوز ممکن‌اند؛ اگر B کوتاه‌تر باشد، Triangle/Diametric/Symmetrical باید بررسی شوند. در Triangleهای انقباضی/انبساطی، A از نظر قیمت به زمان باید شدیدترین شاخه باشد؛ در غیر این صورت Neutral Triangle یا ساختار غیرمثلثی بررسی می‌شود. این predicate ساختار نهایی را اثبات نمی‌کند و به کلاسیک تعمیم نمی‌یابد. منبع: https://www.neowave.com/qow/qow-archive-509.asp .
 
 ## ۶. پیوند رجیستری به ابزارهای غربال
 - Impulse: `tools/classical_impulse_checks.py`
