@@ -49,8 +49,12 @@ def screen_triangle(data: dict[str,Any]) -> dict[str,Any]:
     if boundaries_contract and width_contract: geometry="CONTRACTING_GEOMETRY"
     elif boundaries_expand and width_expand: geometry="EXPANDING_GEOMETRY"
     else: geometry="UNCLASSIFIED_OR_BARRIER_GEOMETRY"
+    b_low,b_high=sorted((p[1],p[2]))
+    d_low,d_high=sorted((p[3],p[4]))
+    bd_overlap=max(b_low,d_low)<min(b_high,d_high)
     checks=[
         {"rule_id":"TRIANGLE_ALTERNATING_LEGS","status":"PASS" if alternating else "FAIL"},
+        {"rule_id":"TRIANGLE_B_D_PRICE_OVERLAP","status":"PASS" if bd_overlap else "FAIL"},
         {"rule_id":"TRIANGLE_A_TO_E_SUBDIVISION_3","status":"FAIL" if "FAIL" in subdivision_status else ("UNKNOWN" if "UNKNOWN" in subdivision_status else "PASS")},
         {"rule_id":"TRIANGLE_BOTH_BOUNDARIES_AND_RANGE","status":"PASS" if (boundaries_contract and width_contract) or (boundaries_expand and width_expand) else "UNKNOWN"}
     ]
@@ -59,7 +63,7 @@ def screen_triangle(data: dict[str,Any]) -> dict[str,Any]:
     return {
         "status":status,
         "geometry":geometry,
-        "measurements":{"alternating_pair_ranges":widths,"even_pivots":even,"odd_pivots":odd},
+        "measurements":{"alternating_pair_ranges":widths,"even_pivots":even,"odd_pivots":odd,"B_range":[b_low,b_high],"D_range":[d_low,d_high],"B_D_overlap":bd_overlap},
         "checks":checks,
         "interpretation":"PASS is only a five-leg geometric screen. It does not prove triangle position, internal 3-wave grammar, degree, trendline validity, barrier subtype, completion or post-triangle thrust."
     }
