@@ -74,7 +74,7 @@
 
 
 ## پوشش آزمون خودکار
-GitHub Actions run 23: JSON Schema، رجیستری قواعد و ۵۲ تست واحد پایتون موفق. این پوشش، اعتبار محتوایی کامل همه قواعد یا تایید تجربی نظریه را ادعا نمی‌کند؛ برای مرزهای ممیزی به فصل 68 مراجعه شود.
+GitHub Actions run 23: JSON Schema، رجیستری قواعد و ۶۹ تست واحد پایتون موفق. این پوشش، اعتبار محتوایی کامل همه قواعد یا تایید تجربی نظریه را ادعا نمی‌کند؛ برای مرزهای ممیزی به فصل 68 مراجعه شود.
 
 - [غربال‌های منبع‌محور NEoWave (QOW 509/78/32)](<tools/neo_wave_source_diagnostics.py>) و [۱۰ تست واحد](<tests/test_neo_wave_source_diagnostics.py>)
 
@@ -83,3 +83,5 @@ GitHub Actions run 23: JSON Schema، رجیستری قواعد و ۵۲ تست و
 - [NEoWave Triangle Taxonomy and Neutral Variations](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>) — طبقه‌بندی Contracting/Neutral/Expanding، Reverse Alternation و تودرتویی.
 
 - ابزار NEoWave اکنون غربال‌های QOW12، QOW24 و QOW852 را نیز پوشش می‌دهد؛ محدودیت‌ها در فصل 77 و فصل 51 مستند شده‌اند.
+
+رجیستری ماشینی: ۱۴ قاعده؛ آخرین CI ثبت‌شده: ۶۹ تست واحد موفق. وضعیت قواعد منبع‌محور همچنان PARTIAL است مگر جایی که ممیزی مستقیم کامل ثبت شده باشد.
