@@ -13,6 +13,7 @@
 - [فهرست و سیلابس دانشگاهی](<00 - Master Index.md>)
 - [دانشنامه اصلی](<Elliott Wave Encyclopedia FA.md>)
 - [قواعد ساختاری برای آموزش عامل](<20 - Machine Readable Wave Rules.md>)
+- [دستورنامه آموزش متخصص الیوت](<29 - Agent Knowledge Guide.md>)
 - [آزمون تخصصی](<25 - Expert Examination.md>) و [پاسخ‌ها](<26 - Examination Answers.md>)
 - [مرز اعتبار منابع و کارهای باقی‌مانده](<54 - Source Register and Curriculum Addendum.md>)
 
