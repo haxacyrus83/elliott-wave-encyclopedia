@@ -209,3 +209,7 @@ tests:
 
 ## 13) پرامپت سیستم عامل و آزمون عملیاتی
 [76 - Master Elliott Agent System Prompt FA](<76 - Master Elliott Agent System Prompt FA.md>) لایهٔ دستوردهی تجمیعی است. پیش از پذیرش Agent، آن را با تمام موارد فصل 71 و پرونده‌های 72 اجرا کن. صرف وجود پرامپت، معماری یا ابزار محدود به معنی تکمیل موتور نیست؛ قبولی باید بر اساس خروجی واقعی، trace قواعد و آزمون‌های بدون نشت آینده ثبت شود.
+
+
+## ۱۴) آزمون پذیرش Data Quality Gate
+فصل 74 اکنون ابزار [tools/ohlcv_integrity_gate.py](<tools/ohlcv_integrity_gate.py>) دارد. پذیرش باید شامل OHLC نامعتبر، timestamp تکراری/نامرتب/بدون timezone، حجم مفقود/منفی، gap و سری خالی باشد. این تست‌ها تنها invariantهای محلی را پوشش می‌دهند و provenance، تقویم بازار، roll، corporate action یا ترتیب High/Low در کندل را تایید نمی‌کنند.
