@@ -149,3 +149,7 @@
 
 ## ۷. ابزار غربال NEoWave
 [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) predicateهای محدود QOW 509 و QOW 78/32 را اجرا می‌کند. خروجی QOW78 به معنای same-degree candidate است؛ Complexity QOW32 جدا گزارش می‌شود و به صورت خودکار با QOW78 ادغام نمی‌شود. تست‌ها در [tests/test_neo_wave_source_diagnostics.py](<tests/test_neo_wave_source_diagnostics.py>) قرار دارند.
+
+
+## ۸. غربال خانواده‌های کمیاب پس از ۱۹۹۰
+حالت‌های `QOW3_DIAMETRIC` و `QOW5_SYMMETRICAL` در [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) تعداد شاخه‌ها و نبود X را کنترل و نسبت‌های زوجی را برای بازبینی انسانی محاسبه می‌کنند. نبود تلورانس عددی رسمی در QOW3/QOW5 باعث می‌شود similarity به صورت `UNQUANTIFIED_REVIEW_REQUIRED` بماند. این خروجی فقط grammar candidate است.
