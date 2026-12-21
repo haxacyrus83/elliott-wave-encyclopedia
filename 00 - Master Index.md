@@ -143,3 +143,5 @@
 
 - [غربال‌های محدود NEoWave برای QOW 509، 78 و 32](<tools/neo_wave_source_diagnostics.py>)
 - [تست‌های تشخیصی NEoWave](<tests/test_neo_wave_source_diagnostics.py>)
+
+- [غربال خانواده‌های کمیاب NEoWave: Diametric و Symmetrical](<tools/neo_wave_source_diagnostics.py>)
