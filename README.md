@@ -67,3 +67,5 @@
 - **[پرامپت سیستم جامع Agent استاد الیوت](<76 - Master Elliott Agent System Prompt FA.md>)**
 
 - [غربال‌گر نامزدهای اصلاحی کلاسیک](<tools/classical_correction_screen.py>) و [۱۰ تست واحد](<tests/test_classical_correction_screen.py>)
+
+- [غربال‌گر هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) و [۸ تست واحد](<tests/test_classical_triangle_screen.py>)
