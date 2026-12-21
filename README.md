@@ -45,3 +45,6 @@
 - **[دستور زبان یکپارچه ساختارها و ماتریس تشخیص افتراقی](<69 - Integrated Pattern Grammar and Diagnostic Matrix.md>)**
 - **[معماری استدلال و موتور تحلیل Agent استاد الیوت](<70 - Master Elliott Agent Reasoning Architecture.md>)**
 - **[بانک آزمون مرجع و مجموعه‌داده مصنوعی ارزیابی Agent](<71 - Master Agent Benchmark and Test Bank.md>)**
+
+- [72 - Advanced Worked Casebook](<72 - Advanced Worked Casebook.md>)
+- [73 - Machine-Readable Rule Registry and Agent Data Contract](<73 - Machine-Readable Rule Registry and Agent Data Contract.md>)
