@@ -99,3 +99,6 @@ Monowave واحد پایه حرکت جهت‌دار در روش نیلی است.
 
 ## غربال ساختاری Diametric و Symmetrical
 ابزار [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) اکنون تعداد شاخه و نبود X را برای دو خانواده بررسی می‌کند: QOW3 Diametric با هفت شاخه A-G و QOW5 Symmetrical با نه شاخه A-I. سپس نسبت‌های زوجی زمان/پیچیدگی برای Diametric و قیمت/زمان/پیچیدگی برای Symmetrical را صرفاً نمایش می‌دهد. چون منابع مستقیم بررسی‌شده در این دو QOW تلورانس عددی عمومی تعیین نمی‌کنند، نتیجه شباهت همیشه `UNQUANTIFIED_REVIEW_REQUIRED` است؛ ابزار حق ندارد بر اساس آستانه دلخواه تایید یا رد قطعی صادر کند.
+
+
+برای مثلث‌های NEoWave، طبقه‌بندی نوع، نسبت‌های A/C/E، Standard/Reverse Alternation و تودرتویی متأخر در [77 - NEoWave Triangle Taxonomy and Neutral Variations](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>) یکپارچه شده است.
