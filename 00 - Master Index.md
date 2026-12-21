@@ -145,3 +145,5 @@
 - [تست‌های تشخیصی NEoWave](<tests/test_neo_wave_source_diagnostics.py>)
 
 - [غربال خانواده‌های کمیاب NEoWave: Diametric و Symmetrical](<tools/neo_wave_source_diagnostics.py>)
+
+- [NEoWave: طبقه‌بندی مثلث‌ها، Neutral Triangle و استثناهای تودرتو](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>)
