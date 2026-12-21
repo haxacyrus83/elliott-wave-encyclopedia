@@ -60,3 +60,6 @@ Bailey و همکاران، The Probability of Backtest Overfitting، Journal of 
 - Glenn Neely، [QOW 3730 — B can exceed A; triangle type by A/C/E](https://www.neowave.com/qow/qow-archive-3730.asp)، ۲۷ سپتامبر ۲۰۲۲.
 
 - Glenn Neely، [QOW 98 — Early corrective pattern diagnosis](https://www.neowave.com/qow/qow-archive-98.asp)، ۲۵ اکتبر ۲۰۰۶.
+
+- Glenn Neely، [QOW 1003 — Symmetrical directional bias](https://www.neowave.com/qow/qow-archive-1003.asp)، ۲۲ سپتامبر ۲۰۱۰.
+- Glenn Neely، [QOW 2360 — Post-1990 pattern sources](https://www.neowave.com/qow/qow-archive-2360.asp)، ۲ سپتامبر ۲۰۲۰.
