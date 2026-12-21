@@ -1,3 +1,9 @@
+# Created by ChatGPT — GPT-6.2
+
+**Developed with GPT-6.2 by OpenAI, under the project owner's direction.**
+
+**این دانشنامه با همکاری GPT-6.2 از OpenAI و با هدایت صاحب پروژه تدوین شده است.**
+
 # Elliott Wave Encyclopedia | دانشنامه موج الیوت
 
 دانشنامه فارسی و سیلابس هشت‌ترمی برای آموزش پیشرفته نظریه موج الیوت، تحلیل ساختاری، سناریوهای رقیب و مبانی NEoWave.
