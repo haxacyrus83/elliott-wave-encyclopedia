@@ -313,3 +313,7 @@ GitHub Actions run 55 روی commit `ee07e0e6242890ade6ad7edbe3ee631ae0bc5930` �
 
 ## ۳۹) اجرای CI پس از ثبت قاعده Diagonal
 GitHub Actions run 56 روی commit `09bae050dead001e737ffe5b527ee76c33c1783a` با نتیجه success کامل شد: Schema، metadata رجیستری و ۸۱ تست واحد موفق شدند. رجیستری اکنون ۱۷ قاعده دارد؛ اختلاف Leading Diagonal عمداً PARTIAL ثبت شده است.
+
+
+## ۴۰) مرز دقیق ۱۰۰٪ موج دوم
+ارزیاب اکنون لمس مبدأ موج ۱ را در پروفایل strict رد می‌کند و تنها با انتخاب صریح `allow_touch` آن را می‌پذیرد. سه تست، لمس صعودی/نزولی و انتخاب policy را پوشش می‌دهند.
