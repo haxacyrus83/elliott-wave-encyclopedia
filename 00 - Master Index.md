@@ -134,3 +134,6 @@
 ### ۱۲. ابزارهای محاسباتی محدود
 - [غربال‌گر نامزدهای Zigzag و Flat کلاسیک](<tools/classical_correction_screen.py>)
 - [تست‌های بازگشتی اصلاحات](<tests/test_classical_correction_screen.py>)
+
+- [غربال‌گر محدود مثلث A-E](<tools/classical_triangle_screen.py>)
+- [تست‌های مثلث](<tests/test_classical_triangle_screen.py>)
