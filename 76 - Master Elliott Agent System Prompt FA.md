@@ -188,3 +188,7 @@ Primary صرفاً بهترین سناریوی فعلی است، نه حقیقت
 
 ### کنترل نسخه‌دار مدت B در NEoWave
 طبق QOW 12 (2005)، B زیگزاگ نباید از هر دو A و C کوتاه‌تر باشد. طبق QOW 509 (2008)، B کامل در Flat و Zigzag نباید از A کوتاه‌تر باشد. در پروفایل متأخر شرط دوم نیز اعمال شود؛ B ناقص با مدت فعلی کمتر از A هنوز UNKNOWN است. مثال A=10، B=8، C=6: شرط نخست PASS و شرط دوم FAIL. این قاعده کلاسیک نیست. مرجع: [فصل 67](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) و https://www.neowave.com/qow/qow-archive-509.asp .
+
+
+## ابزار غربال اصلاحات کلاسیک
+پس از تعیین مستقل مرز A/B/C و برچسب زیرتقسیم، از [tools/classical_correction_screen.py](<tools/classical_correction_screen.py>) فقط به عنوان غربال نامزد Zigzag/Flat استفاده کن. هر PASS صرفاً سازگاری ورودی با شروط محدود را می‌گوید؛ ساختار داخلی، درجه و جایگاه والد باید مستقل ممیزی شوند. تست‌ها: [tests/test_classical_correction_screen.py](<tests/test_classical_correction_screen.py>).
