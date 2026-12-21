@@ -29,3 +29,9 @@
 
 ## رجیستری ماشینی قواعد
 فایل [rules/elliott_rules.v1.json](<rules/elliott_rules.v1.json>) نمونه اولیه ساختاریافته برای ۱۰ قاعده کلاسیک و NEoWave است. همه موارد فعلاً PARTIAL هستند؛ Agent نباید آنها را VERIFIED یا اجرای کامل موتور قواعد تلقی کند. قبل از استفاده تولیدی، source locator دقیق، پیاده‌سازی predicate و اجرای fixtureها لازم است.
+
+
+## گیت داده و ارزیابی تجربی
+پیش از هر شمارش، از [74 - Market Data Engineering and Integrity Protocol](<74 - Market Data Engineering and Integrity Protocol.md>) برای هویت ابزار، کیفیت OHLC، timezone، تعدیلات، pivot latency و وضعیت UNKNOWN استفاده کن. داده PASS به معنی شمارش درست نیست.
+برای هر ادعای عملکرد یا احتمال، [75 - Empirical Validation and Probability Calibration](<75 - Empirical Validation and Probability Calibration.md>) را رعایت کن. احتمال عددی بدون تعریف رویداد، افق، مجموعه کالیبراسیون مستقل و آزمون reliability ممنوع است.
+رجیستری را با [JSON Schema](<rules/elliott_rules.schema.json>) و [اعتبارسنج Python](<tools/validate_rule_registry.py>) بررسی کن؛ اعتبار ساختاری را با صحت علمی قاعده اشتباه نگیر.
