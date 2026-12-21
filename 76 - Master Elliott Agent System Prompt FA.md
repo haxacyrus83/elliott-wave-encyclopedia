@@ -226,3 +226,7 @@ Primary صرفاً بهترین سناریوی فعلی است، نه حقیقت
 
 
 QOW98 پالایش QOW509 است: اگر B حداقل 61.8٪ A باشد و زمانش کمتر از A باشد، Flat/Zigzag/Triangle را در غربال اولیه کنار بگذار و Diametric/Symmetrical یا زیرموج a از B بزرگ‌تر را بررسی کن. نسبت حدود 38.2٪ بدون تلورانس عددی، قضاوت کیفی می‌خواهد.
+
+
+## Diametric و Symmetrical
+از فصل [78 — NEoWave Diametric and Symmetrical Structures](<78 - NEoWave Diametric and Symmetrical Structures.md>) برای دستور زبان هفت/نه شاخه و تشخیص افتراقی استفاده کن. هر دو توسعه پس از کتاب ۱۹۹۰ هستند؛ similarity بدون تلورانس منبعی باید نامعین باقی بماند.
