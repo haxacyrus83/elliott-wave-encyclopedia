@@ -153,3 +153,7 @@
 
 ## ۸. غربال خانواده‌های کمیاب پس از ۱۹۹۰
 حالت‌های `QOW3_DIAMETRIC` و `QOW5_SYMMETRICAL` در [tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) تعداد شاخه‌ها و نبود X را کنترل و نسبت‌های زوجی را برای بازبینی انسانی محاسبه می‌کنند. نبود تلورانس عددی رسمی در QOW3/QOW5 باعث می‌شود similarity به صورت `UNQUANTIFIED_REVIEW_REQUIRED` بماند. این خروجی فقط grammar candidate است.
+
+
+## ۹. پیاده‌سازی تشخیص‌های مثلث NEoWave
+ابزار `tools/neo_wave_source_diagnostics.py` حالت‌های QOW12، QOW24 و QOW852 را نیز دارد. QOW12 فقط شرط B کوتاه‌تر از هر دو A و C را برای رد Zigzag بررسی می‌کند؛ QOW24 نوع را فقط از A/C/E می‌گیرد؛ QOW852 جدول nesting را در موقعیت‌های ذکرشده کنترل می‌کند. این‌ها پروفایل NEoWave هستند و به کلاسیک منتقل نمی‌شوند.
