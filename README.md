@@ -75,3 +75,5 @@
 
 ## پوشش آزمون خودکار
 GitHub Actions run 23: JSON Schema، رجیستری قواعد و ۴۲ تست واحد پایتون موفق. این پوشش، اعتبار محتوایی کامل همه قواعد یا تایید تجربی نظریه را ادعا نمی‌کند؛ برای مرزهای ممیزی به فصل 68 مراجعه شود.
+
+- [غربال‌های منبع‌محور NEoWave (QOW 509/78/32)](<tools/neo_wave_source_diagnostics.py>) و [۱۰ تست واحد](<tests/test_neo_wave_source_diagnostics.py>)
