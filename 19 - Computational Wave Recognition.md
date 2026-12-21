@@ -27,3 +27,10 @@ OHLCV باید timezone، venue، timeframe، adjustment، session و نوع ب�
 ### 8. معیار ارزیابی
 Coverage، نرخ ابطال، پایداری، calibration، lead time و مقایسه baselineها گزارش شوند. برای ادعای معاملاتی، هزینه، spread، slippage و survivorship bias لحاظ شود.
 برای معماری کامل‌تر به فصل 70 و برای بانک آزمون به فصل 71 رجوع کن.
+
+
+## ارزیاب محدود اصلاحات کلاسیک
+ماژول [tools/classical_correction_screen.py](<tools/classical_correction_screen.py>) غربال اولیه نامزدهای Zigzag 5-3-5 و Flat 3-3-5 را روی سه شاخه A/B/C انجام می‌دهد. ورودی‌ها باید لنگرهای قیمت و برچسب تقسیم داخلی از پیش تعیین‌شده داشته باشند. ابزار جهت متناوب، پیوستگی مرزها، B درون مبدأ A برای Zigzag، عبور C از انتهای A و حد بازگشت ۹۰٪ B برای Flat را بررسی می‌کند و هندسه Flat را به Regular/Expanded/Running برچسب می‌زند.
+
+اجرا: `python tools/classical_correction_screen.py < correction.json`؛ تست: `python -m unittest discover -s tests -v`.
+این ابزار خودِ زیرموج‌ها را کشف یا تایید نمی‌کند؛ برچسب subdivision ورودیِ کاربر است. جایگاه والد، درجه، کیفیت داده، تفاوت نسخه منابع و تشخیص Triangle/Combination خارج از دامنه آن است. PASS فقط عبور از غربال نامزد است، نه تایید کامل الگو.
