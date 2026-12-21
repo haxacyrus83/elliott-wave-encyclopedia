@@ -150,3 +150,5 @@
 - [NEoWave: طبقه‌بندی مثلث‌ها، Neutral Triangle و استثناهای تودرتو](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>)
 
 - [طبقه‌بندی و استثناهای مثلث NEoWave](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>)
+
+- [78 - NEoWave Diametric and Symmetrical Structures](<78 - NEoWave Diametric and Symmetrical Structures.md>)
