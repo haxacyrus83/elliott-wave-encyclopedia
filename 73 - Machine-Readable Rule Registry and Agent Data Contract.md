@@ -134,3 +134,14 @@
 - مثال مثبت/منفی/مرزی/نامعلوم اجرا شده باشد؛
 - نتیجه validator و بازبینی انسانی ذخیره شده باشد.
 این فایل قرارداد است، نه گزارش اجرای validator.
+
+
+## ۵. قاعده زمانی مستقل QOW 509
+`NEOWAVE_FLAT_ZIGZAG_B_DURATION_QOW509` یک رکورد جدا از `NEOWAVE_ZIGZAG_B_DURATION_QOW12` است. در پروفایل متأخر، برای B کامل Flat یا Zigzag مدت B نباید از A کمتر باشد؛ B ناقص یا زمان‌های نامعلوم UNKNOWN است. این شرط به کلاسیک تعمیم داده نمی‌شود. منبع: https://www.neowave.com/qow/qow-archive-509.asp .
+
+## ۶. پیوند رجیستری به ابزارهای غربال
+- Impulse: `tools/classical_impulse_checks.py`
+- Zigzag/Flat: `tools/classical_correction_screen.py`
+- Triangle: `tools/classical_triangle_screen.py`
+
+این ابزارها زیرمجموعه‌ای از predicateها را اجرا می‌کنند و اجرای کامل رجیستری نیستند. وضعیت PARTIAL در JSON تا ممیزی صفحه‌به‌صفحه و تست مستقل هر predicate حفظ شود.
