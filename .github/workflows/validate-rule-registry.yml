@@ -28,3 +28,5 @@ jobs:
           python-version: "3.12"
       - name: Validate registry structure
         run: python tools/validate_rule_registry.py rules/elliott_rules.v1.json
+      - name: Run classical impulse unit tests
+        run: python -m unittest discover -s tests -v
