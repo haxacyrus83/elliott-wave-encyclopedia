@@ -305,3 +305,7 @@ GitHub Actions run 53 روی commit `3efa5e52b1d1b5ec2c468cd8e499ab557079d8ee` �
 
 ## ۳۷) اجرای CI پس از شرط B/D Triangle
 GitHub Actions run 55 روی commit `ee07e0e6242890ade6ad7edbe3ee631ae0bc5930` با نتیجه success کامل شد: Schema، metadata رجیستری و **۸۱ تست واحد** موفق شدند. تست جدید تضمین می‌کند غربال مثلث، عدم هم‌پوشانی قلمرو B/D را رد می‌کند.
+
+
+## ۳۸) ثبت اختلاف تقسیم Leading Diagonal
+قاعده منبع‌محور EWI برای مورب‌ها به رجیستری افزوده شد؛ اختلاف دو الگوی تقسیم Leading عمداً PARTIAL مانده است. این کار مانع تبدیل دو نمونه مشاهده‌شده به قانون عمومی می‌شود.
