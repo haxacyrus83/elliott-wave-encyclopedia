@@ -161,3 +161,6 @@
 
 ## ۱۰. QOW16 — Standard/Reverse Alternation
 حالت `QOW16_ALTERNATION` رابطه B/D را پس از تعیین نوع مثلث طبقه‌بندی می‌کند. آزمون‌های B=D به UNKNOWN منتهی می‌شوند. نوع مثلث همچنان از A/C/E می‌آید.
+
+
+برای اجرای QOW12، ورودی باید `C_complete=true` داشته باشد؛ بدون تکمیل C، predicate نتیجه UNKNOWN می‌دهد.
