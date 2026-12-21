@@ -26,6 +26,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install JSON Schema validator
+        run: python -m pip install "jsonschema>=4,<5"
+      - name: Validate JSON Schema
+        run: python -c "import json, jsonschema; schema=json.load(open('rules/elliott_rules.schema.json', encoding='utf-8')); data=json.load(open('rules/elliott_rules.v1.json', encoding='utf-8')); jsonschema.validate(data, schema); print('PASS: registry conforms to JSON Schema')"
       - name: Validate registry structure
         run: python tools/validate_rule_registry.py rules/elliott_rules.v1.json
       - name: Run classical impulse unit tests
