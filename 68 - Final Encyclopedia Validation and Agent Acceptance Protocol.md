@@ -309,3 +309,7 @@ GitHub Actions run 55 روی commit `ee07e0e6242890ade6ad7edbe3ee631ae0bc5930` �
 
 ## ۳۸) ثبت اختلاف تقسیم Leading Diagonal
 قاعده منبع‌محور EWI برای مورب‌ها به رجیستری افزوده شد؛ اختلاف دو الگوی تقسیم Leading عمداً PARTIAL مانده است. این کار مانع تبدیل دو نمونه مشاهده‌شده به قانون عمومی می‌شود.
+
+
+## ۳۹) اجرای CI پس از ثبت قاعده Diagonal
+GitHub Actions run 56 روی commit `09bae050dead001e737ffe5b527ee76c33c1783a` با نتیجه success کامل شد: Schema، metadata رجیستری و ۸۱ تست واحد موفق شدند. رجیستری اکنون ۱۷ قاعده دارد؛ اختلاف Leading Diagonal عمداً PARTIAL ثبت شده است.
