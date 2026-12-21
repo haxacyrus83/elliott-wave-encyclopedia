@@ -130,3 +130,7 @@
 
 ### ۱۱. پرامپت سیستم عامل
 - [76 - Master Elliott Agent System Prompt FA](<76 - Master Elliott Agent System Prompt FA.md>)
+
+### ۱۲. ابزارهای محاسباتی محدود
+- [غربال‌گر نامزدهای Zigzag و Flat کلاسیک](<tools/classical_correction_screen.py>)
+- [تست‌های بازگشتی اصلاحات](<tests/test_classical_correction_screen.py>)
