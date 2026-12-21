@@ -48,3 +48,5 @@
 
 - [72 - Advanced Worked Casebook](<72 - Advanced Worked Casebook.md>)
 - [73 - Machine-Readable Rule Registry and Agent Data Contract](<73 - Machine-Readable Rule Registry and Agent Data Contract.md>)
+
+- [Machine-readable starter registry — rules/elliott_rules.v1.json](<rules/elliott_rules.v1.json>)
