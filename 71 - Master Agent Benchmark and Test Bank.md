@@ -270,3 +270,5 @@ A=10 واحد زمان و B=12: Flat/Zigzag همچنان ممکن است؛ تش�
 - QOW16: Expanding با D>B استاندارد؛ B>D معکوس.
 - QOW16: Neutral با B<D استاندارد؛ B>D معکوس.
 - QOW16: B=D → UNKNOWN.
+
+- QOW12: اگر C هنوز کامل نشده باشد، حتی با B کوتاه‌تر از A و C، نتیجه UNKNOWN است.
