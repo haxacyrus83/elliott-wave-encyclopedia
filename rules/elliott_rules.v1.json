@@ -24,16 +24,19 @@
         "pattern": "STANDARD_IMPULSE",
         "position": "WAVE_2"
       },
-      "predicate": "wave_2_extreme_must_not_pass_wave_1_origin",
-      "measurement": "Use actual internal high/low extremes in the declared price scale.",
-      "exceptions": [],
+      "predicate": "wave_2_must_retrace_less_than_100_percent_of_wave_1_under_EWI_strict_boundary_profile",
+      "measurement": "Use actual wave-2 internal extreme. Default strict policy rejects equality at wave-1 origin; allow_touch is permitted only when an explicitly selected source edition/profile uses a non-strict 100% boundary.",
+      "exceptions": [
+        "Some classical texts phrase the rule as 'not more than 100%' rather than 'less than 100%'; record the exact edition and boundary convention.",
+        "Do not silently switch between strict and allow_touch policies."
+      ],
       "verification_status": "PARTIAL",
-      "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
+      "source_locator": "Elliott Wave International Waveopedia, Motive Waves: https://www.elliottwave.com/waveopedia/motive-waves/; Frost and Prechter, Elliott Wave Principle (edition/page to pin)",
       "tests": {
-        "positive": "W2 remains above W1 origin in bullish impulse",
-        "negative": "W2 passes W1 origin",
-        "boundary": "W2 touches but does not pass origin",
-        "unknown": "OHLC ordering or pivot boundary unavailable"
+        "positive": "Wave 2 remains strictly inside wave-1 origin under strict EWI profile",
+        "negative": "Wave 2 touches or passes wave-1 origin under strict EWI profile",
+        "boundary": "Exact touch fails strict profile; explicit allow_touch profile may pass",
+        "unknown": "Wave-1 origin, wave-2 extreme or boundary profile unavailable"
       }
     },
     {
