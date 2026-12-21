@@ -5,7 +5,7 @@
 هشت ترم پیشنهادی به ترتیب پیش‌نیاز. هر ترم پس از تسلط نظری بر ترم قبلی آغاز شود.
 
 ### ۱. مبانی و زبان
-- [[Elliott Wave Encyclopedia FA]]
+- [[Elliott Wave Encyclopedia FA]] (مرجع پیوسته، فصل‌های ۱ تا ۹ پیشرفته)
 - [[02 - Advanced Wave Theory]]
 - [[03 - Hard Rules and Guidelines]]
 - [[09 - Wave Degrees and Fractals]]
@@ -73,6 +73,7 @@
 - [[28 - References and Bibliography]]
 - [[54 - Source Register and Curriculum Addendum]]
 - [[29 - Agent Knowledge Guide]]
+- [[57 - Academic Quality and Agent Competency Framework]]
 
 ### پیوست اختیاری و خارج از برنامه فعلی
 - [[21 - Real Market Case Studies]]
