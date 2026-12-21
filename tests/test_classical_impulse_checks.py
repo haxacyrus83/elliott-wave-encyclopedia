@@ -47,6 +47,22 @@ class TestClassicalImpulseChecks(unittest.TestCase):
         del d["waves"][3]["low"]
         self.assertEqual(evaluate_standard_impulse(d)["checks"][3]["status"], "UNKNOWN")
 
+
+    def test_disconnected_wave_boundaries_fail(self):
+        d = valid_up()
+        d["waves"][1]["start"] = 121
+        self.assertEqual(evaluate_standard_impulse(d)["status"], "FAIL")
+
+    def test_inconsistent_internal_extreme_fails(self):
+        d = valid_up()
+        d["waves"][3]["low"] = 150
+        self.assertEqual(evaluate_standard_impulse(d)["status"], "FAIL")
+
+    def test_wrong_alternating_direction_fails(self):
+        d = valid_up()
+        d["waves"][2].update(end=100, high=145, low=100)
+        self.assertEqual(evaluate_standard_impulse(d)["status"], "FAIL")
+
     def test_downward_impulse_mirror(self):
         d = {
             "direction": "down",
