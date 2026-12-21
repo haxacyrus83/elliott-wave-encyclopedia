@@ -1,0 +1,29 @@
+name: Validate Elliott Rule Registry
+
+on:
+  push:
+    paths:
+      - "rules/**"
+      - "tools/validate_rule_registry.py"
+      - ".github/workflows/validate-rule-registry.yml"
+  pull_request:
+    paths:
+      - "rules/**"
+      - "tools/validate_rule_registry.py"
+      - ".github/workflows/validate-rule-registry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry structure
+        run: python tools/validate_rule_registry.py rules/elliott_rules.v1.json
