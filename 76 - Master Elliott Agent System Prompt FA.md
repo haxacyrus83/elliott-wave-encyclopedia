@@ -196,3 +196,7 @@ Primary صرفاً بهترین سناریوی فعلی است، نه حقیقت
 
 ## غربال مثلث
 ابزار [tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) تنها بررسی اولیه هندسه پنج‌ضلعی و برچسب‌های تقسیمات ورودی است. در حالت Barrier/نامشخص، UNKNOWN بده؛ ابزار جایگزین تشخیص کامل مثلث، جایگاه یا تأیید پس از الگو نیست.
+
+
+## گیت داده اجباری
+قبل از ساخت پیوت یا شمارش، از [tools/ohlcv_integrity_gate.py](<tools/ohlcv_integrity_gate.py>) برای کنترل محلی OHLCV استفاده کن. FAIL: از شمارش مبتنی بر داده معیوب خودداری کن. WARN: محدودیت را ثبت کن. PASS: فقط صحت ساختاری محلی داده، نه اصالت منبع یا ترتیب درون‌کندلی. سپس متادیتای venue، timezone، session، تعدیل، roll و snapshot را بررسی کن.
