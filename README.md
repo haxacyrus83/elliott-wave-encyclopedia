@@ -71,3 +71,7 @@
 - [غربال‌گر هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) و [۸ تست واحد](<tests/test_classical_triangle_screen.py>)
 
 - [گیت یکپارچگی OHLCV](<tools/ohlcv_integrity_gate.py>) و [۱۱ تست واحد](<tests/test_ohlcv_integrity_gate.py>)
+
+
+## پوشش آزمون خودکار
+GitHub Actions run 23: JSON Schema، رجیستری قواعد و ۴۲ تست واحد پایتون موفق. این پوشش، اعتبار محتوایی کامل همه قواعد یا تایید تجربی نظریه را ادعا نمی‌کند؛ برای مرزهای ممیزی به فصل 68 مراجعه شود.
