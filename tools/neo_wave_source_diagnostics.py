@@ -80,6 +80,41 @@ def qow78_32(data: dict[str,Any]) -> dict[str,Any]:
         result["qow32_complexity_similarity"]="PASS" if cr>=1/3 else "FAIL"
     return result
 
+
+def _pattern_geometry(data: dict[str,Any], expected_legs: int, family: str) -> dict[str,Any]:
+    segs=data.get("segments")
+    if not isinstance(segs,list) or len(segs)!=expected_legs:
+        return {"status":"FAIL" if isinstance(segs,list) else "UNKNOWN",
+                "family":family,"reason":str(expected_legs)+" ordered segments required"}
+    if data.get("has_x_wave") is None:
+        x_status="UNKNOWN"
+    else:
+        x_status="FAIL" if data.get("has_x_wave") is True else "PASS"
+    if x_status=="FAIL":
+        return {"status":"FAIL","family":family,"reason":"source-defined formation contains no X-wave"}
+    dimensions=("duration","monowave_count") if family=="DIAMETRIC" else ("price_span","duration","monowave_count")
+    ratios={}
+    for dim in dimensions:
+        values=[positive(s.get(dim)) if isinstance(s,dict) else None for s in segs]
+        if any(v is None for v in values):
+            ratios[dim]="UNKNOWN"
+        else:
+            ratios[dim]=[ratio_small_large(values[i],values[j])
+                         for i in range(len(values)) for j in range(i+1,len(values))]
+    return {
+        "status":"SCREENED" if x_status=="PASS" else "UNKNOWN",
+        "family":family,"leg_count":expected_legs,"x_wave_status":x_status,
+        "pairwise_similarity_ratios":ratios,
+        "similarity_assessment":"UNQUANTIFIED_REVIEW_REQUIRED",
+        "limitation":"The primary QOW defines qualitative similarity but supplies no universal numeric tolerance here. Do not invent a threshold or convert these ratios into PASS/FAIL."
+    }
+
+def qow3_diametric(data: dict[str,Any]) -> dict[str,Any]:
+    return _pattern_geometry(data,7,"DIAMETRIC")
+
+def qow5_symmetrical(data: dict[str,Any]) -> dict[str,Any]:
+    return _pattern_geometry(data,9,"SYMMETRICAL")
+
 def main():
     try:
         x=json.load(sys.stdin)
@@ -87,7 +122,9 @@ def main():
         mode=x.get("mode")
         if mode=="QOW509": out=qow509(x)
         elif mode=="QOW78_32": out=qow78_32(x)
-        else: raise ValueError("mode must be QOW509 or QOW78_32")
+        elif mode=="QOW3_DIAMETRIC": out=qow3_diametric(x)
+        elif mode=="QOW5_SYMMETRICAL": out=qow5_symmetrical(x)
+        else: raise ValueError("mode must be QOW509, QOW78_32, QOW3_DIAMETRIC or QOW5_SYMMETRICAL")
         print(json.dumps(out,ensure_ascii=False,indent=2))
     except Exception as e:
         print(json.dumps({"status":"UNKNOWN","reason":str(e)},ensure_ascii=False,indent=2));raise SystemExit(2)
