@@ -36,3 +36,25 @@ Zigzag = M_A C_B M_C؛ A ضربه یا مورب آغازین، C ضربه یا �
 
 ## فیلدهای داده برای Similarity و حدود NEoWave
 برای هر مقایسه ثبت شود: price_span, elapsed_time, monowave_count, measurement_scale, anchor_start, anchor_end, school, source_version, qow_id. حد یک‌سوم قیمت/زمان از QOW 78 است؛ Complexity به عنوان بعد سوم از QOW 32 و پس از چاپ کتاب ۱۹۹۰ آمده است. supplemental_price_time فقط وقتی قابل بررسی است که pattern_family=Triangle یا Terminal و شواهد مستقل ساختار برقرار باشد. حد B در Zigzag از QOW 12 و حد X در Double Three Running از QOW 34 است؛ هیچ‌کدام به همه الگوها تعمیم داده نشوند.
+
+
+## ارزیاب اجرایی اولیه برای چهار قاعده سخت Impulse کلاسیک
+ماژول [tools/classical_impulse_checks.py](<tools/classical_impulse_checks.py>) چهار کنترل هندسی را با داده موج‌های از پیش بخش‌بندی‌شده اجرا می‌کند: عبور موج 2 از مبدأ 1، عبور موج 3 از انتهای 1، کوتاه‌ترین بودن موج 3 و overlap موج 4 با قلمرو 1. ورودی JSON از stdin دریافت می‌شود و جهت up/down و مقیاس linear/log را می‌پذیرد.
+
+نمونه ورودی:
+```json
+{
+  "direction": "up",
+  "price_scale": "linear",
+  "waves": [
+    {"start":100,"end":120,"low":100,"high":120},
+    {"start":120,"end":108,"low":108,"high":120},
+    {"start":108,"end":145,"low":108,"high":145},
+    {"start":145,"end":130,"low":130,"high":145},
+    {"start":130,"end":153,"low":130,"high":153}
+  ]
+}
+```
+
+اجرا: `python tools/classical_impulse_checks.py < input.json`؛ آزمون‌ها: `python -m unittest discover -s tests -v`.
+این ماژول Pivot detection، زیرموج‌ها، جایگاه والد، درجه، کیفیت داده، قواعد NEoWave یا کل تشخیص Impulse را پیاده‌سازی نمی‌کند. PASS فقط به معنی عبور از چهار کنترل فوق است. تست‌ها در GitHub Actions اجرا می‌شوند.
