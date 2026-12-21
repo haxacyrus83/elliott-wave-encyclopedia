@@ -41,3 +41,7 @@
 برای چهار قاعده هندسی Impulse کلاسیک می‌توان از [tools/classical_impulse_checks.py](<tools/classical_impulse_checks.py>) استفاده کرد. این ماژول فقط پس از segmentation و تامین افراط‌های واقعی معتبر است؛ PASS به معنی تایید کامل ساختار یا تحلیل بازار نیست. تست‌های [tests/test_classical_impulse_checks.py](<tests/test_classical_impulse_checks.py>) باید پیش از تغییر کد اجرا شوند.
 
 اعتبارسنجی schema با [tools/validate_rule_schema.py](<tools/validate_rule_schema.py>) و اعتبارسنجی metadata با [tools/validate_rule_registry.py](<tools/validate_rule_registry.py>) دو گام مجزا هستند.
+
+
+## پرامپت سیستم یکپارچه
+برای پیکربندی عامل از [76 - Master Elliott Agent System Prompt FA](<76 - Master Elliott Agent System Prompt FA.md>) استفاده کن؛ این سند نقش، محدودیت‌ها، ترتیب تحلیل، قرارداد خروجی و آزمون پذیرش را یکجا تعریف می‌کند. فصل‌های تخصصی و رجیستری همچنان مرجع جزئیات‌اند.
