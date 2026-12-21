@@ -34,3 +34,8 @@ Coverage، نرخ ابطال، پایداری، calibration، lead time و مق�
 
 اجرا: `python tools/classical_correction_screen.py < correction.json`؛ تست: `python -m unittest discover -s tests -v`.
 این ابزار خودِ زیرموج‌ها را کشف یا تایید نمی‌کند؛ برچسب subdivision ورودیِ کاربر است. جایگاه والد، درجه، کیفیت داده، تفاوت نسخه منابع و تشخیص Triangle/Combination خارج از دامنه آن است. PASS فقط عبور از غربال نامزد است، نه تایید کامل الگو.
+
+
+## ارزیاب محدود مثلث کلاسیک
+[tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) پنج ضلع A تا E را از شش پیوت متوالی می‌گیرد و تناوب جهت، برچسب‌های ورودی 3-3-3-3-3 و روند انقباض/انبساط دامنه نوسان را غربال می‌کند. ورودی نمونه: `{"pivots":[0,10,2,8,4,6],"subdivisions":["3","3","3","3","3"]}`. اجرا: `python tools/classical_triangle_screen.py < triangle.json`.
+این ابزار Barrier Triangle، موقعیت مجاز، زیرساخت واقعی، درجه، خط روند، تکمیل E و thrust پس از مثلث را تایید نمی‌کند. دامنه ثابت یا هندسه نامشخص را UNKNOWN نگه می‌دارد؛ برچسب‌های تقسیم داخلی نیز ورودی‌اند نه خروجی کشف‌شده.
