@@ -26,13 +26,17 @@ def _num(wave: dict[str, Any], key: str) -> float | None:
         return None
     return n if math.isfinite(n) else None
 
-def _length(wave: dict[str, Any], scale: str) -> float | None:
+def _length(wave: dict[str, Any], method: str) -> float | None:
     start, end = _num(wave, "start"), _num(wave, "end")
     if start is None or end is None:
         return None
-    if scale == "linear":
+    if method == "percentage":
+        if start <= 0:
+            return None
+        return abs(end - start) / start * 100.0
+    if method == "linear":
         return abs(end - start)
-    if scale == "log":
+    if method == "log":
         if start <= 0 or end <= 0:
             return None
         return abs(math.log(end) - math.log(start))
@@ -88,8 +92,9 @@ def _validate_wave_sequence(waves: list[dict[str, Any]], direction: str) -> list
 def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
     direction = data.get("direction")
     scale = data.get("price_scale", "linear")
+    length_method = data.get("wave3_measurement", "percentage")
     waves = data.get("waves")
-    if direction not in {"up", "down"} or scale not in {"linear", "log"}:
+    if direction not in {"up", "down"} or scale not in {"linear", "log"} or length_method not in {"percentage", "linear", "log"}:
         return {"status": "UNKNOWN", "checks": [], "reason": "direction or price_scale is missing/unsupported"}
     if not isinstance(waves, list) or len(waves) != 5 or any(not isinstance(w, dict) for w in waves):
         return {"status": "UNKNOWN", "checks": [], "reason": "exactly five wave objects are required"}
@@ -120,14 +125,14 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
                              "wave 3 passed wave 1 endpoint" if passed else "wave 3 did not pass wave 1 endpoint"))
 
     # Wave 3 must not be the shortest of motive waves 1, 3, 5.
-    lengths = [_length(w, scale) for w in (w1, w3, w5)]
+    lengths = [_length(w, length_method) for w in (w1, w3, w5)]
     if any(v is None for v in lengths):
-        checks.append(result("CLASSIC_IMPULSE_W3_NOT_SHORTEST", "UNKNOWN", {"lengths": lengths, "scale": scale},
-                             "one or more motive-wave endpoints unavailable or invalid for scale"))
+        checks.append(result("CLASSIC_IMPULSE_W3_NOT_SHORTEST", "UNKNOWN", {"lengths": lengths, "measurement": length_method},
+                             "one or more motive-wave endpoints unavailable or invalid for the declared measurement"))
     else:
         shortest = lengths[1] < min(lengths[0], lengths[2])
         checks.append(result("CLASSIC_IMPULSE_W3_NOT_SHORTEST", "FAIL" if shortest else "PASS",
-                             {"wave1": lengths[0], "wave3": lengths[1], "wave5": lengths[2], "scale": scale},
+                             {"wave1": lengths[0], "wave3": lengths[1], "wave5": lengths[2], "measurement": length_method},
                              "wave 3 is strictly shortest" if shortest else "wave 3 is not strictly shortest"))
 
     # Wave 4 may not enter wave 1 price territory. Touching the boundary is not entry.
