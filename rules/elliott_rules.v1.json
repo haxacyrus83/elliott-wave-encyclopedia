@@ -2,138 +2,268 @@
   "schema_version": "1.0.0",
   "registry_status": "PARTIAL",
   "description": "Machine-readable starter registry. Rules marked PARTIAL or UNVERIFIED must not be represented as fully source-verified.",
-  "result_enum": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"],
-  "verification_enum": ["VERIFIED", "PARTIAL", "UNVERIFIED", "DISPUTED"],
+  "result_enum": [
+    "PASS",
+    "FAIL",
+    "UNKNOWN",
+    "NOT_APPLICABLE"
+  ],
+  "verification_enum": [
+    "VERIFIED",
+    "PARTIAL",
+    "UNVERIFIED",
+    "DISPUTED"
+  ],
   "rules": [
     {
       "rule_id": "CLASSIC_IMPULSE_W2_ORIGIN",
       "school": "CLASSICAL",
       "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
       "rule_class": "HARD",
-      "scope": {"pattern": "STANDARD_IMPULSE", "position": "WAVE_2"},
+      "scope": {
+        "pattern": "STANDARD_IMPULSE",
+        "position": "WAVE_2"
+      },
       "predicate": "wave_2_extreme_must_not_pass_wave_1_origin",
       "measurement": "Use actual internal high/low extremes in the declared price scale.",
       "exceptions": [],
       "verification_status": "PARTIAL",
       "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
-      "tests": {"positive": "W2 remains above W1 origin in bullish impulse", "negative": "W2 passes W1 origin", "boundary": "W2 touches but does not pass origin", "unknown": "OHLC ordering or pivot boundary unavailable"}
+      "tests": {
+        "positive": "W2 remains above W1 origin in bullish impulse",
+        "negative": "W2 passes W1 origin",
+        "boundary": "W2 touches but does not pass origin",
+        "unknown": "OHLC ordering or pivot boundary unavailable"
+      }
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W3_NOT_SHORTEST",
       "school": "CLASSICAL",
       "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
       "rule_class": "HARD",
-      "scope": {"pattern": "STANDARD_IMPULSE", "position": "MOTIVE_WAVES_1_3_5"},
+      "scope": {
+        "pattern": "STANDARD_IMPULSE",
+        "position": "MOTIVE_WAVES_1_3_5"
+      },
       "predicate": "wave_3_is_not_shortest_of_waves_1_3_5",
       "measurement": "Length convention and price scale must be declared consistently.",
       "exceptions": [],
       "verification_status": "PARTIAL",
       "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
-      "tests": {"positive": "W3 length is greater than or equal to at least one of W1 or W5", "negative": "W3 is strictly shorter than both W1 and W5", "boundary": "W3 ties the shorter comparison within declared precision", "unknown": "Wave endpoints or measurement convention missing"}
+      "tests": {
+        "positive": "W3 length is greater than or equal to at least one of W1 or W5",
+        "negative": "W3 is strictly shorter than both W1 and W5",
+        "boundary": "W3 ties the shorter comparison within declared precision",
+        "unknown": "Wave endpoints or measurement convention missing"
+      }
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W3_BEYOND_W1",
       "school": "CLASSICAL",
       "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
       "rule_class": "HARD",
-      "scope": {"pattern": "STANDARD_IMPULSE", "position": "WAVE_3"},
+      "scope": {
+        "pattern": "STANDARD_IMPULSE",
+        "position": "WAVE_3"
+      },
       "predicate": "wave_3_passes_end_of_wave_1",
       "measurement": "Use directional comparison with actual extremes.",
       "exceptions": [],
       "verification_status": "PARTIAL",
       "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
-      "tests": {"positive": "W3 exceeds W1 endpoint", "negative": "W3 terminates before W1 endpoint", "boundary": "W3 exactly equals W1 endpoint", "unknown": "W1 or W3 endpoint unresolved"}
+      "tests": {
+        "positive": "W3 exceeds W1 endpoint",
+        "negative": "W3 terminates before W1 endpoint",
+        "boundary": "W3 exactly equals W1 endpoint",
+        "unknown": "W1 or W3 endpoint unresolved"
+      }
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W4_NO_OVERLAP",
       "school": "CLASSICAL",
       "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
       "rule_class": "HARD",
-      "scope": {"pattern": "STANDARD_IMPULSE", "position": "WAVE_4_VS_WAVE_1_PRICE_TERRITORY"},
+      "scope": {
+        "pattern": "STANDARD_IMPULSE",
+        "position": "WAVE_4_VS_WAVE_1_PRICE_TERRITORY"
+      },
       "predicate": "wave_4_must_not_enter_wave_1_price_territory",
       "measurement": "Use actual internal extremes, not close-only values.",
-      "exceptions": ["Diagonal is a distinct pattern family and must be tested separately."],
+      "exceptions": [
+        "Diagonal is a distinct pattern family and must be tested separately."
+      ],
       "verification_status": "PARTIAL",
       "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
-      "tests": {"positive": "W4 remains outside W1 territory", "negative": "W4 enters W1 territory", "boundary": "W4 touches territory boundary without entering", "unknown": "Intrabar extreme ordering unavailable"}
+      "tests": {
+        "positive": "W4 remains outside W1 territory",
+        "negative": "W4 enters W1 territory",
+        "boundary": "W4 touches territory boundary without entering",
+        "unknown": "Intrabar extreme ordering unavailable"
+      }
     },
     {
       "rule_id": "CLASSIC_ZIGZAG_INTERNAL_STRUCTURE",
       "school": "CLASSICAL",
       "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
       "rule_class": "STRUCTURAL",
-      "scope": {"pattern": "ZIGZAG", "position": "ABC"},
+      "scope": {
+        "pattern": "ZIGZAG",
+        "position": "ABC"
+      },
       "predicate": "A_is_motive_B_is_corrective_C_is_motive_with_5_3_5_subdivision",
       "measurement": "Subwave classification must be independently established.",
       "exceptions": [],
       "verification_status": "PARTIAL",
       "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
-      "tests": {"positive": "A5-B3-C5", "negative": "A3-B3-C5", "boundary": "A or C subdivision incomplete", "unknown": "Only ABC endpoints supplied"}
+      "tests": {
+        "positive": "A5-B3-C5",
+        "negative": "A3-B3-C5",
+        "boundary": "A or C subdivision incomplete",
+        "unknown": "Only ABC endpoints supplied"
+      }
     },
     {
       "rule_id": "CLASSIC_FLAT_INTERNAL_STRUCTURE",
       "school": "CLASSICAL",
       "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
       "rule_class": "STRUCTURAL",
-      "scope": {"pattern": "FLAT", "position": "ABC"},
+      "scope": {
+        "pattern": "FLAT",
+        "position": "ABC"
+      },
       "predicate": "A_corrective_B_corrective_C_motive_with_3_3_5_subdivision",
       "measurement": "B retracement thresholds are source-specific guidelines and must not replace subdivision.",
-      "exceptions": ["Regular", "Expanded", "Running variants require separate classification."],
+      "exceptions": [
+        "Regular",
+        "Expanded",
+        "Running variants require separate classification."
+      ],
       "verification_status": "PARTIAL",
       "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
-      "tests": {"positive": "A3-B3-C5", "negative": "A5-B3-C5", "boundary": "B retracement near source threshold", "unknown": "Internal subdivisions unavailable"}
+      "tests": {
+        "positive": "A3-B3-C5",
+        "negative": "A5-B3-C5",
+        "boundary": "B retracement near source threshold",
+        "unknown": "Internal subdivisions unavailable"
+      }
     },
     {
       "rule_id": "NEOWAVE_SIMILARITY_QOW78",
       "school": "NEOWAVE",
       "source_profile": "QOW_78_2008",
       "rule_class": "SOURCE_SPECIFIC_DEGREE_CRITERION",
-      "scope": {"pattern": "DEGREE_SIMILARITY", "position": "COMPARABLE_WAVE_GROUPS"},
+      "scope": {
+        "pattern": "DEGREE_SIMILARITY",
+        "position": "COMPARABLE_WAVE_GROUPS"
+      },
       "predicate": "at_least_one_of_price_or_time_similarity_meets_the_one_third_criterion",
       "measurement": "Use source-defined anchors and a consistent price/time unit.",
-      "exceptions": ["Does not independently prove degree.", "Do not transfer to classical Elliott rules."],
+      "exceptions": [
+        "Does not independently prove degree.",
+        "Do not transfer to classical Elliott rules."
+      ],
       "verification_status": "PARTIAL",
       "source_locator": "NEoWave QOW 78; preserve original wording and anchors in the source audit",
-      "tests": {"positive": "One dimension meets source criterion", "negative": "Neither dimension meets criterion", "boundary": "Ratio exactly at one-third", "unknown": "Anchor definitions or units unavailable"}
+      "tests": {
+        "positive": "One dimension meets source criterion",
+        "negative": "Neither dimension meets criterion",
+        "boundary": "Ratio exactly at one-third",
+        "unknown": "Anchor definitions or units unavailable"
+      }
     },
     {
       "rule_id": "NEOWAVE_COMPLEXITY_QOW32",
       "school": "NEOWAVE",
       "source_profile": "QOW_32_2007",
       "rule_class": "LATER_SUPPLEMENT",
-      "scope": {"pattern": "DEGREE_SIMILARITY", "position": "COMPARABLE_WAVE_GROUPS"},
+      "scope": {
+        "pattern": "DEGREE_SIMILARITY",
+        "position": "COMPARABLE_WAVE_GROUPS"
+      },
       "predicate": "compare_complexity_using_source_defined_monowave_polywave_method",
       "measurement": "Do not substitute raw candle count for structural complexity.",
-      "exceptions": ["Later development; do not attribute to Mastering Elliott Wave 1990."],
+      "exceptions": [
+        "Later development; do not attribute to Mastering Elliott Wave 1990."
+      ],
       "verification_status": "PARTIAL",
       "source_locator": "NEoWave QOW 32; original wording and measurement detail to be pinned",
-      "tests": {"positive": "Complexity falls within source-defined range", "negative": "Complexity outside source-defined range", "boundary": "At declared boundary", "unknown": "Segmentation or complexity method unavailable"}
+      "tests": {
+        "positive": "Complexity falls within source-defined range",
+        "negative": "Complexity outside source-defined range",
+        "boundary": "At declared boundary",
+        "unknown": "Segmentation or complexity method unavailable"
+      }
     },
     {
       "rule_id": "NEOWAVE_ZIGZAG_B_DURATION_QOW12",
       "school": "NEOWAVE",
       "source_profile": "QOW_12",
       "rule_class": "SOURCE_SPECIFIC",
-      "scope": {"pattern": "NEOWAVE_ZIGZAG", "position": "WAVE_B"},
+      "scope": {
+        "pattern": "NEOWAVE_ZIGZAG",
+        "position": "WAVE_B"
+      },
       "predicate": "apply_QOW12_B_duration_constraint_only_within_its_stated_scope",
       "measurement": "Use source-defined time boundaries and units.",
-      "exceptions": ["Never generalize to all classical zigzags."],
+      "exceptions": [
+        "Never generalize to all classical zigzags."
+      ],
       "verification_status": "PARTIAL",
       "source_locator": "NEoWave QOW 12; full source text should be retained",
-      "tests": {"positive": "B duration satisfies source condition", "negative": "B duration violates source condition", "boundary": "Equal duration boundary", "unknown": "Wave completion times unavailable"}
+      "tests": {
+        "positive": "B duration satisfies source condition",
+        "negative": "B duration violates source condition",
+        "boundary": "Equal duration boundary",
+        "unknown": "Wave completion times unavailable"
+      }
     },
     {
       "rule_id": "NEOWAVE_DIAMETRIC_SEVEN_LEGS",
       "school": "NEOWAVE",
       "source_profile": "POST_1990_NEO_WAVE",
       "rule_class": "PATTERN_GRAMMAR",
-      "scope": {"pattern": "DIAMETRIC", "position": "A_TO_G"},
+      "scope": {
+        "pattern": "DIAMETRIC",
+        "position": "A_TO_G"
+      },
       "predicate": "candidate_contains_seven_structural_legs_A_through_G",
       "measurement": "Leg subdivision, similarity and source-specific constraints must also be tested.",
-      "exceptions": ["Not part of the 1990 book's original taxonomy according to the source audit."],
+      "exceptions": [
+        "Not part of the 1990 book's original taxonomy according to the source audit."
+      ],
       "verification_status": "PARTIAL",
       "source_locator": "NEoWave QOW 3 and QOW 2301; see chapter 54 source audit",
-      "tests": {"positive": "Seven legs with compatible structure", "negative": "Leg count or required grammar fails", "boundary": "Overlap absent where not required", "unknown": "Leg segmentation incomplete"}
+      "tests": {
+        "positive": "Seven legs with compatible structure",
+        "negative": "Leg count or required grammar fails",
+        "boundary": "Overlap absent where not required",
+        "unknown": "Leg segmentation incomplete"
+      }
+    },
+    {
+      "rule_id": "NEOWAVE_FLAT_ZIGZAG_B_DURATION_QOW509",
+      "school": "NEOWAVE",
+      "source_profile": "LATER_NEOWAVE_QOW_509_2008",
+      "rule_class": "SOURCE_SPECIFIC_TIME_CONSTRAINT",
+      "scope": {
+        "pattern": "COMPLETED_FLAT_OR_ZIGZAG",
+        "position": "WAVE_B"
+      },
+      "predicate": "for_a_completed_flat_or_zigzag_wave_B_duration_must_not_be_less_than_wave_A_duration",
+      "measurement": "Compare elapsed durations from source-defined wave start/end anchors in the same time unit; an unfinished B remains UNKNOWN.",
+      "exceptions": [
+        "Applies only to completed B in the stated NEoWave Flat/Zigzag context.",
+        "Do not generalize to Classical Elliott.",
+        "Keep distinct from the earlier QOW 12 zigzag comparison against both A and C."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "NEoWave QOW 509 (2008-11-05): https://www.neowave.com/qow/qow-archive-509.asp",
+      "tests": {
+        "positive": "Completed B duration equals or exceeds A duration",
+        "negative": "Completed B duration is less than A duration",
+        "boundary": "Completed B duration exactly equals A duration",
+        "unknown": "B is incomplete or time anchors are unavailable"
+      }
     }
   ]
 }
