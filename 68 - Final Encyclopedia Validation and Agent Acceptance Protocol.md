@@ -205,3 +205,7 @@ tests:
 - رجیستری JSON باید با [rules/elliott_rules.schema.json](<rules/elliott_rules.schema.json>) اعتبارسنجی ساختاری شود.
 - اسکریپت [tools/validate_rule_registry.py](<tools/validate_rule_registry.py>) فقط کامل بودن metadata و fixtureهای متنی را بررسی می‌کند؛ صحت predicate و اصالت منبع را اثبات نمی‌کند.
 - آزمون ماشینی رجیستری و آزمون‌های نظری Agent دو گیت جدا هستند.
+
+
+## 13) پرامپت سیستم عامل و آزمون عملیاتی
+[76 - Master Elliott Agent System Prompt FA](<76 - Master Elliott Agent System Prompt FA.md>) لایهٔ دستوردهی تجمیعی است. پیش از پذیرش Agent، آن را با تمام موارد فصل 71 و پرونده‌های 72 اجرا کن. صرف وجود پرامپت، معماری یا ابزار محدود به معنی تکمیل موتور نیست؛ قبولی باید بر اساس خروجی واقعی، trace قواعد و آزمون‌های بدون نشت آینده ثبت شود.
