@@ -145,5 +145,25 @@ class TestClassicalImpulseChecks(unittest.TestCase):
         }
         self.assertEqual(evaluate_standard_impulse(d)["checks"][0]["status"],"FAIL")
 
+
+    def test_wave_four_may_not_fully_retrace_wave_three(self):
+        d=valid_up()
+        d["waves"][3]["low"]=108
+        check=evaluate_standard_impulse(d)["checks"][4]
+        self.assertEqual(check["status"],"FAIL")
+
+    def test_down_wave_four_may_not_fully_retrace_wave_three(self):
+        d={
+            "direction":"down","waves":[
+                {"start":200,"end":180,"high":200,"low":180},
+                {"start":180,"end":192,"high":192,"low":180},
+                {"start":192,"end":155,"high":192,"low":155},
+                {"start":155,"end":170,"high":192,"low":155},
+                {"start":170,"end":147,"high":170,"low":147}
+            ]
+        }
+        check=evaluate_standard_impulse(d)["checks"][4]
+        self.assertEqual(check["status"],"FAIL")
+
 if __name__ == "__main__":
     unittest.main()
