@@ -102,3 +102,7 @@ Monowave واحد پایه حرکت جهت‌دار در روش نیلی است.
 
 
 برای مثلث‌های NEoWave، طبقه‌بندی نوع، نسبت‌های A/C/E، Standard/Reverse Alternation و تودرتویی متأخر در [77 - NEoWave Triangle Taxonomy and Neutral Variations](<77 - NEoWave Triangle Taxonomy and Neutral Variations.md>) یکپارچه شده است.
+
+
+## QOW 98 — پالایش تشخیص زودهنگام A/B
+اگر B حداقل 61.8٪ دامنه A را پوشش دهد ولی زمان کمتری از A ببرد، QOW98 Flat/Zigzag/Triangle را کنار می‌گذارد و Diametric/Symmetrical یا احتمال اینکه B مشاهده‌شده فقط زیرموج a از B بزرگ‌تر باشد را مطرح می‌کند. در B حدود 38.2٪ A، اگر مدت B بیشتر از A باشد، Triangle رد می‌شود و Zigzag می‌تواند مطرح باشد. تلورانس «حدود» در منبع کمی‌سازی نشده است. منبع: https://www.neowave.com/qow/qow-archive-98.asp .
