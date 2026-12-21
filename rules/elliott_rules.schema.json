@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mb6226/elliott-wave-encyclopedia/blob/main/rules/elliott_rules.schema.json",
+  "title": "Elliott Wave Rule Registry",
+  "type": "object",
+  "required": ["schema_version", "registry_status", "result_enum", "verification_enum", "rules"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "registry_status": {"enum": ["DRAFT", "PARTIAL", "REVIEW", "VERIFIED"]},
+    "description": {"type": "string"},
+    "result_enum": {"type": "array", "const": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"]},
+    "verification_enum": {"type": "array", "const": ["VERIFIED", "PARTIAL", "UNVERIFIED", "DISPUTED"]},
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "school", "source_profile", "rule_class", "scope", "predicate", "measurement", "exceptions", "verification_status", "source_locator", "tests"],
+        "properties": {
+          "rule_id": {"type": "string", "pattern": "^[A-Z0-9_]+$"},
+          "school": {"enum": ["CLASSICAL", "NEOWAVE"]},
+          "source_profile": {"type": "string", "minLength": 1},
+          "rule_class": {"type": "string", "minLength": 1},
+          "scope": {"type": "object", "required": ["pattern", "position"], "properties": {"pattern": {"type": "string"}, "position": {"type": "string"}}, "additionalProperties": true},
+          "predicate": {"type": "string", "minLength": 1},
+          "measurement": {"type": "string", "minLength": 1},
+          "exceptions": {"type": "array", "items": {"type": "string"}},
+          "verification_status": {"enum": ["VERIFIED", "PARTIAL", "UNVERIFIED", "DISPUTED"]},
+          "source_locator": {"type": "string", "minLength": 1},
+          "tests": {
+            "type": "object",
+            "required": ["positive", "negative", "boundary", "unknown"],
+            "properties": {
+              "positive": {"type": "string", "minLength": 1},
+              "negative": {"type": "string", "minLength": 1},
+              "boundary": {"type": "string", "minLength": 1},
+              "unknown": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
