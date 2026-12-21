@@ -127,3 +127,6 @@
 ### ۱۰. ارزیاب اجرایی و تست‌های واحد
 - [tools/classical_impulse_checks.py](<tools/classical_impulse_checks.py>)
 - [tests/test_classical_impulse_checks.py](<tests/test_classical_impulse_checks.py>)
+
+### ۱۱. پرامپت سیستم عامل
+- [76 - Master Elliott Agent System Prompt FA](<76 - Master Elliott Agent System Prompt FA.md>)
