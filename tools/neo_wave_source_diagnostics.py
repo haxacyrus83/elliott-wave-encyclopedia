@@ -173,6 +173,29 @@ def qow852_nested_triangle(data: dict[str,Any]) -> dict[str,Any]:
             "allowed_child_types":list(options),"parent_type":parent,"child_position":pos,"child_type":child,
             "limitation":"Post-1990 NEoWave nesting rule; not Classical Elliott."}
 
+
+def qow16_triangle_alternation(data: dict[str,Any]) -> dict[str,Any]:
+    family=data.get("triangle_type")
+    b=positive(data.get("B_price_span")); d=positive(data.get("D_price_span"))
+    if family not in ("CONTRACTING","EXPANDING","NEUTRAL") or b is None or d is None:
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_TRIANGLE_REVERSE_ALTERNATION_QOW16","reason":"triangle type and positive B/D price spans required"}
+    if math.isclose(b,d,rel_tol=1e-9,abs_tol=1e-12):
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_TRIANGLE_REVERSE_ALTERNATION_QOW16","reason":"B and D are equal; source alternation direction is not distinguished"}
+    if family=="CONTRACTING":
+        standard="B>D"; reverse="D>B"
+    elif family=="EXPANDING":
+        standard="D>B"; reverse="B>D"
+    else:
+        standard="B<D"; reverse="B>D"
+    observed="B>D" if b>d else "D>B"
+    if family=="NEUTRAL":
+        observed="B<D" if b<d else "B>D"
+    return {"status":"SCREENED","rule_id":"NEOWAVE_TRIANGLE_REVERSE_ALTERNATION_QOW16",
+            "triangle_type":family,"standard_relationship":standard,"reverse_relationship":reverse,
+            "observed_relationship":observed,
+            "alternation_candidate":"STANDARD" if observed==standard else "REVERSE",
+            "limitation":"B/D relation identifies the alternation variation only; it does not determine the triangle type, which is based on A/C/E."}
+
 def main():
     try:
         x=json.load(sys.stdin)
@@ -185,7 +208,8 @@ def main():
         elif mode=="QOW12_ZIGZAG": out=qow12_zigzag_b_duration(x)
         elif mode=="QOW24_TRIANGLE": out=qow24_triangle(x)
         elif mode=="QOW852_NESTING": out=qow852_nested_triangle(x)
-        else: raise ValueError("mode must be QOW509, QOW78_32, QOW3_DIAMETRIC, QOW5_SYMMETRICAL, QOW12_ZIGZAG, QOW24_TRIANGLE or QOW852_NESTING")
+        elif mode=="QOW16_ALTERNATION": out=qow16_triangle_alternation(x)
+        else: raise ValueError("mode must be QOW509, QOW78_32, QOW3_DIAMETRIC, QOW5_SYMMETRICAL, QOW12_ZIGZAG, QOW16_ALTERNATION, QOW24_TRIANGLE or QOW852_NESTING")
         print(json.dumps(out,ensure_ascii=False,indent=2))
     except Exception as e:
         print(json.dumps({"status":"UNKNOWN","reason":str(e)},ensure_ascii=False,indent=2));raise SystemExit(2)
