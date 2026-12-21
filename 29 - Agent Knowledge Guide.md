@@ -17,3 +17,7 @@
 - Pattern Mimicry با تقسیم داخلی، جایگاه، زمان/قیمت، پیوند و تایید پسینی بررسی شود؛ شباهت بصری به تنهایی برچسب نیست.
 - Reverse Logic فقط پس از غربال قواعد ساختاری و هم‌ترازی درجات اجرا شود؛ سناریوی ترجیحی را از قطعیت یا احتمال آماری جدا نگه دار.
 - جزئیات و مرزهای منبع در [66 - NEoWave Chapter 12 Logic, Missing Waves and Pattern Mimicry](<66 - NEoWave Chapter 12 Logic, Missing Waves and Pattern Mimicry.md>) است.
+
+
+## پروتکل اعتبارسنجی و آزمون پذیرش
+پیش از تولید پاسخ، قرارداد شناسنامه قواعد، برچسب‌های مکتب/نسخه، وضعیت PASS/FAIL/UNKNOWN، آزمون‌های سخت و مرزهای منبع را از [68 - Final Encyclopedia Validation and Agent Acceptance Protocol](<68 - Final Encyclopedia Validation and Agent Acceptance Protocol.md>) اجرا کن. هیچ قاعده UNVERIFIED را به عنوان شرط قطعی به کار نبر. عامل باید در نبود داده کافی صریحاً UNKNOWN اعلام کند.
