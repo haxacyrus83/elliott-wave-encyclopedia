@@ -1,0 +1,136 @@
+# شناسنامه ماشین‌خوان قواعد و قرارداد تبادل داده Agent
+نسخه 1.0 — طرح مرجع؛ برای پیاده‌سازی باید به validator واقعی متصل شود.
+
+## 1. هدف
+این سند قرارداد داده مشترک برای دانشنامه، Agent، تست‌ها و ابزارهای تحلیل است. این JSON Schema مفهومی است و تا زمان تبدیل به فایل schema و اجرای validator، نباید «اعتبارسنجی ماشینی انجام‌شده» نامیده شود.
+
+## 2. شناسنامه قاعده
+هر قاعده فعال باید فیلدهای زیر را داشته باشد:
+| فیلد | الزام | شرح |
+|---|---|---|
+| rule_id | بله | شناسه یکتا و پایدار |
+| title | بله | نام قاعده |
+| school | بله | CLASSICAL / NEOWAVE |
+| source_version | بله | چاپ/ویرایش/QOW/تاریخ |
+| source_locator | بله | صفحه، فصل، QOW یا URL |
+| rule_class | بله | HARD / GUIDELINE / HEURISTIC |
+| scope | بله | ساختار و جایگاه مجاز |
+| predicate | بله | شرط قابل آزمون |
+| exceptions | بله | استثنا یا NONE_KNOWN |
+| positive_fixture | بله | نمونه PASS |
+| negative_fixture | بله | نمونه FAIL |
+| boundary_fixture | بله | نمونه مرزی |
+| unknown_fixture | بله | داده ناکافی |
+| status | بله | VERIFIED / PARTIAL / UNVERIFIED / DISPUTED |
+| last_audited | بله | تاریخ ممیزی |
+
+## 3. وضعیت‌های کنترل
+- PASS: شرط روی داده کافی برقرار است.
+- FAIL: شرط روی داده کافی نقض شده است.
+- UNKNOWN: داده یا منبع کافی نیست.
+- NOT_APPLICABLE: قاعده به ساختار/جایگاه جاری مربوط نیست.
+- UNVERIFIED: منبع یا دامنه هنوز ممیزی نشده؛ نباید به عنوان قاعده سخت اجرا شود.
+- DISPUTED: منابع معتبر اختلاف دارند؛ هر نسخه جدا اجرا شود.
+
+## 4. نمونه شناسنامه‌ها
+
+### CLASSIC_IMPULSE_W2_ORIGIN
+- school: CLASSICAL
+- source_version: Frost/Prechter edition must be pinned by the project
+- rule_class: HARD
+- scope: Standard Impulse; wave 2
+- predicate: wave2_extreme must not pass wave1_origin
+- exceptions: none for standard impulse; diagonal is a different candidate, not an exception
+- status: PARTIAL until page-level edition citation and fixtures are attached
+
+### CLASSIC_IMPULSE_W3_NOT_SHORTEST
+- school: CLASSICAL
+- rule_class: HARD
+- scope: Impulse; motive waves 1,3,5
+- predicate: length(wave3) >= min(length(wave1), length(wave5)) under a declared length convention
+- status: PARTIAL pending explicit source locator and computational fixtures
+
+### CLASSIC_IMPULSE_W4_NO_OVERLAP
+- school: CLASSICAL
+- rule_class: HARD
+- scope: Standard Impulse, not Diagonal
+- predicate: wave4_extreme does not enter wave1_price_territory
+- status: PARTIAL; use internal extremes and declare price territory convention
+
+### NEOWAVE_SIMILARITY_QOW78
+- school: NEOWAVE
+- source_version: QOW 78
+- rule_class: GUIDELINE / source-specific degree criterion
+- scope: candidate degree similarity
+- predicate: at least one of price or time similarity ratios satisfies the one-third criterion as stated by source
+- status: PARTIAL until original QOW text and measurement anchors are stored alongside implementation
+
+### NEOWAVE_COMPLEXITY_QOW32
+- school: NEOWAVE
+- source_version: QOW 32
+- rule_class: GUIDELINE / later supplement
+- scope: degree similarity extension
+- predicate: compare complexity using declared Monowave/polywave counting method
+- status: PARTIAL; do not attribute to 1990 book
+
+## 5. JSON data contract (illustrative)
+```json
+{
+  "analysis_id": "uuid",
+  "as_of": "ISO-8601 timestamp",
+  "data_snapshot": {
+    "instrument": "symbol",
+    "venue": "source",
+    "timeframe": "4h",
+    "timezone": "UTC",
+    "price_scale": "linear",
+    "adjustment_policy": "none",
+    "bar_data_hash": "sha256",
+    "pivot_method": "fractal",
+    "pivot_parameters": {"left": 2, "right": 2}
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "school": "CLASSICAL",
+      "source_profile": "FROST_PRECHTER_PINNED_EDITION",
+      "degree": "relative-degree-3",
+      "parent_position": "wave_1",
+      "pattern": "IMPULSE_CANDIDATE",
+      "status": "PROVISIONAL",
+      "rules": [
+        {
+          "rule_id": "CLASSIC_IMPULSE_W4_NO_OVERLAP",
+          "result": "UNKNOWN",
+          "evidence": [],
+          "reason": "Intrabar extreme ordering unavailable"
+        }
+      ],
+      "guidelines": [],
+      "invalidation": [],
+      "alternatives": [],
+      "created_at": "ISO-8601 timestamp"
+    }
+  ]
+}
+```
+
+## 6. الزامات پیاده‌سازی
+1. شناسه قاعده در همه فصل‌ها، تست‌ها و خروجی Agent یکسان باشد.
+2. هر قاعده سخت باید چهار fixture مثبت، منفی، مرزی و UNKNOWN داشته باشد.
+3. validator باید نوع داده، timestamp، شناسه‌ها و مقادیر enum را بررسی کند.
+4. نتیجه UNKNOWN نباید به PASS یا FAIL تبدیل شود مگر داده جدید اضافه شود.
+5. نسخه قاعده و نسخه داده در هر تحلیل ثبت شود.
+6. اجرای مجدد روی snapshot یکسان باید خروجی قطعی و قابل تکرار بدهد.
+7. rule engine باید school-specific باشد؛ cross-school leakage خطای بحرانی است.
+8. نمره soft evidence هرگز hard FAIL را جبران نمی‌کند.
+9. هیچ فیلد probability بدون نام مدل، نسخه، dataset، calibration و بازه اعتبار مجاز نیست.
+10. فایل‌های ورودی خام و خروجی نهایی باید hash شوند تا بازتولیدپذیری حفظ شود.
+
+## 7. گیت انتشار
+یک قاعده تنها وقتی VERIFIED می‌شود که:
+- منبع مستقیم و نسخه دقیق ثبت شده باشد؛
+- دامنه و استثنا مشخص باشد؛
+- مثال مثبت/منفی/مرزی/نامعلوم اجرا شده باشد؛
+- نتیجه validator و بازبینی انسانی ذخیره شده باشد.
+این فایل قرارداد است، نه گزارش اجرای validator.
