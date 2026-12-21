@@ -216,3 +216,14 @@ Candidate Generator صرفاً فرضیه تولید می‌کند. هنوز ه�
 
 ## ۱۲. مرز اعتبار
 این سند معماری پیشنهادی Agent است، نه پیاده‌سازی اجرایی، نه ادعای مطالعه همه داده‌های بازار، و نه اثبات قابلیت پیش‌بینی. هر قانون فعال باید به شناسنامهٔ منبع و آزمون مستقل متصل باشد.
+
+
+## ۱۳. گیت داده و شواهد تجربی
+Data Adapter باید قرارداد کامل فصل [74 - Market Data Engineering and Integrity Protocol](<74 - Market Data Engineering and Integrity Protocol.md>) را اجرا کند: بازار/venue/قرارداد، timezone/session، تعدیلات، roll، volume semantics، داده ناقص، OHLC و timestamp کشف pivot.
+Scenario Manager باید خروجی را به دو لایه تقسیم کند: اعتبار ساختاری و ادعای تجربی. هیچ confidence عددی بدون پروتکل [75 - Empirical Validation and Probability Calibration](<75 - Empirical Validation and Probability Calibration.md>) ارائه نشود.
+
+## ۱۴. رجیستری و اعتبارسنج
+- قرارداد رجیستری: [rules/elliott_rules.v1.json](<rules/elliott_rules.v1.json>)
+- ساختار رسمی: [rules/elliott_rules.schema.json](<rules/elliott_rules.schema.json>)
+- ابزار بررسی metadata: [tools/validate_rule_registry.py](<tools/validate_rule_registry.py>)
+اعتبارسنج ساختاری جایگزین تست predicate، منبع مستقیم یا بازبینی متخصص نیست. هر rule غیر VERIFIED باید در خروجی با همین محدودیت حفظ شود.
