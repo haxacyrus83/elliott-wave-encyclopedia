@@ -1,5 +1,5 @@
 import unittest
-from tools.neo_wave_source_diagnostics import qow509, qow78_32
+from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical
 
 class TestQOW509(unittest.TestCase):
     def test_b_equal_a_keeps_flat_zigzag_possible(self):
@@ -46,5 +46,31 @@ class TestSimilarity(unittest.TestCase):
         d={"group_1":{"price_span":40,"duration":5},
            "group_2":{"price_span":100,"duration":30}}
         self.assertEqual(qow78_32(d)["qow32_complexity_similarity"],"UNKNOWN")
+
+
+class TestRareNEoWaveFamilies(unittest.TestCase):
+    def test_seven_leg_diametric_candidate_without_x(self):
+        segs=[{"price_span":10+i,"duration":10+i%2,"monowave_count":3+i%2} for i in range(7)]
+        r=qow3_diametric({"segments":segs,"has_x_wave":False})
+        self.assertEqual(r["status"],"SCREENED")
+        self.assertEqual(r["similarity_assessment"],"UNQUANTIFIED_REVIEW_REQUIRED")
+
+    def test_diametric_with_x_fails_source_grammar(self):
+        segs=[{"price_span":10,"duration":10,"monowave_count":3} for _ in range(7)]
+        self.assertEqual(qow3_diametric({"segments":segs,"has_x_wave":True})["status"],"FAIL")
+
+    def test_nine_leg_symmetrical_candidate_without_x(self):
+        segs=[{"price_span":10+i%2,"duration":10+i%2,"monowave_count":3+i%2} for i in range(9)]
+        r=qow5_symmetrical({"segments":segs,"has_x_wave":False})
+        self.assertEqual(r["status"],"SCREENED")
+        self.assertEqual(r["similarity_assessment"],"UNQUANTIFIED_REVIEW_REQUIRED")
+
+    def test_symmetrical_with_x_fails_source_grammar(self):
+        segs=[{"price_span":10,"duration":10,"monowave_count":3} for _ in range(9)]
+        self.assertEqual(qow5_symmetrical({"segments":segs,"has_x_wave":True})["status"],"FAIL")
+
+    def test_wrong_rare_pattern_leg_count_fails(self):
+        segs=[{"price_span":10,"duration":10,"monowave_count":3} for _ in range(8)]
+        self.assertEqual(qow5_symmetrical({"segments":segs,"has_x_wave":False})["status"],"FAIL")
 
 if __name__=="__main__": unittest.main()
