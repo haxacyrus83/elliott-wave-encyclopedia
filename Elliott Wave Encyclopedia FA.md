@@ -475,3 +475,12 @@ Combination = Pattern X Pattern [X Pattern]
 - [75 - Empirical Validation and Probability Calibration](<75 - Empirical Validation and Probability Calibration.md>)
 - [rules/elliott_rules.schema.json](<rules/elliott_rules.schema.json>)
 - [tools/validate_rule_registry.py](<tools/validate_rule_registry.py>)
+
+
+## ضمیمه اجرایی و اعتبارسنجی ماشینی
+- [tools/classical_impulse_checks.py](<tools/classical_impulse_checks.py>) — کنترل هندسی چهار قاعده سخت Impulse کلاسیک به همراه گیت سازگاری ورودی.
+- [tests/test_classical_impulse_checks.py](<tests/test_classical_impulse_checks.py>) — آزمون‌های واحد.
+- [tools/validate_rule_schema.py](<tools/validate_rule_schema.py>) و [tools/validate_rule_registry.py](<tools/validate_rule_registry.py>) — اعتبارسنجی Schema و metadata رجیستری.
+- [GitHub Actions workflow](<.github/workflows/validate-rule-registry.yml>) — اجرای خودکار گیت‌ها.
+
+این ابزارها اجزای اولیه و محدودند؛ جایگزین موتور کامل تشخیص ساختار، segmentation، درجه، یا تحلیلگر بازار نیستند.
