@@ -14,7 +14,12 @@ class TestQOW509(unittest.TestCase):
 
     def test_deep_b_shorter_time_preserves_larger_b_alternative(self):
         r=qow509({"A_duration":10,"B_duration":7,"A_price_span":100,"B_price_span":70})
-        self.assertIn("smaller wave-a within a larger B",r["deep_B_shorter_time_note"])
+        self.assertIn("subwave-a of a larger B",r["deep_B_shorter_time_note"])
+
+
+    def test_qow98_refines_deep_b_shorter_time(self):
+        r=qow509({"A_duration":10,"B_duration":7,"A_price_span":100,"B_price_span":61.8})
+        self.assertEqual(r["qow98_refined_family_diagnostic"],"DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B")
 
     def test_approximate_38_2_rule_not_given_fake_tolerance(self):
         r=qow509({"A_duration":10,"B_duration":8,"A_price_span":100,"B_price_span":38.2})
