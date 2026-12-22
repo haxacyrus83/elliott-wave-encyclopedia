@@ -15,6 +15,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 REGISTRY_PATH = ROOT / "rules" / "elliott_rules.v1.json"
 VALID_SCHOOLS = {"CLASSICAL", "NEOWAVE"}
 VALID_STATUSES = {"PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"}
