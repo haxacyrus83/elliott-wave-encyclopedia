@@ -6,13 +6,14 @@ on:
       - "rules/**"
       - "tools/**"
       - "tests/**"
-      - "tools/**"
+      - "**.md"
       - ".github/workflows/validate-rule-registry.yml"
   pull_request:
     paths:
       - "rules/**"
       - "tools/**"
       - "tests/**"
+      - "**.md"
       - ".github/workflows/validate-rule-registry.yml"
   workflow_dispatch: {}
 
@@ -35,5 +36,7 @@ jobs:
         run: python tools/validate_rule_schema.py
       - name: Validate registry structure
         run: python tools/validate_rule_registry.py rules/elliott_rules.v1.json
+      - name: Validate internal Markdown links
+        run: python tools/validate_internal_links.py .
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
