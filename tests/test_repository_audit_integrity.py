@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 class TestRepositoryAuditIntegrity(unittest.TestCase):
-    def test_numbered_chapter_inventory_is_contiguous_02_to_78(self):
+    def test_numbered_chapter_inventory_is_contiguous_01_to_78(self):
         expected = [f"{i:02d}" for i in range(1, 79)]
         actual = sorted(
             p.name[:2] for p in ROOT.glob("[0-9][0-9] - *.md")
@@ -45,11 +45,11 @@ class TestRepositoryAuditIntegrity(unittest.TestCase):
         for rule in registry["rules"]:
             self.assertIn(rule["rule_id"], matrix)
 
-    def test_index_and_readme_do_not_claim_78_numbered_chapters(self):
+    def test_index_and_readme_report_78_numbered_chapters(self):
         index = (ROOT / "00 - Master Index.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertNotIn("۷۸ فصل شماره‌دار", index)
-        self.assertNotIn("فهرست کل ۷۸ فصل", readme)
+        self.assertIn("۷۸ فایل فصل شماره‌دار", index)
+        self.assertIn("فهرست کامل ۷۸ فصل", readme)
 
 if __name__ == "__main__":
     unittest.main()
