@@ -23,7 +23,7 @@ class ElliottRuleEngineTests(unittest.TestCase):
     def test_diagonal_requires_source_scoped_grammar(self):
         r = evaluate_rule("CLASSIC_DIAGONAL_GRAMMAR_EWI", "CLASSICAL", {}, self.registry)
         self.assertEqual(r["status"], "UNKNOWN")
-        self.assertIn("five parent-wave", r["reason"])
+        self.assertIn("diagonal_type", r["reason"])
 
     def test_diagonal_positive_leading_candidate(self):
         data={"diagonal_type":"LEADING","parent_position":"WAVE_1","direction":"up",
