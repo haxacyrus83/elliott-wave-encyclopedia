@@ -345,3 +345,7 @@ GitHub Actions run 64 روی commit `f2344f25ed2cf4467e1c731e89662bae4b555df8` �
 
 ## ۴۷) اعتبارسنجی پیوندهای داخلی و CI run 69
 اسکریپت `tools/validate_internal_links.py` به CI افزوده شد و تمام لینک‌های محلی Markdown در مخزن را بدون دسترسی به وب بررسی می‌کند. GitHub Actions run 69 روی commit `2b0a345cfd0d775f990424b5607023647c2c5127` با نتیجه success کامل شد: Schema، metadata رجیستری، لینک‌های داخلی و **۹۱ تست واحد** همگی موفق شدند.
+
+
+## ۴۸) اجرای CI پس از هم‌راستاسازی قرارداد Impulse
+GitHub Actions run 73 روی commit `a14b0e4cdb00cbeff278015c81b170395d6005d5` با نتیجه success کامل شد: Schema، metadata رجیستری، تمام لینک‌های داخلی Markdown و ۹۱ تست واحد موفق شدند. توضیحات ابزار نیز اکنون پنج کنترل Impulse و ورودی wave3_measurement را به‌درستی مشخص می‌کند.
