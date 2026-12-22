@@ -1,0 +1,91 @@
+{
+  "schema_version": "colab-job-result.v1",
+  "job_id": "bdea83043ef4476a8146185b9a9e3242",
+  "status": "completed",
+  "outcome": {
+    "job_id": "bdea83043ef4476a8146185b9a9e3242",
+    "status": "completed",
+    "result": {
+      "status": "PASS",
+      "restore": {
+        "status": "PASS",
+        "restored_count": 9,
+        "files": [
+          "alerts/ops_smoke_invalidation_alerts.json",
+          "analysis/ops_smoke_structural.json",
+          "datasets/elliott_eval_dataset.v1.jsonl",
+          "datasets/elliott_eval_dataset_manifest.json",
+          "replay/ops_smoke_replay.json",
+          "reports/benchmark_report.json",
+          "reports/ops_health_report.json",
+          "reports/ops_smoke_summary.json",
+          "snapshots/ops_smoke_ohlcv_snapshot.json"
+        ]
+      },
+      "knowledge": {
+        "indexed_chunks": 1269,
+        "sha256": "a2ce305206cfa4cda005fc686afb7eedbe1907d6d2078e05cdfaf3ad4bc2f09d",
+        "audit": {
+          "markdown_chapter_count": 80,
+          "total_registry_rules": 21,
+          "verification_breakdown": {
+            "PARTIAL": 21
+          },
+          "unpinned_source_rules": [
+            "NEOWAVE_COMPLEXITY_QOW32"
+          ],
+          "unimplemented_or_untagged_tool_rule_ids": [],
+          "known_source_ambiguity_rules": [
+            "NEOWAVE_DIAMETRIC_SEVEN_LEGS",
+            "CLASSIC_DIAGONAL_GRAMMAR_EWI"
+          ],
+          "bilingual_glossary_terms": 132
+        }
+      },
+      "markdown_link_errors": [],
+      "registry_validation": "PASS",
+      "schema_validation": "PASS",
+      "benchmark": {
+        "total_cases": 27,
+        "passed_cases": 27,
+        "pass_rate": 1.0,
+        "elapsed_ms": 781.96
+      },
+      "market_smoke": {
+        "status": "PASS",
+        "multidegree_status": "PASS",
+        "no_lookahead_verified": true
+      },
+      "dataset": {
+        "record_count": 118,
+        "jsonl_sha256": "9ad731f7dd6a7a8bf6a51670d9175226dbdf4066bad4e70059bd6076a718d2e3"
+      },
+      "unittest": "SKIPPED",
+      "manifest": {
+        "timestamp_utc": "2026-12-22T18:46:33.901452Z",
+        "git_commit": "0dd2e1a397836fb9846803859cea2c8e49ca527f",
+        "registry_schema_version": "1.0.0",
+        "registry_status": "PARTIAL",
+        "registry_rule_count": 21,
+        "data_hash": "9ad731f7dd6a7a8bf6a51670d9175226dbdf4066bad4e70059bd6076a718d2e3",
+        "model_name": null,
+        "extra": {}
+      },
+      "drive_backup": {
+        "status": "PASS",
+        "backed_up_count": 9,
+        "files": [
+          "alerts/ops_smoke_invalidation_alerts.json",
+          "analysis/ops_smoke_structural.json",
+          "datasets/elliott_eval_dataset.v1.jsonl",
+          "datasets/elliott_eval_dataset_manifest.json",
+          "replay/ops_smoke_replay.json",
+          "reports/benchmark_report.json",
+          "reports/ops_health_report.json",
+          "reports/ops_smoke_summary.json",
+          "snapshots/ops_smoke_ohlcv_snapshot.json"
+        ]
+      }
+    }
+  }
+}

@@ -7,14 +7,27 @@ convergence/divergence of the time-stamped A-C and B-D boundary lines. Barrier/i
 position and all source-specific exceptions remain for expert review.
 """
 from __future__ import annotations
+from pathlib import Path
 import json, math, sys
 from typing import Any
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from tools.runtime_logging import parse_aware_datetime
 
 def num(x: Any) -> float | None:
     if isinstance(x,bool) or x is None: return None
     try: v=float(x)
     except (TypeError,ValueError): return None
     return v if math.isfinite(v) else None
+
+def time_val(x: Any) -> float | None:
+    n=num(x)
+    if n is not None: return n
+    dt=parse_aware_datetime(x)
+    return dt.timestamp() if dt is not None else None
+
 
 def screen_triangle(data: dict[str,Any]) -> dict[str,Any]:
     pivots=data.get("pivots")
@@ -27,7 +40,7 @@ def screen_triangle(data: dict[str,Any]) -> dict[str,Any]:
         return {"status":"UNKNOWN","reason":"all pivot prices must be finite"}
     if not isinstance(times,list) or len(times)!=6:
         return {"status":"UNKNOWN","reason":"six ordered pivot timestamps required to measure triangle boundary convergence"}
-    t=[num(x) for x in times]
+    t=[time_val(x) for x in times]
     if any(x is None for x in t) or any(t[i]>=t[i+1] for i in range(5)):
         return {"status":"UNKNOWN","reason":"six finite strictly increasing pivot timestamps required"}
     if not isinstance(subdivisions,list) or len(subdivisions)!=5:

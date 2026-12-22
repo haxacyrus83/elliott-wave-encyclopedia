@@ -34,6 +34,7 @@
 - [اعتبارسنجی تجربی و کالیبراسیون احتمال](<75 - Empirical Validation and Probability Calibration.md>)
 
 ## ابزارهای محدود و تست‌ها
+- [غربال دستور زبان پنج قاعده کلاسیک](<tools/classical_pattern_grammar.py>) — [تست‌ها](<tests/test_classical_pattern_grammar.py>)؛ صفحه نسخه‌گذاری منابع: [CLASSICAL_SOURCE_PINNING.md](<docs/CLASSICAL_SOURCE_PINNING.md>)
 - [ارزیاب پنج قانون هندسی Impulse](<tools/classical_impulse_checks.py>) — [تست‌ها](<tests/test_classical_impulse_checks.py>)
 - [غربال Zigzag و Flat](<tools/classical_correction_screen.py>) — [تست‌ها](<tests/test_classical_correction_screen.py>)
 - [غربال هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) — [تست‌ها](<tests/test_classical_triangle_screen.py>)
@@ -42,6 +43,14 @@
 - [تشخیص‌های محدود NEoWave: QOW 3/5/12/16/24/32/78/98/509/852](<tools/neo_wave_source_diagnostics.py>) — [تست‌ها](<tests/test_neo_wave_source_diagnostics.py>)
 - [اعتبارسنج پیوندهای داخلی Markdown](<tools/validate_internal_links.py>) — [تست‌ها](<tests/test_validate_internal_links.py>)
 - [JSON Schema](<rules/elliott_rules.schema.json>)؛ [رجیستری ۲۱ قاعده](<rules/elliott_rules.v1.json>)؛ [اعتبارسنج Schema](<tools/validate_rule_schema.py>)؛ [اعتبارسنج metadata](<tools/validate_rule_registry.py>)
+
+## آزمایشگاه پژوهشی Colab بدون API
+- [Notebook آزمایشگاه پژوهش و آموزش در Google Colab](<notebooks/01_elliott_wave_research_training_lab.ipynb>)
+- [Notebook دستیار محلی RAG با مدل وزن‌باز، بدون API](<notebooks/02_elliott_local_rag_agent_no_api.ipynb>)
+- [راهنمای راه‌اندازی Hybrid بدون API](<docs/HYBRID_COLAB_BOOTSTRAP.md>)
+- [تست ساختار Notebook و نبود Secret](<tests/test_colab_research_notebook.py>)
+
+نسخه اول بدون Gemini API، گیت کیفیت OHLCV و تولید pivotهای کاندید را اجرا می‌کند. نسخه دوم یک دستیار RAG محلی با مدل وزن‌باز کوچک می‌سازد؛ این نمونه اولیه، فاین‌تیون یا تحلیل کامل و تاییدشده بازار نیست. Colab باید توسط صاحب حساب باز و اجرا شود؛ در این محیط اتصال مستقیم به Google Drive/Colab موجود نیست.
 
 ## اعتبارسنجی خودکار
 آخرین اجرای ثبت‌شده GitHub Actions: **run 120 — موفق**. اعتبارسنجی JSON Schema، metadata رجیستری، تمام لینک‌های داخلی Markdown و **۱۰۲ تست واحد** موفق شدند. پوشش فعلی شامل ۲۱ قاعده رجیستری و ابزارهای محدود بالا است.

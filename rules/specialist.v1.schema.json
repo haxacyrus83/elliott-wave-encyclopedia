@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specialist_id",
+    "specialist_version",
+    "status",
+    "school",
+    "scope",
+    "claims",
+    "supporting_atom_ids",
+    "violated_atom_ids",
+    "source_locators",
+    "measurements",
+    "assumptions",
+    "missing_inputs",
+    "uncertainty",
+    "handoff_requests",
+    "manifest"
+  ],
+  "properties": {
+    "specialist_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "specialist_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "CONFLICT",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "school": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "CLASSICAL",
+        "NEOWAVE",
+        "SHARED",
+        "UNRESOLVED"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "supporting_atom_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "violated_atom_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_locators": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "measurements": {
+      "type": "object"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "missing_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "handoff_requests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "manifest": {
+      "type": "object"
+    }
+  }
+}

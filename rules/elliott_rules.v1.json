@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_status": "PARTIAL",
-  "description": "Machine-readable starter registry. Rules marked PARTIAL or UNVERIFIED must not be represented as fully source-verified.",
+  "description": "Machine-readable rule registry. Classical book edition is pinned to Frost/Prechter 12th edition (2022, ISBN 978-1-61604-137-3); exact page locators and independent predicate audits remain outstanding, so affected rules remain PARTIAL.",
   "result_enum": [
     "PASS",
     "FAIL",
@@ -18,7 +18,7 @@
     {
       "rule_id": "CLASSIC_IMPULSE_W2_ORIGIN",
       "school": "CLASSICAL",
-      "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
+      "source_profile": "FROST_PRECHTER_EWP_12TH_EDITION_EWI_2022_ISBN_9781616041373",
       "rule_class": "HARD",
       "scope": {
         "pattern": "STANDARD_IMPULSE",
@@ -31,7 +31,7 @@
         "Do not silently switch between strict and allow_touch policies."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "Elliott Wave International Waveopedia, Motive Waves: https://www.elliottwave.com/waveopedia/motive-waves/; Frost and Prechter, Elliott Wave Principle (edition/page to pin)",
+      "source_locator": "Frost & Prechter, Elliott Wave Principle: Key to Market Behavior, 12th ed. (2022), ISBN 978-1-61604-137-3; EWI Waveopedia Motive Waves: https://www.elliottwave.com/waveopedia/motive-waves/; exact book page not yet pinned.",
       "tests": {
         "positive": "Wave 2 remains strictly inside wave-1 origin under strict EWI profile",
         "negative": "Wave 2 touches or passes wave-1 origin under strict EWI profile",
@@ -42,7 +42,7 @@
     {
       "rule_id": "CLASSIC_IMPULSE_W3_NOT_SHORTEST",
       "school": "CLASSICAL",
-      "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
+      "source_profile": "FROST_PRECHTER_EWP_12TH_EDITION_EWI_2022_ISBN_9781616041373",
       "rule_class": "HARD",
       "scope": {
         "pattern": "STANDARD_IMPULSE",
@@ -52,7 +52,7 @@
       "measurement": "Default source-aligned comparison is percentage movement for each motive wave: abs(end-start)/start*100, using the same positive-price convention for waves 1, 3 and 5. Optional linear/log alternatives must be explicitly declared and separately sourced; do not mix conventions.",
       "exceptions": [],
       "verification_status": "PARTIAL",
-      "source_locator": "Frost and Prechter, Elliott Wave Principle (edition/page to pin); Elliott Wave International Waveopedia, Motive Waves: https://www.elliottwave.com/waveopedia/motive-waves/",
+      "source_locator": "Frost & Prechter, Elliott Wave Principle: Key to Market Behavior, 12th ed. (2022), ISBN 978-1-61604-137-3; EWI Waveopedia Motive Waves: https://www.elliottwave.com/waveopedia/motive-waves/; exact book page not yet pinned.",
       "tests": {
         "positive": "W3 length is greater than or equal to at least one of W1 or W5",
         "negative": "W3 is strictly shorter than both W1 and W5",
@@ -63,7 +63,7 @@
     {
       "rule_id": "CLASSIC_IMPULSE_W3_BEYOND_W1",
       "school": "CLASSICAL",
-      "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
+      "source_profile": "FROST_PRECHTER_EWP_12TH_EDITION_EWI_2022_ISBN_9781616041373",
       "rule_class": "HARD",
       "scope": {
         "pattern": "STANDARD_IMPULSE",
@@ -73,7 +73,7 @@
       "measurement": "Use directional comparison with actual extremes.",
       "exceptions": [],
       "verification_status": "PARTIAL",
-      "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
+      "source_locator": "Frost & Prechter, Elliott Wave Principle: Key to Market Behavior, 12th ed. (2022), ISBN 978-1-61604-137-3; EWI Waveopedia Motive Waves: https://www.elliottwave.com/waveopedia/motive-waves/; exact book page not yet pinned.",
       "tests": {
         "positive": "W3 exceeds W1 endpoint",
         "negative": "W3 terminates before W1 endpoint",
@@ -84,7 +84,7 @@
     {
       "rule_id": "CLASSIC_IMPULSE_W4_NO_OVERLAP",
       "school": "CLASSICAL",
-      "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
+      "source_profile": "FROST_PRECHTER_EWP_12TH_EDITION_EWI_2022_ISBN_9781616041373",
       "rule_class": "HARD",
       "scope": {
         "pattern": "STANDARD_IMPULSE",
@@ -97,7 +97,7 @@
         "EWI notes that short-term price extremes in leveraged futures may create apparent overlaps not seen in cash markets; investigate the instrument/timeframe and do not silently waive the rule."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "Frost and Prechter, Elliott Wave Principle (edition/page to pin); Elliott Wave International Waveopedia, Impulse: https://www.elliottwave.com/waveopedia/impulse/",
+      "source_locator": "Frost & Prechter, Elliott Wave Principle: Key to Market Behavior, 12th ed. (2022), ISBN 978-1-61604-137-3; EWI Waveopedia Impulse: https://www.elliottwave.com/waveopedia/impulse/; exact book page not yet pinned.",
       "tests": {
         "positive": "W4 remains outside W1 territory",
         "negative": "W4 enters W1 territory",
@@ -108,7 +108,7 @@
     {
       "rule_id": "CLASSIC_ZIGZAG_INTERNAL_STRUCTURE",
       "school": "CLASSICAL",
-      "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
+      "source_profile": "FROST_PRECHTER_EWP_12TH_EDITION_EWI_2022_ISBN_9781616041373",
       "rule_class": "STRUCTURAL",
       "scope": {
         "pattern": "ZIGZAG",
@@ -118,18 +118,19 @@
       "measurement": "Subwave classification must be independently established.",
       "exceptions": [],
       "verification_status": "PARTIAL",
-      "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
+      "source_locator": "Frost & Prechter, Elliott Wave Principle: Key to Market Behavior, 12th ed. (2022), ISBN 978-1-61604-137-3; EWI Waveopedia Zigzags: https://www.elliottwave.com/waveopedia/zigzags/; exact book page not yet pinned.",
       "tests": {
         "positive": "A5-B3-C5",
         "negative": "A3-B3-C5",
         "boundary": "A or C subdivision incomplete",
         "unknown": "Only ABC endpoints supplied"
-      }
+      },
+      "implementation_tool": "tools/classical_pattern_grammar.py"
     },
     {
       "rule_id": "CLASSIC_FLAT_INTERNAL_STRUCTURE",
       "school": "CLASSICAL",
-      "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
+      "source_profile": "FROST_PRECHTER_EWP_12TH_EDITION_EWI_2022_ISBN_9781616041373",
       "rule_class": "STRUCTURAL",
       "scope": {
         "pattern": "FLAT",
@@ -143,13 +144,14 @@
         "Running variants require separate classification."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "Frost and Prechter, Elliott Wave Principle; exact edition/page still to be pinned",
+      "source_locator": "Frost & Prechter, Elliott Wave Principle: Key to Market Behavior, 12th ed. (2022), ISBN 978-1-61604-137-3; EWI Waveopedia Flats: https://www.elliottwave.com/waveopedia/flats/; exact book page not yet pinned.",
       "tests": {
         "positive": "A3-B3-C5",
         "negative": "A5-B3-C5",
         "boundary": "B retracement near source threshold",
         "unknown": "Internal subdivisions unavailable"
-      }
+      },
+      "implementation_tool": "tools/classical_pattern_grammar.py"
     },
     {
       "rule_id": "NEOWAVE_SIMILARITY_QOW78",
@@ -423,7 +425,8 @@
         "negative": "Wrong parent position or a required diagonal condition is contradicted",
         "boundary": "Leading subdivision label disputed between source-observed variants",
         "unknown": "Internal subwaves or parent position unavailable"
-      }
+      },
+      "implementation_tool": "tools/classical_pattern_grammar.py"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W4_NOT_FULL_RETRACE",
@@ -452,7 +455,7 @@
     {
       "rule_id": "CLASSIC_IMPULSE_W3_SUBDIVISION",
       "school": "CLASSICAL",
-      "source_profile": "EWI_WAVEOPEDIA_IMPULSE_2023",
+      "source_profile": "FROST_PRECHTER_EWP_12TH_EDITION_EWI_2022_ISBN_9781616041373",
       "rule_class": "STRUCTURAL",
       "scope": {
         "pattern": "STANDARD_IMPULSE",
@@ -464,18 +467,19 @@
         "A caller-supplied label is not independent proof; retain child pivots and rule evidence."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "Elliott Wave International Waveopedia, Impulse: https://www.elliottwave.com/waveopedia/impulse/",
+      "source_locator": "Frost & Prechter, Elliott Wave Principle: Key to Market Behavior, 12th ed. (2022), ISBN 978-1-61604-137-3; EWI Waveopedia Impulse: https://www.elliottwave.com/waveopedia/impulse/; exact book page not yet pinned.",
       "tests": {
         "positive": "Wave 3 internal structure is independently validated as an impulse",
         "negative": "Wave 3 internal structure is corrective or violates impulse rules",
         "boundary": "Wave 3 internal subdivisions incomplete",
         "unknown": "Internal pivots/subwaves unavailable"
-      }
+      },
+      "implementation_tool": "tools/classical_pattern_grammar.py"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION",
       "school": "CLASSICAL",
-      "source_profile": "EWI_WAVEOPEDIA_IMPULSE_2023",
+      "source_profile": "FROST_PRECHTER_EWP_12TH_EDITION_EWI_2022_ISBN_9781616041373",
       "rule_class": "STRUCTURAL",
       "scope": {
         "pattern": "STANDARD_IMPULSE",
@@ -487,13 +491,14 @@
         "A caller-supplied corrective label must be supported by internal pivots and a valid corrective grammar."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "Elliott Wave International Waveopedia, Impulse: https://www.elliottwave.com/waveopedia/impulse/",
+      "source_locator": "Frost & Prechter, Elliott Wave Principle: Key to Market Behavior, 12th ed. (2022), ISBN 978-1-61604-137-3; EWI Waveopedia Impulse: https://www.elliottwave.com/waveopedia/impulse/; exact book page not yet pinned.",
       "tests": {
         "positive": "Waves 2 and 4 are independently validated corrective structures",
         "negative": "Either wave 2 or wave 4 is motive or structurally invalid",
         "boundary": "One correction has incomplete internal subdivisions",
         "unknown": "Internal wave-2/wave-4 data unavailable"
-      }
+      },
+      "implementation_tool": "tools/classical_pattern_grammar.py"
     },
     {
       "rule_id": "NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98",

@@ -165,5 +165,12 @@ class TestClassicalImpulseChecks(unittest.TestCase):
         check=evaluate_standard_impulse(d)["checks"][4]
         self.assertEqual(check["status"],"FAIL")
 
+    def test_invalid_wave3_measurement_returns_unknown(self):
+        d = valid_up()
+        d["wave3_measurement"] = "invalid_scale"
+        res = evaluate_standard_impulse(d)
+        self.assertEqual(res["status"], "UNKNOWN")
+        self.assertIn("wave3_measurement", res["reason"])
+
 if __name__ == "__main__":
     unittest.main()

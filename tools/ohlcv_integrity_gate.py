@@ -2,8 +2,12 @@
 """Deterministic OHLCV integrity gate; not a market-data provenance verifier."""
 from __future__ import annotations
 import json, math, sys
-from datetime import datetime
 from typing import Any
+
+ROOT_DIR = __import__('pathlib').Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+from tools.runtime_logging import parse_aware_datetime
 
 def finite(v: Any) -> float | None:
     if isinstance(v,bool) or v is None: return None
@@ -12,13 +16,8 @@ def finite(v: Any) -> float | None:
     return x if math.isfinite(x) else None
 
 def parse_time(v: Any) -> float | None:
-    if not isinstance(v,str) or not v.strip(): return None
-    try:
-        s=v.replace("Z","+00:00")
-        dt=datetime.fromisoformat(s)
-        if dt.tzinfo is None: return None
-        return dt.timestamp()
-    except (ValueError,OverflowError): return None
+    dt=parse_aware_datetime(v)
+    return dt.timestamp() if dt is not None else None
 
 def validate_ohlcv(data: dict[str,Any]) -> dict[str,Any]:
     bars=data.get("bars")

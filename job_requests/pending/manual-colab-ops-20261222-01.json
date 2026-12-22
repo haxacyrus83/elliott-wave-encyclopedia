@@ -1,0 +1,9 @@
+{
+  "schema_version": "github-colab-job.v1",
+  "job_id": "manual-colab-ops-20261222-01",
+  "job_type": "ops_cycle",
+  "payload": {
+    "run_unittest": false
+  },
+  "source": "manual_bridge_smoke_test"
+}

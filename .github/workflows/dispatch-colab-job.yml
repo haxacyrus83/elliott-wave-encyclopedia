@@ -1,0 +1,72 @@
+name: Dispatch Colab Agent Job
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_type:
+        description: Allow-listed Colab job type
+        required: true
+        type: choice
+        options:
+          - ops_cycle
+          - dataset_export
+          - market_analysis_csv
+      payload_json:
+        description: JSON object payload (e.g. {"run_unittest":false})
+        required: false
+        default: "{}"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-job-request:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/colab-hybrid-agent-bootstrap
+          persist-credentials: true
+      - name: Validate and publish request
+        env:
+          JOB_TYPE: ${{ inputs.job_type }}
+          PAYLOAD_JSON: ${{ inputs.payload_json }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          allowed = {"ops_cycle", "dataset_export", "market_analysis_csv"}
+          job_type = os.environ["JOB_TYPE"]
+          if job_type not in allowed:
+              raise SystemExit("Unsupported job_type")
+          raw = os.environ.get("PAYLOAD_JSON", "{}")
+          if len(raw) > 4000:
+              raise SystemExit("payload_json exceeds 4000 characters")
+          payload = json.loads(raw)
+          if not isinstance(payload, dict):
+              raise SystemExit("payload_json must be a JSON object")
+          job_id = f"gha-{os.environ['RUN_ID']}-{os.environ['RUN_ATTEMPT']}"
+          path = Path("job_requests/pending") / f"{job_id}.json"
+          path.parent.mkdir(parents=True, exist_ok=True)
+          request = {
+              "schema_version": "github-colab-job.v1",
+              "job_id": job_id,
+              "job_type": job_type,
+              "payload": payload,
+              "source": "github_actions",
+          }
+          path.write_text(json.dumps(request, indent=2) + "\n", encoding="utf-8")
+          print(f"Published {job_id} ({job_type}) to {path}")
+          PY
+      - name: Commit request to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add job_requests/pending/
+          git commit -m "Queue Colab job from Actions run ${{ github.run_id }}" || echo "No new request to commit"
+          git push origin HEAD:feature/colab-hybrid-agent-bootstrap

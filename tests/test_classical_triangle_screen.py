@@ -74,4 +74,10 @@ class TestTriangleScreen(unittest.TestCase):
     def test_zero_leg_fails(self):
         self.assertEqual(screen_triangle({"pivots":[0,10,10,8,4,6],"times":[0,1,2,3,4,5],"subdivisions":["3"]*5})["status"],"FAIL")
 
+    def test_accepts_iso_8601_timestamps(self):
+        iso=[f"2026-01-0{i+1}T00:00:00Z" for i in range(6)]
+        r=screen_triangle({"pivots":[0,10,2,8,4,6],"times":iso,"subdivisions":["3"]*5})
+        self.assertEqual(r["status"],"PASS")
+        self.assertEqual(r["geometry"],"CONTRACTING_GEOMETRY")
+
 if __name__=="__main__": unittest.main()
