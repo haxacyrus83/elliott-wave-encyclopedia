@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_status": "PARTIAL",
-  "description": "Machine-readable starter registry. Rules marked PARTIAL or UNVERIFIED must not be represented as fully source-verified. Primary source pages for each listed rule were directly reviewed on 2026-12-22; verification_status remains PARTIAL where edition pinning, executable predicate fixtures, or full exception coverage is incomplete.",
+  "description": "Machine-readable starter registry. Rules marked PARTIAL or UNVERIFIED must not be represented as fully source-verified. Primary source pages for each listed rule were directly reviewed on 2026-12-22; verification_status remains PARTIAL where edition pinning, executable predicate fixtures, or full exception coverage is incomplete. Each rule now records direct source-review provenance and whether a limited evaluator exists; LIMITED_SCREEN_IMPLEMENTED does not imply full rule coverage.",
   "result_enum": [
     "PASS",
     "FAIL",
@@ -38,8 +38,10 @@
         "boundary": "Exact touch fails strict profile; explicit allow_touch profile may pass",
         "unknown": "Wave-1 origin, wave-2 extreme or boundary profile unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_impulse_checks.py::evaluate_standard_impulse",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W3_NOT_SHORTEST",
@@ -61,8 +63,10 @@
         "boundary": "W3 ties the shorter comparison within declared precision",
         "unknown": "Wave endpoints or measurement convention missing"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_impulse_checks.py::evaluate_standard_impulse",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W3_BEYOND_W1",
@@ -84,8 +88,10 @@
         "boundary": "W3 exactly equals W1 endpoint",
         "unknown": "W1 or W3 endpoint unresolved"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_impulse_checks.py::evaluate_standard_impulse",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W4_NO_OVERLAP",
@@ -110,8 +116,10 @@
         "boundary": "W4 touches territory boundary without entering",
         "unknown": "Intrabar extreme ordering unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_impulse_checks.py::evaluate_standard_impulse",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_ZIGZAG_INTERNAL_STRUCTURE",
@@ -133,8 +141,10 @@
         "boundary": "A or C subdivision incomplete",
         "unknown": "Only ABC endpoints supplied"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_correction_screen.py::screen_classical_correction",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_FLAT_INTERNAL_STRUCTURE",
@@ -160,8 +170,10 @@
         "boundary": "B retracement near source threshold",
         "unknown": "Internal subdivisions unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_correction_screen.py::screen_classical_correction",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_SIMILARITY_QOW78",
@@ -186,8 +198,10 @@
         "boundary": "Ratio exactly at one-third",
         "unknown": "Anchor definitions or units unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow78_32",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_COMPLEXITY_QOW32",
@@ -211,8 +225,10 @@
         "boundary": "At declared boundary",
         "unknown": "Segmentation or complexity method unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow78_32",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_ZIGZAG_B_DURATION_QOW12",
@@ -238,8 +254,10 @@
         "boundary": "B duration equals the shorter of A/C",
         "unknown": "Any of A/B/C completion times unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow12_zigzag_b_duration",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_DIAMETRIC_SEVEN_LEGS",
@@ -266,8 +284,10 @@
         "boundary": "Seven legs/no X but similarity remains unquantified",
         "unknown": "Segment boundaries or X-wave status unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow3_diametric",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS",
@@ -294,8 +314,10 @@
         "boundary": "B duration exactly equals A duration; Flat/Zigzag remain possible",
         "unknown": "A/B time anchors or elapsed durations unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow509",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_SYMMETRICAL_NINE_LEGS_QOW5",
@@ -321,8 +343,10 @@
         "boundary": "Nine legs and no X but similarity evidence is incomplete or unquantified",
         "unknown": "Segment boundaries or X-wave status unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow5_symmetrical",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_TRIANGLE_CLASSIFICATION_QOW24",
@@ -348,8 +372,10 @@
         "boundary": "A, C and E tied or too close for a unique classification",
         "unknown": "One or more A/C/E price spans missing"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow24_triangle",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_NESTED_TRIANGLE_VARIATIONS_QOW852",
@@ -374,8 +400,10 @@
         "boundary": "Incomplete child or parent type",
         "unknown": "Parent or child type/position not established"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow852_nested_triangle",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_TRIANGLE_REVERSE_ALTERNATION_QOW16",
@@ -400,8 +428,10 @@
         "boundary": "B equals D so alternation direction is not distinguished",
         "unknown": "Triangle type or B/D price spans unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow16_triangle_alternation",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98",
@@ -428,8 +458,10 @@
         "boundary": "B/A price exactly 61.8% with B shorter in time; threshold is inclusive",
         "unknown": "A/B price spans or durations unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow98_early_correction_diagnosis",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_DIAGONAL_GRAMMAR_EWI",
@@ -456,8 +488,10 @@
         "boundary": "Leading subdivision label disputed between source-observed variants",
         "unknown": "Internal subwaves or parent position unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": null,
+      "implementation_status": "NOT_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W4_NOT_FULL_RETRACE",
@@ -482,8 +516,10 @@
         "boundary": "Exact touch at wave-3 origin fails under strict EWI profile",
         "unknown": "Wave-3 start or wave-4 internal extreme unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_impulse_checks.py::evaluate_standard_impulse",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W3_SUBDIVISION",
@@ -507,8 +543,10 @@
         "boundary": "Wave 3 internal subdivisions incomplete",
         "unknown": "Internal pivots/subwaves unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_impulse_checks.py::evaluate_standard_impulse",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION",
@@ -532,8 +570,10 @@
         "boundary": "One correction has incomplete internal subdivisions",
         "unknown": "Internal wave-2/wave-4 data unavailable"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/classical_impulse_checks.py::evaluate_standard_impulse",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98",
@@ -559,8 +599,10 @@
         "boundary": "B/A price exactly 61.8% under all-different case maps to Flat",
         "unknown": "Similarity assessment or A/B price spans missing"
       },
-      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
-      "source_review_date": "2026-12-22"
+      "source_review_status": "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22",
+      "implementation_locator": "tools/neo_wave_source_diagnostics.py::qow98_similarity_family",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     }
   ]
 }
