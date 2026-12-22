@@ -54,13 +54,13 @@
 
 ## 5. CI و آزمون
 
-آخرین CI تأییدشده: **run 312 — SUCCESS**، commit `14be0f97e005c61aea8c23372ea9892520273861`.
+آخرین CI تأییدشده: **run 320 — SUCCESS**، commit `b8aa690e561be02de90efa6b18cbf367daced39f`.
 
 - JSON Schema رجیستری: PASS
 - اعتبارسنجی metadata و ۲۱ Rule: PASS
 - Schema درخواست/پاسخ Engine و اجرای نمونه: PASS
 - لینک‌های داخلی Markdown: PASS
-- Python unit tests: **145 passed**
+- Python unit tests: **148 passed**
 - نمونه QOW12: یک PASS و یک UNKNOWN تشخیصی، مطابق قرارداد
 
 ## 6. محدودیت‌های صریح
