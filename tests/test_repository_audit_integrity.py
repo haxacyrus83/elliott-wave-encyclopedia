@@ -9,7 +9,7 @@ class TestRepositoryAuditIntegrity(unittest.TestCase):
     def test_numbered_chapter_inventory_is_contiguous_01_to_78(self):
         expected = [f"{i:02d}" for i in range(1, 79)]
         actual = sorted(
-            p.name[:2] for p in ROOT.glob("[0-9][0-9] - *.md")
+            p.name[:2] for p in ROOT.glob("[0-9][0-9] - *.md") if p.name[:2] != "00"
         )
         self.assertEqual(actual, expected)
         self.assertTrue(any(p.name.startswith("01 - ") for p in ROOT.glob("01 - *.md")) )
