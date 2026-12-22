@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-LINK_RE = re.compile(r"!?](\s*(?:<([^>]+)>|([^\s)]+))")
+LINK_RE = re.compile(r"!?\\]\\(\\s*(?:<([^>]+)>|([^\\s)]+))")
 
 def local_target(source: Path, raw: str, root: Path) -> Path | None:
     target=raw.strip()
