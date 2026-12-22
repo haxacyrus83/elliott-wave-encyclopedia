@@ -1,0 +1,56 @@
+name: Schedule Colab Agent Maintenance Job
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: colab-maintenance-queue
+  cancel-in-progress: false
+
+jobs:
+  enqueue-maintenance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/colab-hybrid-agent-bootstrap
+          persist-credentials: true
+      - name: Create idempotent weekly dataset maintenance request
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          now = datetime.now(timezone.utc)
+          job_id = f"scheduled-dataset-{now.strftime('%G-W%V')}"
+          path = Path("job_requests/pending") / f"{job_id}.json"
+          path.parent.mkdir(parents=True, exist_ok=True)
+          request = {
+              "schema_version": "github-colab-job.v1",
+              "job_id": job_id,
+              "job_type": "dataset_export",
+              "payload": {},
+              "source": "github_actions_schedule",
+              "scheduled_at_utc": now.isoformat().replace("+00:00", "Z"),
+          }
+          if path.exists():
+              print(f"Already queued: {job_id}")
+          else:
+              path.write_text(json.dumps(request, indent=2) + "\n", encoding="utf-8")
+              print(f"Queued: {job_id}")
+          PY
+      - name: Commit scheduled request
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add job_requests/pending/
+          git diff --cached --quiet && exit 0
+          git commit -m "Queue scheduled Colab dataset maintenance"
+          git push origin HEAD:feature/colab-hybrid-agent-bootstrap
