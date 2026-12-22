@@ -2,11 +2,14 @@
 """Validate Step 2 request/result contracts and execute the checked-in example."""
 from __future__ import annotations
 import json
+import sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
-from tools.elliott_rule_engine import evaluate_request
 
 ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0,str(ROOT))
+from tools.elliott_rule_engine import evaluate_request
 def load(path):
     return json.loads((ROOT/path).read_text(encoding="utf-8"))
 
