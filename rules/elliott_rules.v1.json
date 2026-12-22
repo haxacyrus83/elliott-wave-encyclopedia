@@ -232,16 +232,16 @@
         "pattern": "DIAMETRIC",
         "position": "A_TO_G"
       },
-      "predicate": "candidate_has_seven_ordered_segments_A_through_G_without_X_and_shows_substantial_time_and_complexity_similarity_across_segments_while_price_coverage_differs",
-      "measurement": "Record each segment's price span, elapsed duration and monowave count. QOW3 describes expansion followed by contraction or the reverse. QOW2301 states overlap between B/D or D/F is not required. Do not invent a universal numeric similarity tolerance.",
+      "predicate": "candidate_has_seven_ordered_segments_A_through_G_without_X_and_substantial_time_similarity_across_at_least_five_of_seven_segments; QOW3_also_emphasizes_time_and_complexity_similarity_while_price_coverage_differs",
+      "measurement": "Record each segment's price span, elapsed duration and integer monowave count. QOW2301 identifies time similarity across five of seven segments as the most important attribute. QOW3 also emphasizes time and complexity similarity. QOW875 advises no more than 55 monowaves for clear time similarity and suggests a roughly five-times-higher timeframe above that. Do not invent a universal numeric tolerance.",
       "exceptions": [
         "Post-1990 NEoWave pattern; not included in Mastering Elliott Wave 1990.",
         "No overlap between B/D or D/F is required by QOW2301.",
         "Seven legs and absence of X are necessary grammar clues, not sufficient confirmation.",
-        "Similarity criteria remain qualitative unless a source-specific numeric threshold is available."
+        "QOW875 contains a printed 1.618%/61.8% inconsistency; retain source ambiguity and do not hard-code the ambiguous bound."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "NEoWave QOW 3, 2005-07-25: https://www.neowave.com/qow/qow-archive-3.asp; QOW 2301, 2020-06-02: https://www.neowave.com/qow/qow-archive-2301.asp",
+      "source_locator": "NEoWave QOW 3, 2005-07-25: https://www.neowave.com/qow/qow-archive-3.asp; QOW 875, 2009-12-30: https://www.neowave.com/qow/qow-archive-875.asp; QOW 2301, 2020-06-02: https://www.neowave.com/qow/qow-archive-2301.asp",
       "tests": {
         "positive": "Seven ordered A-G segments without X and source-reviewed time/complexity similarity",
         "negative": "Wrong leg count or X-wave used in the claimed Diametric",
