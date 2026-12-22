@@ -141,7 +141,13 @@ def evaluate_rule(rule_id: str, school: str, data: dict[str, Any],
         return _check(rule_id, "UNKNOWN", {}, "no evaluator is registered for this rule")
 
     try:
-        if rule_id.startswith("CLASSIC_IMPULSE_"):
+        if rule_id == "CLASSIC_DIAGONAL_GRAMMAR_EWI":
+            from tools.classical_diagonal_screen import screen_classical_diagonal
+            raw = screen_classical_diagonal(data)
+            outcome = _check(rule_id, raw.get("status", "UNKNOWN"),
+                             raw.get("evidence", {}), raw.get("reason", raw.get("limitation", "diagonal screen")),
+                             raw)
+        elif rule_id.startswith("CLASSIC_IMPULSE_"):
             outcome = _impulse(rule_id, data)
         elif rule_id in {"CLASSIC_ZIGZAG_INTERNAL_STRUCTURE", "CLASSIC_FLAT_INTERNAL_STRUCTURE"}:
             outcome = _correction(rule_id, data)
