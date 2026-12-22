@@ -1,8 +1,8 @@
 # شناسنامه ماشین‌خوان قواعد و قرارداد تبادل داده Agent
-نسخه 1.0 — طرح مرجع؛ برای پیاده‌سازی باید به validator واقعی متصل شود.
+نسخه 1.1 — قرارداد اجرایی متصل به JSON Schema، Rule Engine و CI (Step 2).
 
 ## 1. هدف
-این سند قرارداد داده مشترک برای دانشنامه، Agent، تست‌ها و ابزارهای تحلیل است. این JSON Schema مفهومی است و تا زمان تبدیل به فایل schema و اجرای validator، نباید «اعتبارسنجی ماشینی انجام‌شده» نامیده شود.
+این سند قرارداد داده مشترک برای دانشنامه، Agent، تست‌ها و ابزارهای تحلیل است. قرارداد درخواست و پاسخ در `rules/elliott_engine_request.schema.json` و `rules/elliott_engine_result.schema.json` تعریف شده و با `tools/validate_engine_contracts.py` و CI اعتبارسنجی می‌شود.
 
 ## 2. شناسنامه قاعده
 هر قاعده فعال باید فیلدهای زیر را داشته باشد:
@@ -133,7 +133,7 @@
 - دامنه و استثنا مشخص باشد؛
 - مثال مثبت/منفی/مرزی/نامعلوم اجرا شده باشد؛
 - نتیجه validator و بازبینی انسانی ذخیره شده باشد.
-این فایل قرارداد است، نه گزارش اجرای validator.
+رجیستری و Schema قواعد در CI اعتبارسنجی می‌شوند؛ اجرای predicateها از طریق `tools/elliott_rule_engine.py` انجام می‌شود. نتیجه PASS فقط predicate نام‌برده را روی داده ورودی تأیید می‌کند، نه کل شمارش را.
 
 
 ## ۵. غربال زودهنگام A/B در QOW 509
@@ -148,7 +148,7 @@
 - Zigzag/Flat: `tools/classical_correction_screen.py`
 - Triangle: `tools/classical_triangle_screen.py`
 
-این ابزارها زیرمجموعه‌ای از predicateها را اجرا می‌کنند و اجرای کامل رجیستری نیستند. وضعیت PARTIAL در JSON تا ممیزی صفحه‌به‌صفحه و تست مستقل هر predicate حفظ شود.
+این ابزارها از طریق `tools/elliott_rule_engine.py` به رجیستری متصل‌اند. هر ۲۱ Rule مسیر dispatch دارند؛ وضعیت PARTIAL در JSON حفظ می‌شود و evaluator محدود به معنی RuleEngine جامع یا تشخیص خودکار نمودار نیست.
 
 
 ## ۷. ابزار غربال NEoWave
@@ -186,3 +186,15 @@
 
 ## ۱۳. Similarity-based family diagnostic در QOW98
 قاعده `NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98` و حالت `QOW98_SIMILARITY` رابطه سه بعد قیمت/زمان/پیچیدگی را برای candidate خانواده‌های Symmetrical، Diametric، Triangle، Zigzag و Flat ثبت می‌کند. Similarity flags ورودی انسانی‌اند؛ هیچ تلورانس عددی برای واژه‌های کیفی منبع اختراع نمی‌شود.
+
+
+## ۱۳. اجرای یکپارچه Step 2
+- Agent تک‌وظیفه‌ای: [Step 2 — Elliott Wave Knowledge Engineer](<agent/STEP_2_KNOWLEDGE_ENGINEER.md>)
+- موتور یکپارچه: [tools/elliott_rule_engine.py](<tools/elliott_rule_engine.py>)
+- راهنمای اجرا و محدودیت‌ها: [engine/README.md](<engine/README.md>)
+- قرارداد درخواست: [rules/elliott_engine_request.schema.json](<rules/elliott_engine_request.schema.json>)
+- قرارداد پاسخ: [rules/elliott_engine_result.schema.json](<rules/elliott_engine_result.schema.json>)
+- اعتبارسنج قرارداد: [tools/validate_engine_contracts.py](<tools/validate_engine_contracts.py>)
+- تست‌های موتور: [tests/test_elliott_rule_engine.py](<tests/test_elliott_rule_engine.py>)
+
+تمام Ruleهای رجیستری اکنون dispatch قطعی دارند. برای Ruleهای تشخیصی NEoWave که صرفاً `SCREENED` برمی‌گردانند، موتور عمداً verdict را `UNKNOWN` نگه می‌دارد و خروجی تشخیصی را جدا ارائه می‌کند. این رفتار مانع تبدیل غربال خانواده به تأیید ساختار کامل می‌شود.
