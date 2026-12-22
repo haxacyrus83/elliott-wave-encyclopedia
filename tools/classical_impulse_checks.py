@@ -167,6 +167,36 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
                              {"wave3_start": w3_start, "wave4_extreme": w4_retrace_extreme},
                              "wave 4 retraced 100% or more of wave 3" if full_retrace else "wave 4 retraced less than 100% of wave 3"))
 
+    # Caller-labelled internal grammar is screened separately from parent-wave geometry.
+    grammar = data.get("subwave_classification")
+    if not isinstance(grammar, dict):
+        checks.append(result("CLASSIC_IMPULSE_W3_SUBDIVISION", "UNKNOWN", {},
+                             "explicit subwave_classification.wave3 label required"))
+        checks.append(result("CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION", "UNKNOWN", {},
+                             "explicit subwave_classification.wave2 and wave4 labels required"))
+    else:
+        wave3_label = grammar.get("wave3")
+        if wave3_label is None:
+            checks.append(result("CLASSIC_IMPULSE_W3_SUBDIVISION", "UNKNOWN", {},
+                                 "wave3 internal classification unavailable"))
+        else:
+            passed = wave3_label in {"MOTIVE_5", "IMPULSE"}
+            checks.append(result("CLASSIC_IMPULSE_W3_SUBDIVISION", "PASS" if passed else "FAIL",
+                                 {"wave3": wave3_label},
+                                 "wave 3 is caller-labelled as a five-wave motive structure" if passed else "wave 3 is not caller-labelled as a five-wave motive structure"))
+
+        wave2_label, wave4_label = grammar.get("wave2"), grammar.get("wave4")
+        if wave2_label is None or wave4_label is None:
+            checks.append(result("CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION", "UNKNOWN",
+                                 {"wave2": wave2_label, "wave4": wave4_label},
+                                 "both wave2 and wave4 internal classifications are required"))
+        else:
+            allowed_corrective = {"CORRECTIVE"}
+            passed = wave2_label in allowed_corrective and wave4_label in allowed_corrective
+            checks.append(result("CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION", "PASS" if passed else "FAIL",
+                                 {"wave2": wave2_label, "wave4": wave4_label},
+                                 "waves 2 and 4 are caller-labelled corrective" if passed else "wave 2 and/or wave 4 is not caller-labelled corrective"))
+
     statuses = [c["status"] for c in checks] + [c["status"] for c in input_checks]
     overall = "FAIL" if "FAIL" in statuses else ("UNKNOWN" if "UNKNOWN" in statuses else "PASS")
     return {
