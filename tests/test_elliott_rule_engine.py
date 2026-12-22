@@ -132,6 +132,52 @@ class ElliottRuleEngineTests(unittest.TestCase):
         self.assertEqual(r["status"],"UNKNOWN")
         self.assertEqual(r["diagnostic"]["family_candidate"],"CONTRACTING")
 
+    def test_impulse_adapter_exposes_all_five_rule_results(self):
+        data={"direction":"up","waves":[
+            {"start":100,"end":120,"high":120,"low":100},
+            {"start":120,"end":110,"high":120,"low":108},
+            {"start":110,"end":140,"high":140,"low":110},
+            {"start":140,"end":130,"high":140,"low":128},
+            {"start":130,"end":150,"high":150,"low":130}]}
+        ids=["CLASSIC_IMPULSE_W2_ORIGIN","CLASSIC_IMPULSE_W3_BEYOND_W1",
+             "CLASSIC_IMPULSE_W3_NOT_SHORTEST","CLASSIC_IMPULSE_W4_NO_OVERLAP",
+             "CLASSIC_IMPULSE_W4_NOT_FULL_RETRACE"]
+        for rule_id in ids:
+            with self.subTest(rule_id=rule_id):
+                r=evaluate_rule(rule_id,"CLASSICAL",data,self.registry)
+                self.assertEqual(r["rule_id"],rule_id)
+                self.assertIn(r["status"],{"PASS","FAIL","UNKNOWN"})
+
+    def test_qow509_diagnostic_is_preserved_without_false_pass(self):
+        r=evaluate_rule("NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS","NEOWAVE",
+                        {"A_duration":10,"B_duration":12},self.registry)
+        self.assertEqual(r["status"],"UNKNOWN")
+        self.assertEqual(r["diagnostic"]["status"],"SCREENED")
+
+    def test_qow3_diametric_diagnostic_is_preserved(self):
+        legs=[{"price_span":10+i,"duration":5+i} for i in range(7)]
+        r=evaluate_rule("NEOWAVE_DIAMETRIC_SEVEN_LEGS","NEOWAVE",{"legs":legs},self.registry)
+        self.assertEqual(r["status"],"UNKNOWN")
+        self.assertEqual(r["diagnostic"]["status"],"SCREENED")
+
+    def test_qow5_symmetrical_diagnostic_is_preserved(self):
+        legs=[{"price_span":10+i,"duration":5+i} for i in range(9)]
+        r=evaluate_rule("NEOWAVE_SYMMETRICAL_NINE_LEGS_QOW5","NEOWAVE",{"legs":legs},self.registry)
+        self.assertEqual(r["status"],"UNKNOWN")
+        self.assertEqual(r["diagnostic"]["status"],"SCREENED")
+
+    def test_qow16_alternation_is_diagnostic_not_pattern_proof(self):
+        r=evaluate_rule("NEOWAVE_TRIANGLE_REVERSE_ALTERNATION_QOW16","NEOWAVE",
+                        {"triangle_type":"CONTRACTING","B_price_span":10,"D_price_span":8},self.registry)
+        self.assertEqual(r["status"],"UNKNOWN")
+        self.assertEqual(r["diagnostic"]["alternation_candidate"],"STANDARD")
+
+    def test_qow98_similarity_family_remains_diagnostic(self):
+        data={"price_similarity":True,"time_similarity":True,"complexity_similarity":True}
+        r=evaluate_rule("NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","NEOWAVE",data,self.registry)
+        self.assertEqual(r["status"],"UNKNOWN")
+        self.assertEqual(r["diagnostic"]["family_candidate"],"SYMMETRICAL_CANDIDATE")
+
     def test_request_has_reproducible_hashes_and_summary(self):
         request={"school":"NEOWAVE","rules":["NEOWAVE_ZIGZAG_B_DURATION_QOW12"],
                  "data":{"A_duration":10,"B_duration":12,"C_duration":15,"C_complete":True}}
