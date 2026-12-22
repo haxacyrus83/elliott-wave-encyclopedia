@@ -52,7 +52,7 @@ Statuses are strictly `PASS`, `FAIL`, `UNKNOWN`, and `NOT_APPLICABLE`. A NEoWave
 ## Evaluator coverage
 | Family | Evaluator | Contract boundary |
 |---|---|---|
-| Standard Impulse | `classical_impulse_checks.py` | Five geometry/hard-rule checks; not full subwave grammar |
+| Standard Impulse | `classical_impulse_checks.py` | Five geometry checks plus two caller-labelled internal-grammar screens; no automatic subwave recognition |
 | Zigzag / Flat | `classical_correction_screen.py` | A/B/C endpoints and caller-supplied 5/3/5 or 3/3/5 labels |
 | Diagonal | `classical_diagonal_screen.py` | Source-observed subdivision variants, parent-position and overlap screen; rare forms require human review |
 | NEoWave QOW 3/5/12/16/24/32/78/98/509/852 | `neo_wave_source_diagnostics.py` | Narrow source-specific diagnostics; no cross-school transfer |
