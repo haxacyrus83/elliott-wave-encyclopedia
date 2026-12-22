@@ -20,10 +20,26 @@ class ElliottRuleEngineTests(unittest.TestCase):
         self.assertEqual(r["status"], "NOT_APPLICABLE")
         self.assertIn("cross-school", r["reason"])
 
-    def test_unimplemented_diagonal_is_unknown(self):
+    def test_diagonal_requires_source_scoped_grammar(self):
         r = evaluate_rule("CLASSIC_DIAGONAL_GRAMMAR_EWI", "CLASSICAL", {}, self.registry)
         self.assertEqual(r["status"], "UNKNOWN")
-        self.assertIn("no evaluator", r["reason"])
+        self.assertIn("five parent-wave", r["reason"])
+
+    def test_diagonal_positive_leading_candidate(self):
+        data={"diagonal_type":"LEADING","parent_position":"WAVE_1","direction":"up",
+              "waves":[
+                {"start":100,"end":120,"high":120,"low":100,"subdivision":"3"},
+                {"start":120,"end":108,"high":120,"low":108,"subdivision":"3"},
+                {"start":108,"end":135,"high":135,"low":108,"subdivision":"3"},
+                {"start":135,"end":125,"high":135,"low":115,"subdivision":"3"},
+                {"start":125,"end":145,"high":145,"low":125,"subdivision":"3"}]}
+        r=evaluate_rule("CLASSIC_DIAGONAL_GRAMMAR_EWI","CLASSICAL",data,self.registry)
+        self.assertEqual(r["status"],"PASS")
+
+    def test_diagonal_wrong_parent_position_fails(self):
+        data={"diagonal_type":"LEADING","parent_position":"WAVE_3","direction":"up","waves":[]}
+        r=evaluate_rule("CLASSIC_DIAGONAL_GRAMMAR_EWI","CLASSICAL",data,self.registry)
+        self.assertEqual(r["status"],"FAIL")
 
     def test_impulse_w2_origin_pass(self):
         data = {"direction":"up","waves":[
