@@ -385,3 +385,7 @@ GitHub Actions run 100 روی commit `73db9cb643790ca5106386703601b39cd7ee80f3` 
 
 ## ۵۶) اجرای CI پس از اصلاح QOW98 و هم‌ترازی نمایه
 GitHub Actions run 119 روی commit `e7f001f3a51241ef7d3f8783f7266e4c6537903a` با نتیجه success کامل شد: JSON Schema، metadata رجیستری، تمام لینک‌های داخلی Markdown و **۱۰۲ تست واحد** موفق شدند. QOW98 similarity-family به رجیستری ۲۱ قاعده‌ای افزوده و حالت `QOW98_SIMILARITY` در ابزار منبع‌محور با هفت آزمون مستقل پوشش داده شد.
+
+
+## ۵۷) اجرای CI run 120 پس از هم‌ترازی سیلابس
+GitHub Actions run 120 روی commit `caa12024c6e3c4010bf574e50dd4df64c08b30d7` با نتیجه success کامل شد: JSON Schema، metadata رجیستری، پیوندهای داخلی Markdown و **۱۰۲ تست واحد** موفق شدند. نمایه دانشگاهی و README اکنون ۲۱ قاعده و حالت‌های تشخیصی QOW 3/5/12/16/24/32/78/98/509/852 را فهرست می‌کنند.
