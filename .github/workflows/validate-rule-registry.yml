@@ -40,3 +40,7 @@ jobs:
         run: python tools/validate_internal_links.py .
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
+      - name: Run knowledge index audit
+        run: python tools/knowledge_index.py .
+      - name: Run Chapter 71 benchmark suite
+        run: python tools/benchmark_runner.py .
