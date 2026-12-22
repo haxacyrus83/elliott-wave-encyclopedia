@@ -88,7 +88,7 @@ def run_hybrid_research_agent(
     threshold_pct: float = 3.0,
     top_k: int = 5,
     use_gemini: bool = False,
-    model_name: str = "gemini-2.5-flash",
+    model_name: str = "gemini-3.5-flash-lite",
     api_key: str | None = None,
     cache_path: Path | None = None,
     gemini_caller: Callable[[str, str, str, str], str] | None = None,
@@ -255,7 +255,7 @@ def main() -> None:
             bars=obj.get("bars"),
             threshold_pct=obj.get("threshold_pct", 3.0),
             use_gemini=bool(obj.get("use_gemini", False)),
-            model_name=obj.get("model_name", "gemini-2.5-flash"),
+            model_name=obj.get("model_name", "gemini-3.5-flash-lite"),
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
     except Exception as exc:
