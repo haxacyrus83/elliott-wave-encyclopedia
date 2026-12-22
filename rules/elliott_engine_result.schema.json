@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haxacyrus83/elliott-wave-encyclopedia/blob/agent/step-2-knowledge-engineer/rules/elliott_engine_result.schema.json",
+  "title": "Elliott Wave Rule Engine Result",
+  "type": "object",
+  "required": [
+    "engine",
+    "engine_version",
+    "registry_version",
+    "school",
+    "input_sha256",
+    "registry_sha256",
+    "result_count",
+    "summary",
+    "results",
+    "limitations"
+  ],
+  "properties": {
+    "engine": {
+      "const": "elliott-wave-rule-engine"
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "registry_version": {
+      "type": "string"
+    },
+    "school": {
+      "enum": [
+        "CLASSICAL",
+        "NEOWAVE"
+      ]
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "registry_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "result_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ],
+      "properties": {
+        "PASS": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FAIL": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "UNKNOWN": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "NOT_APPLICABLE": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "status",
+          "evidence",
+          "reason",
+          "school",
+          "verification_status",
+          "source_profile",
+          "implementation_status",
+          "source_locator"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "school": {
+            "enum": [
+              "CLASSICAL",
+              "NEOWAVE"
+            ]
+          },
+          "verification_status": {
+            "enum": [
+              "VERIFIED",
+              "PARTIAL",
+              "UNVERIFIED",
+              "DISPUTED"
+            ]
+          },
+          "source_profile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "implementation_status": {
+            "enum": [
+              "LIMITED_SCREEN_IMPLEMENTED",
+              "NOT_IMPLEMENTED"
+            ]
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "diagnostic": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
