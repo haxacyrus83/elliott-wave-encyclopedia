@@ -178,3 +178,7 @@
 
 ## ۱۲. مورب کلاسیک و اختلاف تقسیم Leading
 رجیستری قاعده `CLASSIC_DIAGONAL_GRAMMAR_EWI` را با وضعیت PARTIAL ثبت می‌کند. EWI Ending Diagonal را 3-3-3-3-3 می‌داند؛ برای Leading Diagonal بیشتر نمونه‌ها 3-3-3-3-3 بوده‌اند اما دو نمونه 5-3-5-3-5 نیز قابل برچسب‌گذاری‌اند و تعریف سخت قطعی نیست. Agent نباید این اختلاف را به قانون ماشینی قطعی تبدیل کند.
+
+
+## ۱۳. Similarity-based family diagnostic در QOW98
+قاعده `NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98` و حالت `QOW98_SIMILARITY` رابطه سه بعد قیمت/زمان/پیچیدگی را برای candidate خانواده‌های Symmetrical، Diametric، Triangle، Zigzag و Flat ثبت می‌کند. Similarity flags ورودی انسانی‌اند؛ هیچ تلورانس عددی برای واژه‌های کیفی منبع اختراع نمی‌شود.
