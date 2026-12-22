@@ -153,14 +153,26 @@
           },
           "source_review_status": {
             "enum": [
-              "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-              "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+              "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+              "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
               "NOT_REVIEWED"
             ]
           },
           "source_review_date": {
             "type": "string",
             "format": "date"
+          },
+          "implementation_locator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "implementation_status": {
+            "enum": [
+              "LIMITED_SCREEN_IMPLEMENTED",
+              "NOT_IMPLEMENTED"
+            ]
           }
         },
         "additionalProperties": true
