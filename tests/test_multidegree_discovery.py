@@ -64,6 +64,12 @@ class TestMultidegreeDiscovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             discover_multidegree_hierarchy(make_w3_only_subdivided_bars(), thresholds=[3.0, 6.0])
 
+    def test_rejects_unsupported_three_scale_input_instead_of_ignoring_middle_scale(self):
+        with self.assertRaisesRegex(ValueError, "exactly two thresholds"):
+            discover_multidegree_hierarchy(
+                make_w3_only_subdivided_bars(), thresholds=[6.0, 4.0, 2.5]
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
