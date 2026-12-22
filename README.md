@@ -43,6 +43,13 @@
 - [اعتبارسنج پیوندهای داخلی Markdown](<tools/validate_internal_links.py>) — [تست‌ها](<tests/test_validate_internal_links.py>)
 - [JSON Schema](<rules/elliott_rules.schema.json>)؛ [رجیستری ۲۱ قاعده](<rules/elliott_rules.v1.json>)؛ [اعتبارسنج Schema](<tools/validate_rule_schema.py>)؛ [اعتبارسنج metadata](<tools/validate_rule_registry.py>)
 
+## آزمایشگاه پژوهشی Colab بدون API
+- [Notebook آزمایشگاه پژوهش و آموزش در Google Colab](<notebooks/01_elliott_wave_research_training_lab.ipynb>)
+- [راهنمای راه‌اندازی Hybrid بدون API](<docs/HYBRID_COLAB_BOOTSTRAP.md>)
+- [تست ساختار Notebook و نبود Secret](<tests/test_colab_research_notebook.py>)
+
+این نسخه بدون Gemini API کار می‌کند: تست‌های موجود، گیت کیفیت OHLCV و تولید pivotهای کاندید را اجرا می‌کند. هنوز LLM Agent، فاین‌تیون یا تحلیل کامل خودکار نیست. Colab باید توسط صاحب حساب باز و اجرا شود؛ در این محیط اتصال مستقیم به Google Drive/Colab موجود نیست.
+
 ## اعتبارسنجی خودکار
 آخرین اجرای ثبت‌شده GitHub Actions: **run 120 — موفق**. اعتبارسنجی JSON Schema، metadata رجیستری، تمام لینک‌های داخلی Markdown و **۱۰۲ تست واحد** موفق شدند. پوشش فعلی شامل ۲۱ قاعده رجیستری و ابزارهای محدود بالا است.
 
