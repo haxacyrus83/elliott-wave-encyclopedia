@@ -174,6 +174,34 @@ def build_knowledge_index(root: Path) -> list[dict[str, Any]]:
     return chunks
 
 
+_INDEX_CACHE: dict[str, tuple[tuple[Any, ...], list[dict[str, Any]]]] = {}
+
+
+def _index_fingerprint(root: Path) -> tuple[Any, ...]:
+    root = root.resolve()
+    entries: list[tuple[str, int, int]] = []
+    for p in sorted(root.glob("*.md")):
+        st = p.stat()
+        entries.append((p.name, st.st_mtime_ns, st.st_size))
+    reg_path = root / "rules" / "elliott_rules.v1.json"
+    if reg_path.is_file():
+        st = reg_path.stat()
+        entries.append(("rules/elliott_rules.v1.json", st.st_mtime_ns, st.st_size))
+    return tuple(entries)
+
+
+def get_cached_knowledge_index(root: Path = ROOT_DIR) -> list[dict[str, Any]]:
+    root = Path(root).resolve()
+    fp = _index_fingerprint(root)
+    key = str(root)
+    cached = _INDEX_CACHE.get(key)
+    if cached is not None and cached[0] == fp:
+        return cached[1]
+    chunks = build_knowledge_index(root)
+    _INDEX_CACHE[key] = (fp, chunks)
+    return chunks
+
+
 def save_knowledge_index(chunks: list[dict[str, Any]], path: Path) -> dict[str, Any]:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

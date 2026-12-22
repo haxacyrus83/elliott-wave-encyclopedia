@@ -22,7 +22,8 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from tools.elliott_structural_pipeline import run_structural_pipeline
-from tools.knowledge_index import build_knowledge_index, search_knowledge, verify_citations
+from tools.artifact_store import write_json_atomic
+from tools.knowledge_index import get_cached_knowledge_index, search_knowledge, verify_citations
 from tools.recursive_multidegree import validate_recursive_wave_tree
 from tools.rule_engine import evaluate_rule
 from tools.runtime_logging import redact_secrets, reproducibility_manifest
@@ -90,10 +91,7 @@ def _load_cache(cache_path: Path | None) -> dict[str, Any]:
 def _save_cache(cache_path: Path | None, cache: dict[str, Any]) -> None:
     if cache_path is None:
         return
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = cache_path.with_name(f".{cache_path.name}.{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(redact_secrets(cache), ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(cache_path)
+    write_json_atomic(cache_path, cache)
 
 
 def _extract_citations(text: str) -> tuple[list[str], list[str]]:
@@ -156,7 +154,7 @@ def run_hybrid_research_agent(
         raise ValueError("school must be CLASSICAL, NEOWAVE, or None")
 
     root = Path(root).resolve()
-    chunks = build_knowledge_index(root)
+    chunks = get_cached_knowledge_index(root)
     hits = search_knowledge(chunks, question, school=school, strict_school=False, top_k=top_k)
 
     structural: dict[str, Any] | None = None
@@ -329,7 +327,7 @@ def critique_analyst_count(
     if school not in ("CLASSICAL", "NEOWAVE"):
         return {"status": "UNKNOWN", "reason": "analyst_claim.school must be CLASSICAL or NEOWAVE"}
 
-    chunks = build_knowledge_index(root)
+    chunks = get_cached_knowledge_index(root)
 
     # Mode 1: Specific rule claim evaluation
     if "rule_id" in analyst_claim and "payload" in analyst_claim:

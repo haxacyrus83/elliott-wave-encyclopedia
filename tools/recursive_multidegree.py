@@ -35,6 +35,7 @@ CORRECTIVE_MAP = {
 def validate_recursive_wave_tree(
     monowaves: list[dict[str, Any]],
     groups: list[dict[str, Any]],
+    require_corrective_subwaves: bool = False,
 ) -> dict[str, Any]:
     hierarchy = validate_multidegree_hierarchy(monowaves, groups)
     by_id = {g["group_id"]: g for g in groups}
@@ -114,7 +115,10 @@ def validate_recursive_wave_tree(
                 else:
                     corr_type = CORRECTIVE_MAP.get(c_pat)
                     if corr_type:
-                        wave_payloads.append({"subdivision": "CORRECTIVE", "corrective_type": corr_type})
+                        if require_corrective_subwaves and not cr["children"] and c_pat in ("ZIGZAG", "ZIGZAG_5_3_5", "FLAT", "FLAT_3_3_5"):
+                            wave_payloads.append({"subdivision": "3"})
+                        else:
+                            wave_payloads.append({"subdivision": "CORRECTIVE", "corrective_type": corr_type})
                     elif c_pat in MOTIVE_PATTERNS:
                         wave_payloads.append({"subdivision": "5", "corrective_type": "IMPULSE_NOT_CORRECTIVE"})
                     else:
@@ -123,9 +127,13 @@ def validate_recursive_wave_tree(
             gram = evaluate_classical_pattern_grammar({"pattern": "STANDARD_IMPULSE", "waves": wave_payloads})
             child_failed = any(cr["status"] == ResultStatus.FAIL for cr in child_results)
             status = ResultStatus.FAIL if (gram["status"] == ResultStatus.FAIL or child_failed) else gram["status"]
+            leaf_corr_unverified = any((not child_results[i]["children"]) for i in (1, 3) if child_results[i]["pattern"] in CORRECTIVE_MAP)
             res = {
                 "group_id": gid, "degree": g["degree"], "school": school, "pattern": pattern,
-                "status": status, "checks": gram["checks"], "children": child_results,
+                "status": status, "checks": gram["checks"],
+                "leaf_corrective_unverified": leaf_corr_unverified,
+                "subwave_verification_mode": "RECURSIVE_STRICT" if require_corrective_subwaves else "LEAF_LABEL_SCREENED",
+                "children": child_results,
             }
             memo[gid] = res
             return res

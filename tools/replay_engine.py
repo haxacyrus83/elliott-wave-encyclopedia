@@ -2,7 +2,8 @@
 """Causal no-lookahead historical replay engine (Chapter 70 Section 6).
 
 Replays OHLCV bars chronologically so every step t receives ONLY bars[:t].
-Verifies confirmation causality and tracks scenario lifecycle transitions.
+Verifies confirmation causality, tracks scenario lifecycle transitions, and
+records deterministic invalidation level breaches on subsequent bars.
 """
 from __future__ import annotations
 
@@ -26,12 +27,35 @@ def _scenario_key(scenario: dict[str, Any]) -> tuple[str, str, tuple[str, ...]]:
     )
 
 
+def _check_origin_breach(bar: dict[str, Any], scenario: dict[str, Any], inv: dict[str, Any]) -> bool:
+    rule_id = inv.get("rule_id")
+    level = inv.get("level")
+    if not isinstance(level, (int, float)):
+        return False
+    low = float(bar["low"])
+    high = float(bar["high"])
+    if rule_id == "CLASSIC_IMPULSE_W2_ORIGIN":
+        direction = scenario.get("direction")
+        if direction == "up":
+            return low <= level
+        if direction == "down":
+            return high >= level
+    if rule_id == "ZIGZAG_B_WITHIN_A_ORIGIN":
+        cond = str(inv.get("condition", ""))
+        if ">" in cond:
+            return high > level
+        if "<" in cond:
+            return low < level
+    return False
+
+
 def run_causal_replay(
     bars: list[dict[str, Any]],
     threshold_pct: float = 3.0,
     school_profiles: list[str] | None = None,
     min_bars: int = 2,
     step: int = 1,
+    metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if not isinstance(bars, list) or not bars:
         return {"status": "UNKNOWN", "steps": [], "reason": "non-empty bars required"}
@@ -40,6 +64,9 @@ def run_causal_replay(
 
     steps: list[dict[str, Any]] = []
     lifecycle: dict[tuple[str, str, tuple[str, ...]], dict[str, Any]] = {}
+    active_invalidations: dict[tuple[str, str, tuple[str, ...]], dict[str, Any]] = {}
+    seen_breaches: set[tuple[tuple[str, str, tuple[str, ...]], str]] = set()
+    invalidation_breaches: list[dict[str, Any]] = []
     transitions: list[dict[str, Any]] = []
     lookahead_violations: list[dict[str, Any]] = []
 
@@ -49,10 +76,41 @@ def run_causal_replay(
     elif not indices:
         indices = [len(bars)]
 
+    extra_meta = metadata or {}
+
     for end_idx in indices:
         as_of_index = end_idx - 1
         prefix = bars[:end_idx]
+        curr_bar = prefix[-1]
+        as_of_ts = curr_bar.get("timestamp")
+
+        # Check previously active scenario origin invalidations against current bar
+        if isinstance(curr_bar, dict) and "low" in curr_bar and "high" in curr_bar:
+            for s_key, s_meta in list(active_invalidations.items()):
+                if as_of_index <= s_meta["confirmed_at_index"]:
+                    continue
+                for inv in s_meta.get("invalidation", []):
+                    rid = str(inv.get("rule_id"))
+                    if (s_key, rid) in seen_breaches:
+                        continue
+                    try:
+                        breached = _check_origin_breach(curr_bar, s_meta, inv)
+                    except (TypeError, ValueError):
+                        breached = False
+                    if breached:
+                        seen_breaches.add((s_key, rid))
+                        invalidation_breaches.append({
+                            "school": s_key[0],
+                            "pattern": s_key[1],
+                            "monowave_ids": list(s_key[2]),
+                            "rule_id": rid,
+                            "level": inv.get("level"),
+                            "breached_at_index": as_of_index,
+                            "breached_at_timestamp": as_of_ts,
+                        })
+
         payload: dict[str, Any] = {
+            **extra_meta,
             "bars": prefix,
             "threshold_pct": threshold_pct,
         }
@@ -79,7 +137,15 @@ def run_causal_replay(
             if mw["causal_available_at_index"] > as_of_index:
                 lookahead_violations.append({"as_of_index": as_of_index, "monowave": mw["monowave_id"]})
 
-        as_of_ts = prefix[-1].get("timestamp")
+        for s in res.get("scenarios", []):
+            key = _scenario_key(s)
+            if key not in active_invalidations and s.get("invalidation"):
+                active_invalidations[key] = {
+                    "direction": s.get("direction"),
+                    "confirmed_at_index": as_of_index,
+                    "invalidation": s.get("invalidation", []),
+                }
+
         for s in res.get("scenarios", []) + res.get("rejected_scenarios", []):
             key = _scenario_key(s)
             prev = lifecycle.get(key)
@@ -129,6 +195,7 @@ def run_causal_replay(
         "steps_evaluated": len(steps),
         "unique_scenarios_observed": len(lifecycle),
         "status_transitions": transitions,
+        "invalidation_breaches": invalidation_breaches,
         "steps": steps,
         "manifest": manifest,
     }

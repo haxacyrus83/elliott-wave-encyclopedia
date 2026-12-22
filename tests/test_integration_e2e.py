@@ -8,6 +8,8 @@ from tools.colab_ops_runner import run_ops_cycle
 from tools.data_adapter import load_ohlcv_csv
 from tools.elliott_structural_pipeline import run_structural_pipeline
 from tools.gemini_research_agent import run_hybrid_research_agent
+from tools.knowledge_index import get_cached_knowledge_index
+from tools.recursive_multidegree import validate_recursive_wave_tree
 from tools.replay_engine import run_causal_replay
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -99,6 +101,64 @@ class TestEndToEndIntegration(unittest.TestCase):
             self.assertTrue((base / "vm2" / "datasets" / "elliott_eval_dataset.v1.jsonl").is_file())
             self.assertTrue((base / "vm2" / "reports" / "ops_health_report.json").is_file())
 
+
+    def test_replay_tracks_invalidation_breach_on_subsequent_bar(self):
+        # First 8 bars establish up impulse starting at 100; bar 8 drops to 95 breaching W2_ORIGIN (100)
+        closes = [110, 100, 120, 108, 145, 130, 153, 140, 95]
+        bars = [
+            {"timestamp": f"2026-01-{i+1:02d}T00:00:00Z", "open": p, "high": p * 1.005, "low": p * 0.995, "close": p, "volume": 100}
+            for i, p in enumerate(closes)
+        ]
+        rep = run_causal_replay(bars, threshold_pct=3.0, school_profiles=["CLASSICAL"])
+        self.assertEqual(rep["status"], "PASS")
+        breaches = [b for b in rep["invalidation_breaches"] if b["rule_id"] == "CLASSIC_IMPULSE_W2_ORIGIN"]
+        self.assertGreaterEqual(len(breaches), 1)
+        self.assertEqual(breaches[0]["breached_at_index"], 8)
+
+    def test_recursive_multidegree_strict_requires_corrective_subwaves(self):
+        waves = [
+            {"monowave_id": f"MW{i}", "start_pivot_index": i, "end_pivot_index": i + 1, "start_price": 100 + i, "end_price": 101 + i}
+            for i in range(5)
+        ]
+        groups = [
+            {"group_id": "R", "degree": "Primary", "school": "CLASSICAL", "pattern": "STANDARD_IMPULSE", "start_wave_id": "MW0", "end_wave_id": "MW4", "parent_group_id": None},
+            {"group_id": "W1", "degree": "Inter", "school": "CLASSICAL", "pattern": "STANDARD_IMPULSE", "start_wave_id": "MW0", "end_wave_id": "MW0", "parent_group_id": "R"},
+            {"group_id": "W2", "degree": "Inter", "school": "CLASSICAL", "pattern": "ZIGZAG", "start_wave_id": "MW1", "end_wave_id": "MW1", "parent_group_id": "R"},
+            {"group_id": "W3", "degree": "Inter", "school": "CLASSICAL", "pattern": "STANDARD_IMPULSE", "start_wave_id": "MW2", "end_wave_id": "MW2", "parent_group_id": "R"},
+            {"group_id": "W4", "degree": "Inter", "school": "CLASSICAL", "pattern": "FLAT", "start_wave_id": "MW3", "end_wave_id": "MW3", "parent_group_id": "R"},
+            {"group_id": "W5", "degree": "Inter", "school": "CLASSICAL", "pattern": "STANDARD_IMPULSE", "start_wave_id": "MW4", "end_wave_id": "MW4", "parent_group_id": "R"},
+        ]
+        screened = validate_recursive_wave_tree(waves, groups, require_corrective_subwaves=False)
+        self.assertTrue(screened["roots"][0]["leaf_corrective_unverified"])
+        strict = validate_recursive_wave_tree(waves, groups, require_corrective_subwaves=True)
+        self.assertEqual(strict["status"], "UNKNOWN")
+
+    def test_cached_knowledge_index_returns_consistent_object(self):
+        c1 = get_cached_knowledge_index(ROOT)
+        c2 = get_cached_knowledge_index(ROOT)
+        self.assertIs(c1, c2)
+
+    def test_all_three_notebooks_aligned_with_feature_branch_and_ast_clean(self):
+        import ast, re
+        nbs = {
+            "01": ROOT / "notebooks" / "01_elliott_wave_research_training_lab.ipynb",
+            "02": ROOT / "notebooks" / "02_elliott_local_rag_agent_no_api.ipynb",
+            "03": ROOT / "notebooks" / "03_elliott_gemini_rag_hybrid_agent.ipynb",
+        }
+        for key, path in nbs.items():
+            raw = path.read_text(encoding="utf-8")
+            self.assertIn("feature/colab-hybrid-agent-bootstrap", raw)
+            nb = json.loads(raw)
+            self.assertEqual(nb["nbformat"], 4)
+            for idx, cell in enumerate(nb["cells"]):
+                if cell.get("cell_type") == "code":
+                    src = "".join(cell.get("source", []))
+                    self.assertFalse(re.search(r"(?m)^\s*[%!]", src), msg=f"NB {key} cell {idx}")
+                    ast.parse(src, filename=f"{path.name}-{idx}")
+        self.assertIn("load_ohlcv_csv", nbs["01"].read_text(encoding="utf-8"))
+        self.assertIn("directional_change_pivots", nbs["01"].read_text(encoding="utf-8"))
+        self.assertIn("verify_citations", nbs["02"].read_text(encoding="utf-8"))
+        self.assertIn("run_ops_cycle", nbs["03"].read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()
