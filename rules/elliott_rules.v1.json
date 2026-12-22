@@ -259,19 +259,20 @@
         "position": "WAVES_A_AND_B"
       },
       "predicate": "if_B_duration_is_at_least_A_duration_Flat_or_Zigzag_remain_possible; if_B_duration_is_less_than_A_duration_consider_Triangle_Diametric_or_Symmetrical; in_expanding_or_contracting_Triangles_A_is_the_most_violent_segment",
-      "measurement": "Use source-defined A/B start and completion times. Most violent means greatest price travel per unit time from high to low or low to high; do not infer from duration or price length alone.",
+      "measurement": "Use elapsed A and B duration on the same time basis as of the analysis timestamp. Record whether B is complete or still developing; an in-progress B yields a provisional early-family clue, not final pattern invalidation.",
       "exceptions": [
-        "Early diagnostic clue, not standalone proof of final pattern.",
-        "The source says a Neutral Triangle or a non-Triangle pattern may be forming if A is not the most violent segment in an expanding/contracting triangle.",
-        "Do not generalize to Classical Elliott or to every correction."
+        "Early diagnostic only, not standalone proof of final pattern.",
+        "If B is incomplete, the observed duration is provisional and must retain its timestamp.",
+        "Do not generalize to Classical Elliott.",
+        "QOW98 refines the deep-B/short-time case; see its independent registry rule."
       ],
       "verification_status": "PARTIAL",
       "source_locator": "NEoWave QOW 509, 2008-11-05: https://www.neowave.com/qow/qow-archive-509.asp",
       "tests": {
-        "positive": "B duration >= A duration leaves Flat/Zigzag possible; B duration < A duration triggers Triangle/Diametric/Symmetrical candidate family; A has greatest price/time velocity for expanding/contracting Triangle",
-        "negative": "Classify B shorter than A as a Flat/Zigzag diagnostic under this QOW, or assert A is not required to be most violent in expanding/contracting Triangle",
+        "positive": "B duration >= A duration leaves Flat/Zigzag possible; B duration < A duration triggers Triangle/Diametric/Symmetrical candidate family",
+        "negative": "Treat the QOW509 early clue as final structural confirmation or as a completed-B hard rule",
         "boundary": "B duration exactly equals A duration; Flat/Zigzag remain possible",
-        "unknown": "A/B time anchors or price extremes are unavailable, or segment is incomplete"
+        "unknown": "A/B time anchors or elapsed durations unavailable"
       }
     },
     {
