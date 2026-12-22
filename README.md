@@ -39,10 +39,11 @@
 - [غربال هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) — [تست‌ها](<tests/test_classical_triangle_screen.py>)
 - [گیت یکپارچگی OHLCV](<tools/ohlcv_integrity_gate.py>) — [تست‌ها](<tests/test_ohlcv_integrity_gate.py>)
 - [تشخیص‌های محدود NEoWave: QOW 3/5/12/16/24/32/78/509/852](<tools/neo_wave_source_diagnostics.py>) — [تست‌ها](<tests/test_neo_wave_source_diagnostics.py>)
+- [اعتبارسنج پیوندهای داخلی Markdown](<tools/validate_internal_links.py>) — [تست‌ها](<tests/test_validate_internal_links.py>)
 - [JSON Schema](<rules/elliott_rules.schema.json>)؛ [رجیستری ۱۵ قاعده](<rules/elliott_rules.v1.json>)؛ [اعتبارسنج Schema](<tools/validate_rule_schema.py>)؛ [اعتبارسنج metadata](<tools/validate_rule_registry.py>)
 
 ## اعتبارسنجی خودکار
-آخرین اجرای ثبت‌شده GitHub Actions: **run 64 — موفق**. اعتبارسنجی JSON Schema و metadata رجیستری و **۸۶ تست واحد** موفق شدند. پوشش فعلی شامل ۱۸ قاعده رجیستری و ابزارهای محدود بالا است.
+آخرین اجرای ثبت‌شده GitHub Actions: **run 69 — موفق**. اعتبارسنجی JSON Schema، metadata رجیستری، تمام لینک‌های داخلی Markdown و **۹۱ تست واحد** موفق شدند. پوشش فعلی شامل ۱۸ قاعده رجیستری و ابزارهای محدود بالا است.
 
 این نتیجه فقط صحت ساختار رجیستری و رفتار تست‌شده ابزارها را نشان می‌دهد؛ به معنی ممیزی کامل تمام قواعد نظری، تایید تمام منابع کتابی، یا اثبات قدرت پیش‌بینی و سودآوری نظریه نیست. وضعیت هر قاعده در رجیستری و فصل 68 حفظ می‌شود. در نبود منبع، داده یا ترتیب زمانی کافی، Agent باید UNKNOWN بدهد.
 
