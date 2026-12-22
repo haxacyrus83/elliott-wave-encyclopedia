@@ -1,0 +1,52 @@
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class TestRepositoryAuditIntegrity(unittest.TestCase):
+    def test_numbered_chapter_inventory_is_contiguous_02_to_78(self):
+        expected = [f"{i:02d}" for i in range(2, 79)]
+        actual = sorted(
+            p.name[:2] for p in ROOT.glob("[0-9][0-9] - *.md")
+        )
+        self.assertEqual(actual, expected)
+        self.assertFalse((ROOT / "01 -").exists())
+
+    def test_schema_id_uses_canonical_repository(self):
+        schema = json.loads((ROOT / "rules/elliott_rules.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            schema["$id"],
+            "https://github.com/haxacyrus83/elliott-wave-encyclopedia/blob/main/rules/elliott_rules.schema.json",
+        )
+
+    def test_all_rules_have_direct_source_review_metadata(self):
+        registry = json.loads((ROOT / "rules/elliott_rules.v1.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(registry["rules"]), 21)
+        for rule in registry["rules"]:
+            self.assertIn(
+                rule.get("source_review_status"),
+                {
+                    "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+                    "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+                },
+                rule["rule_id"],
+            )
+            self.assertEqual(rule.get("source_review_date"), "2026-12-22")
+            self.assertTrue(rule.get("source_locator"), rule["rule_id"])
+
+    def test_source_matrix_covers_every_rule_id(self):
+        registry = json.loads((ROOT / "rules/elliott_rules.v1.json").read_text(encoding="utf-8"))
+        matrix = (ROOT / "auditor/SOURCE_VERIFICATION_MATRIX.md").read_text(encoding="utf-8")
+        for rule in registry["rules"]:
+            self.assertIn(rule["rule_id"], matrix)
+
+    def test_index_and_readme_do_not_claim_78_numbered_chapters(self):
+        index = (ROOT / "00 - Master Index.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("۷۸ فصل شماره‌دار", index)
+        self.assertNotIn("فهرست کل ۷۸ فصل", readme)
+
+if __name__ == "__main__":
+    unittest.main()
