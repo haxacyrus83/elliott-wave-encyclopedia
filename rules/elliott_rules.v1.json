@@ -18,7 +18,7 @@
     {
       "rule_id": "CLASSIC_IMPULSE_W2_ORIGIN",
       "school": "CLASSICAL",
-      "source_profile": "FROST_PRECHTER_EDITION_TO_BE_PINNED",
+      "source_profile": "EWI_WAVEOPEDIA_MOTIVE_WAVES_2023_STRICT_BOUNDARY",
       "rule_class": "HARD",
       "scope": {
         "pattern": "STANDARD_IMPULSE",
@@ -178,7 +178,7 @@
     {
       "rule_id": "NEOWAVE_SIMILARITY_QOW78",
       "school": "NEOWAVE",
-      "source_profile": "QOW_78_2008",
+      "source_profile": "QOW_78_2006-09-20_POST_1990",
       "rule_class": "SOURCE_SPECIFIC_DEGREE_CRITERION",
       "scope": {
         "pattern": "DEGREE_SIMILARITY",
@@ -191,7 +191,7 @@
         "Do not transfer to classical Elliott rules."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "NEoWave QOW 78; preserve original wording and anchors in the source audit",
+      "source_locator": "NEoWave QOW 78, 2006-09-20: https://www.neowave.com/qow/qow-archive-78.asp",
       "tests": {
         "positive": "One dimension meets source criterion",
         "negative": "Neither dimension meets criterion",
@@ -206,7 +206,7 @@
     {
       "rule_id": "NEOWAVE_COMPLEXITY_QOW32",
       "school": "NEOWAVE",
-      "source_profile": "QOW_32_2007",
+      "source_profile": "QOW_32_2006-02-13_POST_1990",
       "rule_class": "LATER_SUPPLEMENT",
       "scope": {
         "pattern": "DEGREE_SIMILARITY",
@@ -218,7 +218,7 @@
         "Later development; do not attribute to Mastering Elliott Wave 1990."
       ],
       "verification_status": "PARTIAL",
-      "source_locator": "NEoWave QOW 32; original wording and measurement detail to be pinned",
+      "source_locator": "NEoWave QOW 32, 2006-02-13: https://www.neowave.com/qow/qow-archive-32.asp",
       "tests": {
         "positive": "Complexity falls within source-defined range",
         "negative": "Complexity outside source-defined range",
@@ -473,7 +473,7 @@
         "position": "LEADING_OR_ENDING"
       },
       "predicate": "five_wave_motive_diagonal_with_wave4_overlap_wave1_and_wave3_not_shortest; ending_diagonal_3_3_3_3_3; leading_diagonal_subdivision_mostly_3_3_3_3_3_with_rare_5_3_5_3_5_label_variants",
-      "measurement": "Verify five parent waves, subwave mode, parent position, overlap using internal extremes and relative motive-wave lengths using a consistent declared convention.",
+      "measurement": "Verify five parent waves, subwave mode, parent position and overlap using internal extremes. For the embedded wave-3-not-shortest condition, use the same percentage movement convention as CLASSIC_IMPULSE_W3_NOT_SHORTEST; do not silently substitute linear/log length.",
       "exceptions": [
         "Leading Diagonal strict subdivision is unsettled in EWI's account: a few observed examples were 3-3-3-3-3 and two could be labeled 5-3-5-3-5.",
         "Ending Diagonal is most common in wave 5; a small percentage appear in C; in Double/Triple Threes it appears only as final C.",
