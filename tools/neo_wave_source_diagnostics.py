@@ -29,10 +29,13 @@ def qow509(data: dict[str,Any]) -> dict[str,Any]:
                 "reason":"positive completed A and B durations required"}
     family=("FLAT_OR_ZIGZAG_REMAIN_POSSIBLE" if b>=a else
             "TRIANGLE_DIAMETRIC_OR_SYMMETRICAL_CANDIDATES")
+    completion=data.get("B_complete")
+    completion_status="COMPLETE" if completion is True else ("IN_PROGRESS" if completion is False else "UNSPECIFIED")
     result={"status":"SCREENED","rule_id":"NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS",
             "A_duration":a,"B_duration":b,"B_to_A_duration_ratio":b/a,
+            "B_completion_status":completion_status,
             "early_family_diagnostic":family,
-            "limitation":"Early family filter only; it does not prove a pattern or replace later structural rules."}
+            "limitation":"Early family filter only; it does not prove a pattern or replace later structural rules. If B is still developing, the family clue is provisional and its elapsed duration must be timestamped."}
     pa=positive(data.get("A_price_span")); pb=positive(data.get("B_price_span"))
     if pa is not None and pb is not None:
         price_ratio=pb/pa
