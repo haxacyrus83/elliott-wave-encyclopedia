@@ -62,6 +62,40 @@ class ElliottRuleEngineTests(unittest.TestCase):
         r = evaluate_rule("CLASSIC_IMPULSE_W2_ORIGIN", "CLASSICAL", data, self.registry)
         self.assertEqual(r["status"], "FAIL")
 
+    def test_impulse_wave3_subdivision_requires_five_wave_motive_label(self):
+        data={"direction":"up","waves":[
+            {"start":100,"end":120,"high":120,"low":100},
+            {"start":120,"end":110,"high":120,"low":108},
+            {"start":110,"end":140,"high":140,"low":110},
+            {"start":140,"end":130,"high":140,"low":128},
+            {"start":130,"end":150,"high":150,"low":130}],
+            "subwave_classification":{"wave3":"MOTIVE_5"}}
+        self.assertEqual(evaluate_rule("CLASSIC_IMPULSE_W3_SUBDIVISION","CLASSICAL",data,self.registry)["status"],"PASS")
+        data["subwave_classification"]["wave3"]="CORRECTIVE"
+        self.assertEqual(evaluate_rule("CLASSIC_IMPULSE_W3_SUBDIVISION","CLASSICAL",data,self.registry)["status"],"FAIL")
+
+    def test_impulse_waves2_and4_must_be_labelled_corrective(self):
+        data={"direction":"up","waves":[
+            {"start":100,"end":120,"high":120,"low":100},
+            {"start":120,"end":110,"high":120,"low":108},
+            {"start":110,"end":140,"high":140,"low":110},
+            {"start":140,"end":130,"high":140,"low":128},
+            {"start":130,"end":150,"high":150,"low":130}],
+            "subwave_classification":{"wave2":"CORRECTIVE","wave4":"CORRECTIVE"}}
+        self.assertEqual(evaluate_rule("CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION","CLASSICAL",data,self.registry)["status"],"PASS")
+        data["subwave_classification"]["wave4"]="MOTIVE_5"
+        self.assertEqual(evaluate_rule("CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION","CLASSICAL",data,self.registry)["status"],"FAIL")
+
+    def test_impulse_subwave_rules_remain_unknown_without_internal_labels(self):
+        data={"direction":"up","waves":[
+            {"start":100,"end":120,"high":120,"low":100},
+            {"start":120,"end":110,"high":120,"low":108},
+            {"start":110,"end":140,"high":140,"low":110},
+            {"start":140,"end":130,"high":140,"low":128},
+            {"start":130,"end":150,"high":150,"low":130}]}
+        for rule_id in ("CLASSIC_IMPULSE_W3_SUBDIVISION","CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION"):
+            self.assertEqual(evaluate_rule(rule_id,"CLASSICAL",data,self.registry)["status"],"UNKNOWN")
+
     def test_classical_zigzag_candidate_uses_3_3_5_not_5_3_5(self):
         data={"legs":{
             "A":{"start":100,"end":80,"subdivision":"5"},
