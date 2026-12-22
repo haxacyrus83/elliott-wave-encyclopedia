@@ -1,11 +1,8 @@
 """Causal directional-change pivot candidates for OHLCV close series.
 
-This module emits confirmed pivots only. A pivot is timestamped at the bar
-where its extreme occurred and carries a later confirmation_index/timestamp.
-The final unconfirmed extreme is returned separately as provisional, never
-silently promoted to a confirmed pivot.
-
-This is a pivot candidate generator, not an Elliott wave counter.
+Only confirmed pivots are emitted. Each pivot records its extreme bar and a
+later confirmation bar. The terminal unconfirmed extreme remains provisional.
+This is a candidate-pivot generator, not an Elliott wave counter.
 """
 from __future__ import annotations
 
@@ -27,12 +24,7 @@ def directional_change_pivots(
     bars: list[dict[str, Any]],
     threshold_pct: float = 3.0,
 ) -> dict[str, Any]:
-    """Find close-based directional-change pivots without look-ahead leakage.
-
-    Required bar fields: timestamp, close. Bars must be strictly chronological
-    and closes must be finite and positive. A reversal of threshold_pct from
-    the running extreme confirms that extreme at the current bar.
-    """
+    """Find close-based directional-change pivots without look-ahead leakage."""
     threshold = _finite(threshold_pct)
     if threshold is None or threshold <= 0:
         raise ValueError("threshold_pct must be a finite positive number")
@@ -55,16 +47,47 @@ def directional_change_pivots(
         closes.append(close)
         timestamps.append(timestamp)
 
-    direction = 0  # 0 unknown, +1 rising, -1 falling
-    extreme_index = 0
-    extreme_price = closes[0]
-    pivots: list[dict[str, Any]] = []
+    # Establish the initial direction from the first non-flat close change.
+    direction = 0
+    for i in range(1, len(closes)):
+        if closes[i] > closes[i - 1]:
+            direction = 1
+            extreme_index, extreme_price = i, closes[i]
+            break
+        if closes[i] < closes[i - 1]:
+            direction = -1
+            extreme_index, extreme_price = i, closes[i]
+            break
+    if direction == 0:
+        return {
+            "status": "SCREENED",
+            "method": "close_based_directional_change",
+            "threshold_pct": threshold,
+            "bar_count": len(bars),
+            "confirmed_pivots": [],
+            "provisional_pivot": {
+                "kind": "UNRESOLVED_CANDIDATE",
+                "pivot_index": 0,
+                "pivot_timestamp": timestamps[0],
+                "price": closes[0],
+                "confirmed": False,
+                "reason": "no directional close change observed",
+            },
+            "limitations": [
+                "pivots are geometric candidates, not Elliott wave labels",
+                "confirmation occurs after the pivot; use confirmation_index for causal backtests",
+                "close-based detection ignores intrabar high/low ordering",
+                "threshold choice is scale- and instrument-dependent",
+                "no degree, parent position, or pattern is inferred",
+            ],
+        }
 
-    for index in range(1, len(closes)):
+    pivots: list[dict[str, Any]] = []
+    for index in range(extreme_index + 1, len(closes)):
         price = closes[index]
-        if direction == 0:
+        if direction == 1:
             if price >= extreme_price:
-                extreme_price, extreme_index = price, index
+                extreme_index, extreme_price = index, price
             reversal = (extreme_price - price) / extreme_price * 100.0
             if reversal >= threshold:
                 pivots.append({
@@ -79,30 +102,9 @@ def directional_change_pivots(
                 })
                 direction = -1
                 extreme_index, extreme_price = index, price
-            elif price < extreme_price:
-                # The initial direction is not established until a threshold
-                # move occurs; retain the initial low as the opposite anchor.
-                pass
-        elif direction == 1:
-            if price >= extreme_price:
-                extreme_price, extreme_index = price, index
-            reversal = (extreme_price - price) / extreme_price * 100.0
-            if reversal >= threshold:
-                pivots.append({
-                    "kind": "HIGH",
-                    "pivot_index": extreme_index,
-                    "pivot_timestamp": timestamps[extreme_index],
-                    "price": extreme_price,
-                    "confirmation_index": index,
-                    "confirmation_timestamp": timestamps[index],
-                    "confirmation_price": price,
-                    "reversal_pct": reversal,
-                })
-                direction = -1
-                extreme_index, extreme_price = index, price
-        else:  # direction == -1
+        else:
             if price <= extreme_price:
-                extreme_price, extreme_index = price, index
+                extreme_index, extreme_price = index, price
             reversal = (price - extreme_price) / abs(extreme_price) * 100.0
             if reversal >= threshold:
                 pivots.append({
@@ -119,7 +121,7 @@ def directional_change_pivots(
                 extreme_index, extreme_price = index, price
 
     provisional = {
-        "kind": "HIGH_CANDIDATE" if direction >= 0 else "LOW_CANDIDATE",
+        "kind": "HIGH_CANDIDATE" if direction == 1 else "LOW_CANDIDATE",
         "pivot_index": extreme_index,
         "pivot_timestamp": timestamps[extreme_index],
         "price": extreme_price,
