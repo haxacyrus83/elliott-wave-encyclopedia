@@ -361,3 +361,7 @@ GitHub Actions run 73 روی commit `a14b0e4cdb00cbeff278015c81b170395d6005d5` �
 
 ## ۵۱) اجرای CI پس از provisional شدن QOW509
 GitHub Actions run 89 روی commit `c0947f7aad8fb2cf85491c599707947b4332f131` با نتیجه success کامل شد: Schema، metadata رجیستری، پیوندهای داخلی Markdown و **۹۲ تست واحد** موفق شدند. آزمون جدید وضعیت B در حال تشکیل را برای QOW509 به صورت IN_PROGRESS و provisional ثبت می‌کند.
+
+
+## ۵۲) اجرای CI پس از تکمیل فهرست مطالعه Agent
+GitHub Actions run 91 روی commit `76ef0e26aa048eeafe221c55eb80ae4ab88a528f` با نتیجه success کامل شد: Schema، metadata رجیستری، پیوندهای داخلی Markdown و ۹۲ تست واحد موفق شدند. فهرست مطالعه پرامپت Agent اکنون فصل‌های 57، 77 و 78 را نیز صریحاً شامل می‌شود.
