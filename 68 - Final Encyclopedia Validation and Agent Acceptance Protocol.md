@@ -377,3 +377,7 @@ GitHub Actions run 99 روی commit `b70053060a01bdc988061bf1d61d5def9a6c0bb9` �
 
 ## ۵۵) اجرای CI نهایی هندسه زمان‌دار مثلث
 GitHub Actions run 100 روی commit `73db9cb643790ca5106386703601b39cd7ee80f3` با نتیجه success کامل شد: Schema، metadata رجیستری، پیوندهای داخلی Markdown و ۹۵ تست واحد موفق شدند. ورودی زمان‌دار trendlineهای AC/BD، Barrier و Running Triangle در مجموعه آزمون پوشش داده شدند.
+
+
+## ۵۶) ماتریس QOW98 و آزمون‌های خانواده
+حالت QOW98_SIMILARITY و هفت تست واحد برای پنج خانواده اضافه شد. ورودی similarity به صورت ارزیابی انسانی و مستند است؛ خروجی candidate جایگزین بررسی ساختار، درجه و جایگاه والد نیست.
