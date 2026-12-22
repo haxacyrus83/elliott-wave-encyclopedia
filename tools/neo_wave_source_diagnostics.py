@@ -208,11 +208,37 @@ def qow16_triangle_alternation(data: dict[str,Any]) -> dict[str,Any]:
             "limitation":"B/D relation identifies the alternation variation only; it does not determine the triangle type, which is based on A/C/E."}
 
 
+def qow98_early_correction_diagnosis(data: dict[str,Any]) -> dict[str,Any]:
+    """Apply QOW98's specific A/B price-time refinement to the broader QOW509 filter."""
+    a_t=positive(data.get("A_duration")); b_t=positive(data.get("B_duration"))
+    a_p=positive(data.get("A_price_span")); b_p=positive(data.get("B_price_span"))
+    rid="NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98"
+    if None in (a_t,b_t,a_p,b_p):
+        return {"status":"UNKNOWN","rule_id":rid,
+                "reason":"positive A/B durations and price spans are required for the QOW98 A/B refinement"}
+    ratio=b_p/a_p
+    if ratio>=0.618 and b_t<a_t:
+        family="DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B"
+        excluded=["FLAT","ZIGZAG","TRIANGLE"]
+    elif b_t<a_t:
+        family="TRIANGLE_DIAMETRIC_OR_SYMMETRICAL_CANDIDATES"
+        excluded=["FLAT","ZIGZAG"]
+    else:
+        family="ZIGZAG_CANDIDATE" if ratio<0.618 else "FLAT_CANDIDATE"
+        excluded=[]
+    return {"status":"SCREENED","rule_id":rid,"B_to_A_price_ratio":ratio,
+            "B_to_A_duration_ratio":b_t/a_t,"family_diagnostic":family,
+            "excluded_families":excluded,
+            "precedence":"QOW98 is a specific refinement of the broad QOW509 A/B duration filter; do not map a deep, shorter-time B to Flat merely because B/A is >= 61.8%.",
+            "limitation":"The approximately 38.2% wording has no universal numeric tolerance. This is an early family diagnostic, not structural confirmation."}
+
+
 def qow98_similarity_family(data: dict[str,Any]) -> dict[str,Any]:
     keys=("price_similarity","time_similarity","complexity_similarity")
     vals=[data.get(k) for k in keys]
+    rid="NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98"
     if any(v not in (True,False) for v in vals):
-        return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"explicit human-assessed price/time/complexity similarity booleans required"}
+        return {"status":"UNKNOWN","rule_id":rid,"reason":"explicit human-assessed price/time/complexity similarity booleans required"}
     price,time,complexity=vals
     family=None
     if price and time and complexity:
@@ -222,15 +248,17 @@ def qow98_similarity_family(data: dict[str,Any]) -> dict[str,Any]:
     elif (not price) and (not time) and complexity:
         family="TRIANGLE_CANDIDATE"
     elif (not price) and (not time) and (not complexity):
-        a=positive(data.get("A_price_span")); b=positive(data.get("B_price_span"))
-        if a is None or b is None:
-            return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"A/B price spans required to separate Zigzag and Flat when all three similarity dimensions differ"}
-        family="ZIGZAG_CANDIDATE" if b/a<0.618 else "FLAT_CANDIDATE"
+        early=qow98_early_correction_diagnosis(data)
+        if early["status"]=="UNKNOWN":
+            return {"status":"UNKNOWN","rule_id":rid,
+                    "reason":"A/B price spans and elapsed durations required; QOW98's deep-B/short-time exception must be applied before Flat/Zigzag classification"}
+        family=early["family_diagnostic"]
     if family is None:
-        return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"this combination is not explicitly mapped by QOW98"}
-    return {"status":"SCREENED","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98",
+        return {"status":"UNKNOWN","rule_id":rid,"reason":"this combination is not explicitly mapped by QOW98"}
+    return {"status":"SCREENED","rule_id":rid,
             "family_candidate":family,
             "similarity_assessment":{"price":price,"time":time,"complexity":complexity},
+            "precedence_note":("QOW98 early A/B refinement applied before Flat/Zigzag split" if not price and not time and not complexity else None),
             "limitation":"Similarity flags are human-assessed; QOW98 supplies no universal numeric tolerance for 'similar' or 'vast differences'. This is an early family diagnostic, not structural confirmation."}
 
 def main():
