@@ -60,7 +60,7 @@ jobs:
               "payload": payload,
               "source": "github_actions",
           }
-          path.write_text(json.dumps(request, indent=2) + "\\n", encoding="utf-8")
+          path.write_text(json.dumps(request, indent=2) + "\n", encoding="utf-8")
           print(f"Published {job_id} ({job_type}) to {path}")
           PY
       - name: Commit request to feature branch
