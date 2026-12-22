@@ -87,7 +87,7 @@ Monowave واحد پایه حرکت جهت‌دار در روش نیلی است.
 
 
 ## اجرای محدود قواعد منبع‌محور
-[tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) غربال‌های منبع‌محور QOW 3/5/12/16/24/32/78/509/852 را اجرا می‌کند؛ QOW98 به عنوان پالایش در حالت QOW509 لحاظ شده است. حالت‌های اجرایی عبارت‌اند از `QOW509`، `QOW78_32`، `QOW3_DIAMETRIC`، `QOW5_SYMMETRICAL`، `QOW12_ZIGZAG`، `QOW16_ALTERNATION`، `QOW24_TRIANGLE` و `QOW852_NESTING`. اجرای ابزار: `python tools/neo_wave_source_diagnostics.py < diagnostic.json`. خروجی‌ها غربال محدود و source-scoped هستند، نه تشخیص نهایی. این خروجی نامزد هم‌درجه یا خانواده اصلاحی است، نه تشخیص نهایی و نه اثبات درجه.
+[tools/neo_wave_source_diagnostics.py](<tools/neo_wave_source_diagnostics.py>) غربال‌های منبع‌محور QOW 3/5/12/16/24/32/78/509/852 را اجرا می‌کند؛ QOW98 به عنوان پالایش در حالت QOW509 لحاظ شده است. حالت‌های اجرایی عبارت‌اند از `QOW509`، `QOW78_32`، `QOW3_DIAMETRIC`، `QOW5_SYMMETRICAL`، `QOW12_ZIGZAG`، `QOW16_ALTERNATION`، `QOW24_TRIANGLE` و `QOW852_NESTING` و `QOW98_SIMILARITY`. اجرای ابزار: `python tools/neo_wave_source_diagnostics.py < diagnostic.json`. خروجی‌ها غربال محدود و source-scoped هستند، نه تشخیص نهایی. این خروجی نامزد هم‌درجه یا خانواده اصلاحی است، نه تشخیص نهایی و نه اثبات درجه.
 
 
 ## جزئیات تکمیلی QOW 509 — نسبت قیمت B/A و زمان
