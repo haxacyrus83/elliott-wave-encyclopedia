@@ -38,6 +38,18 @@ class TestDirectionalChangePivots(unittest.TestCase):
             ["HIGH", "LOW"],
         )
 
+    def test_initial_downtrend_can_confirm_a_low(self):
+        result = directional_change_pivots(bars([100, 90, 95]), 5)
+        pivot = result["confirmed_pivots"][0]
+        self.assertEqual(pivot["kind"], "LOW")
+        self.assertEqual(pivot["pivot_index"], 1)
+        self.assertEqual(pivot["confirmation_index"], 2)
+
+    def test_flat_series_stays_unresolved(self):
+        result = directional_change_pivots(bars([100, 100, 100]), 5)
+        self.assertEqual(result["confirmed_pivots"], [])
+        self.assertEqual(result["provisional_pivot"]["kind"], "UNRESOLVED_CANDIDATE")
+
     def test_threshold_must_be_positive(self):
         with self.assertRaises(ValueError):
             directional_change_pivots(bars([100, 101]), 0)
