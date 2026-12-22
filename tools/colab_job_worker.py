@@ -9,6 +9,7 @@ from tools.artifact_store import ArtifactStore
 from tools.automated_pipeline_runner import run_market_analysis_job
 from tools.colab_ops_runner import run_ops_cycle
 from tools.job_queue import DriveJobQueue
+from tools.checkpoint_manager import CheckpointManager
 from tools.training_dataset_builder import export_dataset_bundle
 
 
@@ -41,10 +42,22 @@ def process_one(queue: DriveJobQueue, repo_root: str | Path, store_dir: str | Pa
     job = queue.claim_next(worker_id=worker_id)
     if job is None:
         return None
+    checkpoints = CheckpointManager(drive_root)
+    job_id = job["job_id"]
     try:
+        checkpoints.save(job_id, "claimed", {
+            "worker_id": worker_id, "attempt": job.get("attempt", 1),
+            "job_type": job.get("job_type"),
+        })
+        checkpoints.save(job_id, "execution_started", {"job_type": job.get("job_type")})
         result = execute_job(job, repo_root, store_dir, drive_root)
-        queue.complete(job["job_id"], {"status": result.get("status", "UNKNOWN"), "output": result})
-        return {"job_id": job["job_id"], "status": "completed", "result": result}
+        checkpoints.save(job_id, "execution_finished", {
+            "result_status": result.get("status", "UNKNOWN"),
+        }, completed=True)
+        queue.complete(job_id, {"status": result.get("status", "UNKNOWN"), "output": result})
+        return {"job_id": job_id, "status": "completed", "result": result}
     except Exception as exc:
-        queue.fail(job["job_id"], f"{type(exc).__name__}: {exc}")
-        return {"job_id": job["job_id"], "status": "failed", "error": f"{type(exc).__name__}: {exc}"}
+        message = f"{type(exc).__name__}: {exc}"
+        checkpoints.save(job_id, "execution_failed", {"error": message})
+        queue.fail(job_id, message)
+        return {"job_id": job_id, "status": "failed", "error": message}
