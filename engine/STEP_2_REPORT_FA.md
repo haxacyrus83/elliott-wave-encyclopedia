@@ -21,10 +21,10 @@
 
 | گروه | تعداد Rule | روش |
 |---|---:|---|
-| Standard Impulse | 5 | استخراج نتیجه predicateهای هندسی از evaluator موجود |
+| Standard Impulse | 7 | استخراج نتیجه predicateهای هندسی از evaluator موجود |
 | Zigzag / Flat | 2 | غربال هندسه A/B/C و برچسب subdivision ورودی |
 | Diagonal | 1 | evaluator جدید برای جایگاه، overlap، wave 3 و گونه‌های subdivision مستند EWI |
-| NEoWave | 13 | dispatch به QOW-specific evaluators و diagnostics |
+| NEoWave | 11 | dispatch به QOW-specific evaluators و diagnostics |
 | **جمع** | **21** | **تمام Ruleها مسیر dispatch دارند** |
 
 رجیستری اکنون برای هر ۲۱ قاعده `LIMITED_SCREEN_IMPLEMENTED` دارد. این عبارت به معنی موتور کامل همه ساختارها، درجات، استثناها یا تشخیص خودکار زیرموج‌ها نیست.
