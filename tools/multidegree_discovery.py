@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Automatic causal multi-degree wave hierarchy discovery from OHLCV bars.
 
-Uses multiple strictly decreasing directional-change thresholds (coarse -> fine)
+Uses exactly two strictly decreasing directional-change thresholds (coarse -> fine)
 without look-ahead leakage to group fine monowaves under coarser parent legs,
 then evaluates discovered Classical impulse/correction candidates via
 tools.recursive_multidegree.validate_recursive_wave_tree.
@@ -67,8 +67,12 @@ def discover_multidegree_hierarchy(
         }
 
     scales = list(thresholds) if thresholds is not None else [6.0, 2.5]
-    if len(scales) < 2 or any(scales[i] <= scales[i + 1] or scales[i + 1] <= 0 for i in range(len(scales) - 1)):
-        raise ValueError("thresholds must be at least two strictly decreasing positive numbers")
+    if len(scales) != 2:
+        raise ValueError("current discovery implementation supports exactly two thresholds: [coarse, fine]; N-scale discovery is not implemented")
+    if any(not isinstance(value, (int, float)) or isinstance(value, bool) for value in scales):
+        raise ValueError("thresholds must be numeric")
+    if any(scales[i] <= scales[i + 1] or scales[i + 1] <= 0 for i in range(len(scales) - 1)):
+        raise ValueError("thresholds must be strictly decreasing positive numbers")
 
     snap = normalize_ohlcv_bars(bars)
     if snap["status"] in ("FAIL", "UNKNOWN"):
