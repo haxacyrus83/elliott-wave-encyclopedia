@@ -353,3 +353,7 @@ GitHub Actions run 73 روی commit `a14b0e4cdb00cbeff278015c81b170395d6005d5` �
 
 ## ۴۹) اجرای نهایی هم‌زمان اسناد راهنما
 پس از هم‌راستاسازی README، نمایه اصلی و پروتکل اعتبارسنجی، GitHub Actions run 76 روی commit `0c5bbd9c93767697d4a7583b445724cf7cae086b` با نتیجه success کامل شد: Schema، metadata رجیستری، پیوندهای داخلی Markdown و ۹۱ تست واحد موفق شدند.
+
+
+## ۵۰) گیت B در حال تشکیل برای QOW509
+ابزار QOW509 اکنون وضعیت B را COMPLETE/IN_PROGRESS/UNSPECIFIED ثبت می‌کند. در حالت IN_PROGRESS، خروجی صریحاً provisional است؛ این تغییر مانع تبدیل مدت جاری موج B به ابطال نهایی ساختار ناتمام می‌شود.
