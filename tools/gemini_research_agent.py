@@ -28,7 +28,6 @@ from tools.rule_engine import evaluate_rule
 from tools.runtime_logging import redact_secrets, reproducibility_manifest
 
 RULE_ID_RE = re.compile(r"\b(?:CLASSIC|NEOWAVE)_[A-Z0-9_]+\b")
-MD_CITE_RE = re.compile(r"""(?:\b[0-9]{2}\s-\s[^,\]`\n"']+?\.md|Elliott Wave Encyclopedia FA\.md|README\.md)""")
 
 
 class GeminiQuotaGuard:
@@ -103,7 +102,7 @@ def _extract_citations(text: str) -> tuple[list[str], list[str]]:
         r"(?:[0-9]{2}\s-\s[^,\[\]`\"'\n]+?\.md"
         r"|Elliott Wave Encyclopedia FA\.md"
         r"|README\.md)"
-        r"(?=\s|[,.;:)\]}]|$)"
+        r"(?=\s|[`\"',.;:)\]}]|$)"
     )
     paths = sorted(set(pattern.findall(text)))
     rules = sorted(set(RULE_ID_RE.findall(text)))
@@ -278,11 +277,15 @@ def run_hybrid_research_agent(
             )
 
     structured_parsed = None
+    structured_schema_valid: bool | None = None
     if structured_json:
         try:
             structured_parsed = json.loads(answer_text)
+            required_keys = {"school", "summary", "cited_paths", "cited_rule_ids"}
+            structured_schema_valid = isinstance(structured_parsed, dict) and required_keys <= set(structured_parsed)
         except Exception:
             structured_parsed = None
+            structured_schema_valid = False
 
     cited_paths, cited_rules = _extract_citations(answer_text)
     if isinstance(structured_parsed, dict):
@@ -300,6 +303,7 @@ def run_hybrid_research_agent(
         "guard_error": guard_error,
         "answer": answer_text,
         "structured_answer": structured_parsed,
+        "structured_schema_valid": structured_schema_valid,
         "retrieved_sources": compact_sources,
         "deterministic_pipeline": structural,
         "citation_audit": citation_audit,

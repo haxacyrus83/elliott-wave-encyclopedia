@@ -91,21 +91,12 @@ def export_dataset_bundle(
 
     if store_dir is not None:
         store_dir = Path(store_dir)
-        ds_dir = store_dir / "datasets"
-        ds_dir.mkdir(parents=True, exist_ok=True)
-        jsonl_path = ds_dir / "elliott_eval_dataset.v1.jsonl"
-        tmp = jsonl_path.with_suffix(".tmp")
-        tmp.write_text(jsonl_text, encoding="utf-8")
-        tmp.replace(jsonl_path)
-
         store = ArtifactStore(store_dir, backup_dir=backup_dir)
+        raw_saved = store.save_raw_artifact("datasets", "elliott_eval_dataset.v1.jsonl", jsonl_text)
         saved = store.save_artifact("datasets", "elliott_eval_dataset_manifest", meta)
-        meta["jsonl_path"] = str(jsonl_path)
+        meta["jsonl_path"] = raw_saved["path"]
         meta["manifest_artifact"] = saved
         if backup_dir is not None:
-            bk_ds = Path(backup_dir) / "datasets"
-            bk_ds.mkdir(parents=True, exist_ok=True)
-            (bk_ds / "elliott_eval_dataset.v1.jsonl").write_text(jsonl_text, encoding="utf-8")
             meta["backup"] = store.backup_to_drive()
 
     return meta

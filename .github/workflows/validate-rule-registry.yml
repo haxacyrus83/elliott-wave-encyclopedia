@@ -6,6 +6,9 @@ on:
       - "rules/**"
       - "tools/**"
       - "tests/**"
+      - "notebooks/**"
+      - "pyproject.toml"
+      - ".gitignore"
       - "**.md"
       - ".github/workflows/validate-rule-registry.yml"
   pull_request:
@@ -13,6 +16,9 @@ on:
       - "rules/**"
       - "tools/**"
       - "tests/**"
+      - "notebooks/**"
+      - "pyproject.toml"
+      - ".gitignore"
       - "**.md"
       - ".github/workflows/validate-rule-registry.yml"
   workflow_dispatch: {}

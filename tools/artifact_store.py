@@ -64,6 +64,26 @@ class ArtifactStore:
         write_json_atomic(self.manifest_path, manifest)
         return {"relative_path": rel, "sha256": digest, "path": str(target)}
 
+    def save_raw_artifact(self, category: str, filename: str, raw_text: str) -> dict[str, Any]:
+        if not category.strip() or not filename.strip():
+            raise ValueError("category and filename must be non-empty")
+        rel = f"{category}/{filename}"
+        target = self.store_dir / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_name(f".{target.name}.{os.getpid()}.tmp")
+        raw_bytes = raw_text.encode("utf-8")
+        tmp.write_bytes(raw_bytes)
+        tmp.replace(target)
+        digest = _sha256_bytes(target.read_bytes())
+        manifest = self._load_manifest()
+        manifest["artifacts"][rel] = {
+            "sha256": digest,
+            "updated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "size_bytes": target.stat().st_size,
+        }
+        write_json_atomic(self.manifest_path, manifest)
+        return {"relative_path": rel, "sha256": digest, "path": str(target)}
+
     def load_artifact(self, category: str, name: str, verify_hash: bool = True) -> Any:
         safe_name = name if name.endswith(".json") else f"{name}.json"
         rel = f"{category}/{safe_name}"

@@ -96,7 +96,9 @@ def expand_bilingual_query(query: str, glossary: dict[str, tuple[str, ...]] | No
     q_low = query.lower()
     expansions: list[str] = []
     for term, synonyms in gloss.items():
-        if term in q_low:
+        if len(term) < 3:
+            continue
+        if re.search(r"(?<![\w\u0600-\u06FF])" + re.escape(term) + r"(?![\w\u0600-\u06FF])", q_low):
             expansions.extend(synonyms)
     if not expansions:
         return query

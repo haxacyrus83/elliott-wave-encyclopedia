@@ -6,8 +6,21 @@ pattern membership, or theoretical validity.
 """
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 import math
+
+
+def _parse_aware_datetime(value: Any, field: str) -> datetime:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be non-empty")
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        raise ValueError(f"{field} must be a valid ISO-8601 timestamp") from None
+    if dt.tzinfo is None:
+        raise ValueError(f"{field} must be timezone-aware")
+    return dt
 
 
 def _number(value: Any, field: str) -> float:
@@ -57,16 +70,15 @@ def segment_monowaves(confirmed_pivots: list[dict[str, Any]]) -> dict[str, Any]:
 
         pt = pivot.get("pivot_timestamp")
         ct = pivot.get("confirmation_timestamp")
-        if not isinstance(pt, str) or not pt.strip():
-            raise ValueError(f"pivot {i} pivot_timestamp must be non-empty")
-        if not isinstance(ct, str) or not ct.strip():
-            raise ValueError(f"pivot {i} confirmation_timestamp must be non-empty")
+        pt_dt = _parse_aware_datetime(pt, f"pivot {i} pivot_timestamp")
+        _parse_aware_datetime(ct, f"pivot {i} confirmation_timestamp")
         price = _number(pivot.get("price"), f"pivot {i} price")
         if price <= 0:
             raise ValueError(f"pivot {i} price must be positive")
 
         normalized.append({
             "kind": kind, "pivot_index": pi, "pivot_timestamp": pt,
+            "pivot_dt": pt_dt,
             "confirmation_index": ci, "confirmation_timestamp": ct,
             "price": price,
         })
@@ -79,7 +91,7 @@ def segment_monowaves(confirmed_pivots: list[dict[str, Any]]) -> dict[str, Any]:
             raise ValueError("pivot indices must be strictly increasing")
         if current["confirmation_index"] < previous["confirmation_index"]:
             raise ValueError("confirmation indices must not move backwards")
-        if current["pivot_timestamp"] <= previous["pivot_timestamp"]:
+        if current["pivot_dt"] <= previous["pivot_dt"]:
             raise ValueError("pivot timestamps must be strictly increasing")
 
     waves: list[dict[str, Any]] = []

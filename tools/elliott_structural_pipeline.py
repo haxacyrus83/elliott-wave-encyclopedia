@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Integrated deterministic Elliott Wave & NEoWave structural pipeline.
 
-Connects OHLCV integrity gating, causal pivot detection, monowave
-segmentation, school-isolated rule checks, alternative candidate tracking,
-and deterministic invalidation levels under the Chapter 70/73 data contract.
+Connects DataAdapter normalization, OHLCV integrity gating, causal pivot
+detection, monowave segmentation, school-isolated rule engines, optional
+recursive multidegree grammar checks, tie-preserving scenario ranking, and
+deterministic invalidation levels under the Chapter 70/73 data contract.
 """
 from __future__ import annotations
 
@@ -11,9 +12,9 @@ import hashlib
 import json
 import sys
 import uuid
+from pathlib import Path
 from typing import Any
 
-from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
@@ -21,10 +22,12 @@ if str(ROOT_DIR) not in sys.path:
 from tools.classical_correction_screen import screen_classical_correction
 from tools.classical_impulse_checks import evaluate_standard_impulse
 from tools.classical_triangle_screen import screen_triangle
+from tools.data_adapter import normalize_ohlcv_bars
 from tools.monowave_engine import segment_monowaves
-from tools.neo_wave_source_diagnostics import qow12_zigzag_b_duration, qow509
-from tools.ohlcv_integrity_gate import parse_time, validate_ohlcv
+from tools.ohlcv_integrity_gate import parse_time
 from tools.pivot_engine import directional_change_pivots
+from tools.recursive_multidegree import validate_recursive_wave_tree
+from tools.rule_engine import evaluate_neowave_early_correction_precedence
 from tools.runtime_logging import reproducibility_manifest
 
 
@@ -74,18 +77,17 @@ def _build_wave_dicts(bars: list[dict[str, Any]], monowaves: list[dict[str, Any]
     return out
 
 
-
 def _rank_scenarios(scenarios: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    def score_tuple(s: dict[str, Any]) -> tuple[int, int, int, int]:
+    def score_tuple(s: dict[str, Any]) -> tuple[int, float, int, int, int]:
         rules = s.get("rules", [])
+        total = max(len(rules), 1)
         passes = sum(1 for r in rules if r.get("status") == "PASS")
         fails = sum(1 for r in rules if r.get("status") == "FAIL")
         unknowns = sum(1 for r in rules if r.get("status") == "UNKNOWN")
         span = len(s.get("monowave_ids", []))
-        return (passes, -fails, -unknowns, span)
+        return (1 if fails == 0 else 0, round(passes / total, 6), passes, -unknowns, span)
 
     ranked = sorted(scenarios, key=lambda s: (*score_tuple(s), s["scenario_id"]), reverse=True)
-    # Assign tie-preserving ranks
     last_score = None
     current_rank = 0
     for i, item in enumerate(ranked, start=1):
@@ -94,6 +96,7 @@ def _rank_scenarios(scenarios: list[dict[str, Any]]) -> list[dict[str, Any]]:
             current_rank = i
             last_score = sc
         item["rank"] = current_rank
+        item["tie_group"] = f"RANK_{current_rank}"
     return ranked
 
 
@@ -116,7 +119,7 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ValueError("input root must be a JSON object")
 
-    bars = data.get("bars")
+    raw_bars = data.get("bars")
     threshold_pct = data.get("threshold_pct", 3.0)
     price_scale = data.get("price_scale", "linear")
     wave3_measurement = data.get("wave3_measurement", "percentage")
@@ -124,15 +127,30 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
     market_type = data.get("market_type", "unspecified")
     schools = _normalize_schools(data.get("school_profiles"))
 
-    bar_hash = _canonical_hash({"bars": bars, "threshold_pct": threshold_pct, "schools": schools})
+    bar_hash = _canonical_hash({"bars": raw_bars, "threshold_pct": threshold_pct, "schools": schools})
     analysis_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"elliott-wave:{bar_hash}"))
 
-    quality = validate_ohlcv({
-        "bars": bars,
-        "interval_seconds": data.get("interval_seconds"),
-        "price_domain": data.get("price_domain", "positive"),
-    })
-    as_of = bars[-1].get("timestamp") if isinstance(bars, list) and bars and isinstance(bars[-1], dict) else None
+    if not isinstance(raw_bars, list):
+        snap = normalize_ohlcv_bars([], metadata={"price_scale": price_scale, "market_type": market_type})
+        quality = snap["data_quality"]
+        norm_bars: list[dict[str, Any]] = []
+    else:
+        snap = normalize_ohlcv_bars(
+            raw_bars,
+            metadata={
+                "instrument": data.get("instrument", "UNSPECIFIED"),
+                "venue": data.get("venue", "UNSPECIFIED"),
+                "timeframe": data.get("timeframe", "UNSPECIFIED"),
+                "price_scale": price_scale,
+                "market_type": market_type,
+                "price_domain": data.get("price_domain", "positive"),
+                "interval_seconds": data.get("interval_seconds"),
+            },
+        )
+        quality = snap["data_quality"]
+        norm_bars = snap["bars"]
+
+    as_of = norm_bars[-1].get("timestamp") if norm_bars and isinstance(norm_bars[-1], dict) else None
 
     base = {
         "analysis_id": analysis_id,
@@ -145,6 +163,7 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
             "price_scale": price_scale,
             "market_type": market_type,
             "bar_data_hash": bar_hash,
+            "normalized_data_hash": snap["normalized_data_hash"],
             "pivot_method": "close_based_directional_change",
             "pivot_parameters": {"threshold_pct": threshold_pct},
             "data_quality_status": quality["status"],
@@ -161,10 +180,11 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
             "monowaves": None,
             "scenarios": [],
             "rejected_scenarios": [],
+            "multidegree_validation": None,
             "reason": "OHLCV integrity gate blocked structural analysis",
         }
 
-    if len(bars) < 2:
+    if len(norm_bars) < 2:
         return {
             **base,
             "status": "UNKNOWN",
@@ -172,13 +192,18 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
             "monowaves": {"monowave_count": 0, "monowaves": []},
             "scenarios": [],
             "rejected_scenarios": [],
+            "multidegree_validation": None,
             "reason": "at least two bars are required for pivot detection",
         }
 
-    pivots_res = directional_change_pivots(bars, threshold_pct=threshold_pct)
+    pivots_res = directional_change_pivots(norm_bars, threshold_pct=threshold_pct)
     confirmed = pivots_res["confirmed_pivots"]
     monowaves_res = segment_monowaves(confirmed)
     monowaves = monowaves_res["monowaves"]
+
+    multidegree_res: dict[str, Any] | None = None
+    if isinstance(data.get("multidegree_groups"), list):
+        multidegree_res = validate_recursive_wave_tree(monowaves, data["multidegree_groups"])
 
     scenarios: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
@@ -192,7 +217,7 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
                 if window[0]["direction"] not in ("UP", "DOWN"):
                     continue
                 direction = "up" if window[0]["direction"] == "UP" else "down"
-                wave_dicts = _build_wave_dicts(bars, window)
+                wave_dicts = _build_wave_dicts(norm_bars, window)
                 imp = evaluate_standard_impulse({
                     "direction": direction,
                     "price_scale": price_scale,
@@ -213,7 +238,7 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
                     "rules": imp["checks"],
                     "invalidation": _impulse_invalidation(wave_dicts, direction, w2_policy),
                     "limitations": [
-                        "5-wave geometric hard rules only; W3 and W2/W4 internal subdivisions remain unverified",
+                        "5-wave geometric hard rules only; W3 and W2/W4 internal subdivisions remain unverified unless multidegree_groups supplied",
                     ],
                 }
                 idx += 1
@@ -236,20 +261,21 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
                 corr = screen_classical_correction(legs_payload)
                 for cand in corr.get("candidates", []):
                     a0 = window[0]["start_price"]
-                    da = window[0]["end_price"] - a0
+                    a1 = window[0]["end_price"]
+                    da = a1 - a0
                     inv = []
-                    if cand["candidate"] == "ZIGZAG_5_3_5":
+                    if cand["candidate"] == "ZIGZAG_5_3_5" and da != 0:
                         inv.append({
                             "rule_id": "ZIGZAG_B_WITHIN_A_ORIGIN",
                             "level": a0,
-                            "condition": f"wave_B_beyond_{a0}" if da != 0 else "UNSPECIFIED",
+                            "condition": f"wave_B_price {'>' if da < 0 else '<'} {a0}",
                         })
                     elif cand["candidate"] == "FLAT_3_3_5" and da != 0:
-                        min_b_level = a0 - 0.10 * da
+                        min_b_level = a0 + 0.10 * da
                         inv.append({
                             "rule_id": "FLAT_B_RETRACE_AT_LEAST_90_PERCENT",
                             "level": min_b_level,
-                            "condition": f"wave_B_retrace < 0.90 * wave_A ({min_b_level})",
+                            "condition": f"wave_B_retrace < 0.90 * wave_A ({'<' if da < 0 else '>'} {min_b_level})",
                         })
                     scenario = {
                         "scenario_id": f"C_CORR_{idx}",
@@ -300,7 +326,7 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
                 idx += 1
                 (rejected if tri.get("status") == "FAIL" else scenarios).append(scenario)
 
-    # NEOWAVE SCENARIOS (strictly isolated from CLASSICAL)
+    # NEOWAVE SCENARIOS (strictly isolated from CLASSICAL; uses rule_engine QOW509->QOW98->QOW12 precedence)
     if "NEOWAVE" in schools and len(monowaves) >= 3:
         for start_i in range(len(monowaves) - 2):
             wA, wB, wC = monowaves[start_i : start_i + 3]
@@ -309,31 +335,25 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
             dur_c = (parse_time(wC["end_timestamp"]) or 0) - (parse_time(wC["start_timestamp"]) or 0)
             pa = abs(wA["price_change"])
             pb = abs(wB["price_change"])
-            q509 = qow509({
+            prec = evaluate_neowave_early_correction_precedence({
                 "A_duration": dur_a,
                 "B_duration": dur_b,
                 "B_complete": True,
+                "C_duration": dur_c,
+                "C_complete": True,
                 "A_price_span": pa,
                 "B_price_span": pb,
             })
-            q12 = qow12_zigzag_b_duration({
-                "A_duration": dur_a,
-                "B_duration": dur_b,
-                "C_duration": dur_c,
-                "C_complete": True,
-            })
+            q12_rule = prec["rules"][2]
             scenarios.append({
                 "scenario_id": f"NW_CORR_{idx}",
                 "school": "NEOWAVE",
-                "pattern": q509.get("early_family_diagnostic", "UNKNOWN"),
+                "pattern": prec["resolved_candidate_family"],
                 "monowave_ids": [wA["monowave_id"], wB["monowave_id"], wC["monowave_id"]],
                 "causal_available_at_index": wC["causal_available_at_index"],
                 "status": "PROVISIONAL",
-                "hard_rule_summary": q12["status"],
-                "rules": [
-                    {"rule_id": q509["rule_id"], "status": q509["status"], "diagnostic": q509.get("early_family_diagnostic")},
-                    {"rule_id": q12["rule_id"], "status": q12["status"], "interpretation": q12.get("interpretation")},
-                ],
+                "hard_rule_summary": q12_rule["status"],
+                "rules": prec["rules"],
                 "invalidation": [
                     {
                         "rule_id": "NEOWAVE_ZIGZAG_B_DURATION_QOW12",
@@ -342,7 +362,7 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
                     }
                 ],
                 "limitations": [
-                    "NEoWave QOW509/QOW12/QOW98 diagnostics only; do not transfer to Classical Elliott",
+                    "NEoWave QOW509->QOW98->QOW12 precedence diagnostics only; do not transfer to Classical Elliott",
                 ],
             })
             idx += 1
@@ -354,9 +374,10 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
         "status": overall,
         "pivots": pivots_res,
         "monowaves": monowaves_res,
+        "multidegree_validation": multidegree_res,
         "scenarios": scenarios,
         "rejected_scenarios": rejected,
-        "manifest": reproducibility_manifest(Path(__file__).resolve().parents[1], data_hash=bar_hash),
+        "manifest": reproducibility_manifest(ROOT_DIR, data_hash=bar_hash),
     }
 
 
