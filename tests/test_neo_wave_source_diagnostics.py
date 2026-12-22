@@ -5,6 +5,12 @@ class TestQOW509(unittest.TestCase):
     def test_b_equal_a_keeps_flat_zigzag_possible(self):
         self.assertEqual(qow509({"A_duration":10,"B_duration":10})["early_family_diagnostic"],"FLAT_OR_ZIGZAG_REMAIN_POSSIBLE")
 
+
+    def test_qow509_incomplete_b_is_marked_provisional(self):
+        r=qow509({"A_duration":10,"B_duration":7,"B_complete":False})
+        self.assertEqual(r["B_completion_status"],"IN_PROGRESS")
+        self.assertIn("provisional",r["limitation"])
+
     def test_b_longer_a_keeps_flat_zigzag_possible(self):
         self.assertEqual(qow509({"A_duration":10,"B_duration":12})["early_family_diagnostic"],"FLAT_OR_ZIGZAG_REMAIN_POSSIBLE")
 
