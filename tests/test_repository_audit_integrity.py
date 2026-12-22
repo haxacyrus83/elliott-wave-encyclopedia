@@ -7,12 +7,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class TestRepositoryAuditIntegrity(unittest.TestCase):
     def test_numbered_chapter_inventory_is_contiguous_02_to_78(self):
-        expected = [f"{i:02d}" for i in range(2, 79)]
+        expected = [f"{i:02d}" for i in range(1, 79)]
         actual = sorted(
             p.name[:2] for p in ROOT.glob("[0-9][0-9] - *.md")
         )
         self.assertEqual(actual, expected)
-        self.assertFalse((ROOT / "01 -").exists())
+        self.assertTrue(any(p.name.startswith("01 - ") for p in ROOT.glob("01 - *.md")) )
 
     def test_schema_id_uses_canonical_repository(self):
         schema = json.loads((ROOT / "rules/elliott_rules.schema.json").read_text(encoding="utf-8"))
