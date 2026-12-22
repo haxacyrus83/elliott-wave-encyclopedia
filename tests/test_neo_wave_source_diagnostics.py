@@ -1,5 +1,5 @@
 import unittest
-from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical, qow12_zigzag_b_duration, qow24_triangle, qow852_nested_triangle, qow16_triangle_alternation, qow98_similarity_family
+from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical, qow12_zigzag_b_duration, qow24_triangle, qow852_nested_triangle, qow16_triangle_alternation, qow98_similarity_family, qow98_early_correction_diagnosis
 
 class TestQOW509(unittest.TestCase):
     def test_b_equal_a_keeps_flat_zigzag_possible(self):
@@ -168,11 +168,11 @@ class TestQOW98SimilarityFamily(unittest.TestCase):
         self.assertEqual(r["family_candidate"],"TRIANGLE_CANDIDATE")
 
     def test_all_dimensions_different_and_b_below_618_is_zigzag(self):
-        r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False,"A_price_span":100,"B_price_span":50})
+        r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False,"A_price_span":100,"B_price_span":50,"A_duration":10,"B_duration":12})
         self.assertEqual(r["family_candidate"],"ZIGZAG_CANDIDATE")
 
     def test_all_dimensions_different_and_b_at_618_is_flat(self):
-        r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False,"A_price_span":100,"B_price_span":61.8})
+        r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False,"A_price_span":100,"B_price_span":61.8,"A_duration":10,"B_duration":12})
         self.assertEqual(r["family_candidate"],"FLAT_CANDIDATE")
 
     def test_unknown_similarity_assessment_is_unknown(self):
@@ -182,5 +182,22 @@ class TestQOW98SimilarityFamily(unittest.TestCase):
     def test_missing_ab_spans_for_flat_zigzag_split_is_unknown(self):
         r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False})
         self.assertEqual(r["status"],"UNKNOWN")
+
+    def test_qow98_deep_b_shorter_time_excludes_flat_zigzag_and_triangle(self):
+        d={"price_similarity":False,"time_similarity":False,"complexity_similarity":False,
+           "A_price_span":100,"B_price_span":70,"A_duration":10,"B_duration":7}
+        r=qow98_similarity_family(d)
+        self.assertEqual(r["family_candidate"],"DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B")
+        self.assertIn("FLAT",qow98_early_correction_diagnosis(d)["excluded_families"])
+        self.assertIn("TRIANGLE",qow98_early_correction_diagnosis(d)["excluded_families"])
+
+    def test_qow98_shallow_b_shorter_time_does_not_force_zigzag(self):
+        d={"price_similarity":False,"time_similarity":False,"complexity_similarity":False,
+           "A_price_span":100,"B_price_span":50,"A_duration":10,"B_duration":7}
+        r=qow98_similarity_family(d)
+        self.assertEqual(r["family_candidate"],"TRIANGLE_DIAMETRIC_OR_SYMMETRICAL_CANDIDATES")
+
+    def test_qow98_early_diagnostic_requires_price_and_time_anchors(self):
+        self.assertEqual(qow98_early_correction_diagnosis({"A_duration":10})["status"],"UNKNOWN")
 
 if __name__=="__main__": unittest.main()
