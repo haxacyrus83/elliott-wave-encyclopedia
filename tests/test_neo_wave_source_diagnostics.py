@@ -183,4 +183,27 @@ class TestQOW98SimilarityFamily(unittest.TestCase):
         r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False})
         self.assertEqual(r["status"],"UNKNOWN")
 
+
+class TestRegressionGuards(unittest.TestCase):
+    def test_qow509_reconciles_early_family_when_qow98_fires(self):
+        r=qow509({"A_duration":10,"B_duration":7,"A_price_span":100,"B_price_span":61.8})
+        self.assertEqual(r["early_family_diagnostic"],"DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B")
+
+    def test_qow98_similarity_respects_qow98_shorter_duration_exclusion(self):
+        r=qow98_similarity_family({
+            "price_similarity":False,"time_similarity":False,"complexity_similarity":False,
+            "A_price_span":100,"B_price_span":61.8,"A_duration":10,"B_duration":7
+        })
+        self.assertEqual(r["family_candidate"],"DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B")
+
+    def test_qow98_similarity_rejects_int_booleans(self):
+        r=qow98_similarity_family({"price_similarity":1,"time_similarity":0,"complexity_similarity":0})
+        self.assertEqual(r["status"],"UNKNOWN")
+
+    def test_rare_pattern_rejects_non_bool_x_wave(self):
+        segs=[{"price_span":10,"duration":10,"monowave_count":3} for _ in range(7)]
+        r=qow3_diametric({"segments":segs,"has_x_wave":"yes"})
+        self.assertEqual(r["status"],"UNKNOWN")
+        self.assertEqual(r["rule_id"],"NEOWAVE_DIAMETRIC_SEVEN_LEGS")
+
 if __name__=="__main__": unittest.main()

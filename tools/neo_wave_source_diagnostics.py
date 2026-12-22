@@ -41,6 +41,7 @@ def qow509(data: dict[str,Any]) -> dict[str,Any]:
         price_ratio=pb/pa
         result["B_to_A_price_ratio"]=price_ratio
         if price_ratio>=0.618 and b<a:
+            result["early_family_diagnostic"]="DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B"
             result["deep_B_shorter_time_note"]="QOW 509's broad family filter is refined by QOW 98: Flat, Zigzag and Triangle are not forming; consider Diametric, Symmetrical, or the possibility that observed B is only subwave-a of a larger B."
             result["qow98_refined_family_diagnostic"]="DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B"
         result["38_2_percent_note"]="If B is approximately 38.2% of A in price, QOW 509 says a NEoWave Neutral Triangle requires B to take less time than A; QOW 98 says if B instead takes more time than A, Triangle is not forming and Zigzag may be forming. The sources supply no universal numeric tolerance for 'approximately'; assess manually."
@@ -102,10 +103,11 @@ def _pattern_geometry(data: dict[str,Any], expected_legs: int, family: str) -> d
     if not isinstance(segs,list) or len(segs)!=expected_legs:
         return {"status":"FAIL" if isinstance(segs,list) else "UNKNOWN",
                 "family":family,"reason":str(expected_legs)+" ordered segments required"}
-    if data.get("has_x_wave") is None:
+    has_x=data.get("has_x_wave")
+    if not isinstance(has_x,bool):
         x_status="UNKNOWN"
     else:
-        x_status="FAIL" if data.get("has_x_wave") is True else "PASS"
+        x_status="FAIL" if has_x else "PASS"
     if x_status=="FAIL":
         return {"status":"FAIL","family":family,"reason":"source-defined formation contains no X-wave"}
     dimensions=("duration","monowave_count") if family=="DIAMETRIC" else ("price_span","duration","monowave_count")
@@ -117,8 +119,10 @@ def _pattern_geometry(data: dict[str,Any], expected_legs: int, family: str) -> d
         else:
             ratios[dim]=[ratio_small_large(values[i],values[j])
                          for i in range(len(values)) for j in range(i+1,len(values))]
+    rule_id="NEOWAVE_DIAMETRIC_SEVEN_LEGS" if family=="DIAMETRIC" else "NEOWAVE_SYMMETRICAL_NINE_LEGS_QOW5"
     return {
         "status":"SCREENED" if x_status=="PASS" else "UNKNOWN",
+        "rule_id":rule_id,
         "family":family,"leg_count":expected_legs,"x_wave_status":x_status,
         "pairwise_similarity_ratios":ratios,
         "similarity_assessment":"UNQUANTIFIED_REVIEW_REQUIRED",
@@ -211,7 +215,7 @@ def qow16_triangle_alternation(data: dict[str,Any]) -> dict[str,Any]:
 def qow98_similarity_family(data: dict[str,Any]) -> dict[str,Any]:
     keys=("price_similarity","time_similarity","complexity_similarity")
     vals=[data.get(k) for k in keys]
-    if any(v not in (True,False) for v in vals):
+    if any(not isinstance(v,bool) for v in vals):
         return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"explicit human-assessed price/time/complexity similarity booleans required"}
     price,time,complexity=vals
     family=None
@@ -225,7 +229,11 @@ def qow98_similarity_family(data: dict[str,Any]) -> dict[str,Any]:
         a=positive(data.get("A_price_span")); b=positive(data.get("B_price_span"))
         if a is None or b is None:
             return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"A/B price spans required to separate Zigzag and Flat when all three similarity dimensions differ"}
-        family="ZIGZAG_CANDIDATE" if b/a<0.618 else "FLAT_CANDIDATE"
+        ad=positive(data.get("A_duration")); bd=positive(data.get("B_duration"))
+        if b/a>=0.618 and ad is not None and bd is not None and bd<ad:
+            family="DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B"
+        else:
+            family="ZIGZAG_CANDIDATE" if b/a<0.618 else "FLAT_CANDIDATE"
     if family is None:
         return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"this combination is not explicitly mapped by QOW98"}
     return {"status":"SCREENED","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98",
