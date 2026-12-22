@@ -3,7 +3,7 @@
 
 This module does NOT identify pivots, validate subwave grammar, determine degree,
 or prove that a complete five-wave structure is an Impulse. It only checks the
-four explicitly named constraints on already supplied wave boundaries/extremes.
+five explicitly named constraints on already supplied wave boundaries/extremes.
 """
 from __future__ import annotations
 import json
@@ -171,7 +171,7 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
     overall = "FAIL" if "FAIL" in statuses else ("UNKNOWN" if "UNKNOWN" in statuses else "PASS")
     return {
         "status": overall,
-        "interpretation": "PASS means only these four geometric checks pass; subwave grammar, parent position, degree, data quality and source-profile checks remain separate.",
+        "interpretation": "PASS means only these five geometric checks pass; subwave grammar, parent position, degree, data quality and source-profile checks remain separate.",
         "input_checks": input_checks,
         "checks": checks
     }
