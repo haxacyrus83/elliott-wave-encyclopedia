@@ -4,7 +4,7 @@
 این مسیر، Research & Training Lab را روی Google Colab اجرا می‌کند و از GitHub به‌عنوان منبع نسخه‌دار دانشنامه و کد استفاده می‌کند. Google Drive برای ذخیره داده‌ها و خروجی‌هاست. GitHub Actions تست‌های مخزن را اجرا می‌کند.
 
 ## سرویس‌های متصل در این مرحله
-- GitHub repository: `mb6226/elliott-wave-encyclopedia`
+- GitHub repository: `haxacyrus83/elliott-wave-encyclopedia`
 - Google Colab: از طریق Notebook داخل مخزن، با ورود دستی به حساب Google
 - Google Drive: Mount اختیاری داخل Colab
 - GitHub Actions: CI موجود مخزن
@@ -15,11 +15,11 @@
 ## اجرای Notebook
 1. برای بررسی داده و ساخت pivotهای کاندید، فایل `notebooks/01_elliott_wave_research_training_lab.ipynb` را باز کن.
 2. برای دستیار پرسش‌وپاسخ محلی بدون API، فایل `notebooks/02_elliott_local_rag_agent_no_api.ipynb` را باز کن. این Notebook مدل وزن‌باز `Qwen/Qwen3-1.7B` را در Runtime Colab بارگیری می‌کند؛ برای اجرای مناسب، GPU را از Runtime → Change runtime type انتخاب کن. دریافت مدل ممکن است چند گیگابایت دانلود داشته باشد و از سهمیه محاسباتی Colab استفاده می‌کند.
-2. در Colab گزینه Open in Colab را انتخاب کن؛ اگر مستقیم باز نشد، در Colab از File → Open notebook → GitHub استفاده کن و مخزن را انتخاب کن.
-3. سلول‌ها را از بالا به پایین اجرا کن.
-4. در سلول Drive، اگر می‌خواهی خروجی‌ها در Drive بمانند، `MOUNT_DRIVE = True` کن و مجوز Google را تایید کن.
-5. CSV دارای ستون‌های timestamp, open, high, low, close را بارگذاری کن. Timestamp باید timezone-aware باشد.
-6. نتیجه گیت کیفیت داده و نقاط چرخش کاندید را بررسی کن.
+3. در Colab گزینه Open in Colab را انتخاب کن؛ اگر مستقیم باز نشد، در Colab از File → Open notebook → GitHub استفاده کن و مخزن را انتخاب کن.
+4. سلول‌ها را از بالا به پایین اجرا کن.
+5. در سلول Drive، اگر می‌خواهی خروجی‌ها در Drive بمانند، `MOUNT_DRIVE = True` کن و مجوز Google را تایید کن.
+6. CSV دارای ستون‌های timestamp, open, high, low, close را بارگذاری کن. Timestamp باید timezone-aware باشد.
+7. نتیجه گیت کیفیت داده و نقاط چرخش کاندید را بررسی کن.
 
 ## آنچه بدون API انجام می‌شود
 - اجرای تست‌های واحد موجود.
