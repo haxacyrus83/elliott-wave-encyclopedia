@@ -24,5 +24,23 @@ class TestColabOpsRunner(unittest.TestCase):
             self.assertTrue((base / "drive" / "reports" / "ops_health_report.json").is_file())
 
 
+    def test_corrupted_backup_restore_recovers_gracefully(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = pathlib.Path(td)
+            drive = base / "drive"
+            drive.mkdir(parents=True, exist_ok=True)
+            (drive / "artifact_manifest.json").write_text('{"artifacts":{"reports/x.json":{"sha256":"deadbeef"}}}', encoding="utf-8")
+            (drive / "reports").mkdir(parents=True, exist_ok=True)
+            (drive / "reports" / "x.json").write_text('{"tampered": true}', encoding="utf-8")
+            rep = run_ops_cycle(
+                root=ROOT,
+                store_dir=base / "store",
+                backup_dir=drive,
+                run_unittest=False,
+                restore_first=True,
+            )
+            self.assertEqual(rep["restore"]["status"], "RESTORE_ERROR")
+            self.assertEqual(rep["status"], "PASS")
+
 if __name__ == "__main__":
     unittest.main()

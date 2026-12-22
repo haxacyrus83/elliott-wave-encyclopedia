@@ -36,8 +36,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install JSON Schema validator
-        run: python -m pip install "jsonschema>=4,<5"
+      - name: Install JSON Schema validator and verify package metadata
+        run: |
+          python -m pip install "jsonschema>=4,<5"
+          python -m pip install --no-build-isolation --no-deps -e .
       - name: Verify Python syntax
         run: python -m compileall -q tools tests
       - name: Validate JSON Schema
@@ -66,3 +68,11 @@ jobs:
         with:
           name: ops-health-report
           path: /tmp/ew_ci_artifacts/reports/ops_health_report.json
+      - name: Run automated market pipeline smoke test
+        run: python tools/automated_pipeline_runner.py --smoke-test --store-dir /tmp/ew_ci_market > market_smoke_report.json
+      - name: Upload market smoke report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-smoke-report
+          path: market_smoke_report.json

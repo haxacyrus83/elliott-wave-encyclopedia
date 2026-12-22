@@ -8,6 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 NOTEBOOKS = [
     ROOT / "notebooks" / "01_elliott_wave_research_training_lab.ipynb",
     ROOT / "notebooks" / "02_elliott_local_rag_agent_no_api.ipynb",
+    ROOT / "notebooks" / "03_elliott_gemini_rag_hybrid_agent.ipynb",
 ]
 
 

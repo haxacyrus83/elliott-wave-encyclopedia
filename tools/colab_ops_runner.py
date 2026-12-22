@@ -15,6 +15,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from tools.artifact_store import ArtifactStore
+from tools.automated_pipeline_runner import run_market_analysis_job, smoke_test_bars
 from tools.benchmark_runner import run_benchmark_suite
 from tools.knowledge_index import audit_knowledge_consistency, build_knowledge_index, save_knowledge_index
 from tools.runtime_logging import get_logger, reproducibility_manifest
@@ -28,6 +29,7 @@ def run_ops_cycle(
     backup_dir: Path | None = None,
     run_unittest: bool = True,
     restore_first: bool = False,
+    run_market_smoke: bool = True,
 ) -> dict[str, Any]:
     root = Path(root).resolve()
     store_dir = Path(store_dir)
@@ -36,17 +38,17 @@ def run_ops_cycle(
 
     restore_info: dict[str, Any] | None = None
     if restore_first and backup_dir is not None:
-        restore_info = store.restore_from_drive()
+        try:
+            restore_info = store.restore_from_drive()
+        except Exception as exc:
+            restore_info = {"status": "RESTORE_ERROR", "restored_count": 0, "reason": str(exc)}
+            logger.warning(f"Drive restore recovered with error: {exc}")
 
-    # 1. Knowledge index + consistency audit
     chunks = build_knowledge_index(root)
     idx_meta = save_knowledge_index(chunks, store_dir / "knowledge" / "knowledge_index.json")
     knowledge_audit = audit_knowledge_consistency(root)
-
-    # 2. Internal Markdown links
     link_errors = validate_tree(root)
 
-    # 3. Registry CLI + optional JSON Schema CLI
     reg_res = subprocess.run(
         [sys.executable, str(root / "tools" / "validate_rule_registry.py"), str(root / "rules" / "elliott_rules.v1.json")],
         cwd=root, capture_output=True, text=True,
@@ -56,14 +58,22 @@ def run_ops_cycle(
         sch_res = subprocess.run([sys.executable, str(root / "tools" / "validate_rule_schema.py")], cwd=root, capture_output=True, text=True)
         schema_status = "PASS" if sch_res.returncode == 0 else "FAIL"
 
-    # 4. Benchmark suite
     benchmark = run_benchmark_suite(root)
     store.save_artifact("reports", "benchmark_report", benchmark)
 
-    # 5. Training/eval dataset bundle
     dataset_meta = export_dataset_bundle(root, store_dir=store_dir, backup_dir=backup_dir)
 
-    # 6. Optional unittest suite
+    market_smoke: dict[str, Any] | None = None
+    if run_market_smoke:
+        market_smoke = run_market_analysis_job(
+            bars=smoke_test_bars(),
+            metadata={"instrument": "SMOKE_SYNTHETIC", "timeframe": "1d"},
+            threshold_pct=6.0,
+            store_dir=store_dir,
+            backup_dir=None,
+            job_name="ops_smoke",
+        )
+
     unittest_status = "SKIPPED"
     if run_unittest:
         ut = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], cwd=root, capture_output=True, text=True)
@@ -74,6 +84,7 @@ def run_ops_cycle(
         and reg_res.returncode == 0
         and schema_status in ("PASS", "SKIPPED_NO_JSONSCHEMA")
         and benchmark["all_passed"]
+        and (market_smoke is None or market_smoke["status"] == "PASS")
         and unittest_status in ("PASS", "SKIPPED")
     )
 
@@ -90,6 +101,11 @@ def run_ops_cycle(
             "pass_rate": benchmark["pass_rate"],
             "elapsed_ms": benchmark["elapsed_ms"],
         },
+        "market_smoke": {
+            "status": market_smoke["status"],
+            "multidegree_status": market_smoke["multidegree_status"],
+            "no_lookahead_verified": market_smoke["no_lookahead_verified"],
+        } if market_smoke else None,
         "dataset": {"record_count": dataset_meta["record_count"], "jsonl_sha256": dataset_meta["jsonl_sha256"]},
         "unittest": unittest_status,
         "manifest": reproducibility_manifest(root, data_hash=dataset_meta["jsonl_sha256"]),
