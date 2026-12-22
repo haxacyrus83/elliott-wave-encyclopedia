@@ -135,7 +135,7 @@ NEoWave candidate: مدت A=10، B=4، C=12.
 
 
 ### کنترل نسخه‌دار مدت B در NEoWave
-طبق QOW 12 (2005)، B زیگزاگ نباید از هر دو A و C کوتاه‌تر باشد. طبق QOW 509 (2008)، B کامل در Flat و Zigzag نباید از A کوتاه‌تر باشد. در پروفایل متأخر شرط دوم نیز اعمال شود؛ B ناقص با مدت فعلی کمتر از A هنوز UNKNOWN است. مثال A=10، B=8، C=6: شرط نخست PASS و شرط دوم FAIL. این قاعده کلاسیک نیست. مرجع: [فصل 67](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) و https://www.neowave.com/qow/qow-archive-509.asp .
+QOW 12 و QOW 509 دو شرط مستقل‌اند: QOW12 در Zigzag کامل، B را با هر دو A و C مقایسه می‌کند و فقط پس از تکمیل C اجرا می‌شود؛ QOW509 غربال زودهنگام مدت B در برابر A برای خانواده اصلاحی است، نه قانون «B کامل Flat/Zigzag». QOW98 نیز در B عمیق (حداقل 61.8% A) و کوتاه‌تر از A، Flat/Zigzag/Triangle را از غربال اولیه کنار می‌گذارد. مثال‌ها را طبق فصل 67 جداگانه حل کن؛ این قواعد کلاسیک نیستند. مرجع: [فصل 67](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) و https://www.neowave.com/qow/qow-archive-509.asp .
 
 
 ## بخش تکمیلی — آزمون‌های غربال محاسباتی اصلاحات کلاسیک
