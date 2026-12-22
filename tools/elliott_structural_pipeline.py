@@ -13,6 +13,11 @@ import sys
 import uuid
 from typing import Any
 
+from pathlib import Path
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 from tools.classical_correction_screen import screen_classical_correction
 from tools.classical_impulse_checks import evaluate_standard_impulse
 from tools.classical_triangle_screen import screen_triangle
