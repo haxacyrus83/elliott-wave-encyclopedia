@@ -17,8 +17,8 @@
 - 04 Impulse، 05 Diagonal، 06 Corrective، 07 Complex Corrections، 37–39
 - 08 Fibonacci، 10 Channeling، 35، 40–45
 - 12 Differential Diagnosis، 13 Alternative Counts، 14 Invalidation، 47–49
-- 18 Advanced NEoWave و ممیزی‌های 58–67
-- 68 Final Validation، 70 Reasoning Architecture، 71 Benchmark، 72 Casebook
+- 18 Advanced NEoWave، 51 Source Notes، 55–67 NEoWave Audits، 77 Triangle Taxonomy و 78 Diametric/Symmetrical
+- 57 Academic Quality، 68 Final Validation، 69 Diagnostic Matrix، 70 Reasoning Architecture، 71 Benchmark، 72 Casebook
 - 73 Rule Contract، 74 Data Integrity، 75 Empirical Validation
 - rules/elliott_rules.v1.json و ابزارهای tools/
 
