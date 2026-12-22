@@ -155,14 +155,14 @@ class ElliottRuleEngineTests(unittest.TestCase):
         self.assertEqual(r["diagnostic"]["status"],"SCREENED")
 
     def test_qow3_diametric_diagnostic_is_preserved(self):
-        legs=[{"price_span":10+i,"duration":5+i} for i in range(7)]
-        r=evaluate_rule("NEOWAVE_DIAMETRIC_SEVEN_LEGS","NEOWAVE",{"legs":legs},self.registry)
+        segments=[{"duration":5+i,"monowave_count":3+i} for i in range(7)]
+        r=evaluate_rule("NEOWAVE_DIAMETRIC_SEVEN_LEGS","NEOWAVE",{"segments":segments,"has_x_wave":False},self.registry)
         self.assertEqual(r["status"],"UNKNOWN")
         self.assertEqual(r["diagnostic"]["status"],"SCREENED")
 
     def test_qow5_symmetrical_diagnostic_is_preserved(self):
-        legs=[{"price_span":10+i,"duration":5+i} for i in range(9)]
-        r=evaluate_rule("NEOWAVE_SYMMETRICAL_NINE_LEGS_QOW5","NEOWAVE",{"legs":legs},self.registry)
+        segments=[{"price_span":10+i,"duration":5+i,"monowave_count":3+i} for i in range(9)]
+        r=evaluate_rule("NEOWAVE_SYMMETRICAL_NINE_LEGS_QOW5","NEOWAVE",{"segments":segments,"has_x_wave":False},self.registry)
         self.assertEqual(r["status"],"UNKNOWN")
         self.assertEqual(r["diagnostic"]["status"],"SCREENED")
 
