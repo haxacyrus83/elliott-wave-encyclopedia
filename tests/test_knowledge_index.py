@@ -5,6 +5,8 @@ from tools.knowledge_index import (
     audit_knowledge_consistency,
     build_knowledge_index,
     search_knowledge,
+    load_knowledge_index,
+    save_knowledge_index,
     verify_citations,
 )
 
@@ -50,6 +52,30 @@ class TestKnowledgeIndex(unittest.TestCase):
         self.assertNotIn("CLASSIC_FLAT_INTERNAL_STRUCTURE", audit["unimplemented_or_untagged_tool_rule_ids"])
         self.assertEqual(audit["unimplemented_or_untagged_tool_rule_ids"], [])
 
+
+    def test_bilingual_persian_query_retrieves_english_rules(self):
+        hits = search_knowledge(self.chunks, "همپوشانی موج ۴ ایمپالس کلاسیک", school="CLASSICAL", top_k=5)
+        self.assertTrue(len(hits) >= 1)
+
+    def test_cross_school_citation_leakage_is_flagged(self):
+        leak = verify_citations(
+            ROOT,
+            ["78 - NEoWave Diametric and Symmetrical Structures.md"],
+            ["NEOWAVE_DIAMETRIC_SEVEN_LEGS"],
+            expected_school="CLASSICAL",
+        )
+        self.assertEqual(leak["status"], "FAIL")
+        self.assertIn("NEOWAVE_DIAMETRIC_SEVEN_LEGS", leak["cross_school_rule_ids"])
+        self.assertIn("78 - NEoWave Diametric and Symmetrical Structures.md", leak["cross_school_paths"])
+
+    def test_save_and_load_knowledge_index_roundtrip(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "idx.json"
+            meta = save_knowledge_index(self.chunks[:10], p)
+            self.assertEqual(meta["chunk_count"], 10)
+            loaded = load_knowledge_index(p)
+            self.assertEqual(len(loaded), 10)
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,22 +2,30 @@
 """Source-grounded Markdown + Rule Registry indexer and consistency auditor.
 
 Zero external API or paid model required. Preserves chapter provenance,
-strictly separates Classical and NEoWave knowledge, and audits unpinned
-sources and unimplemented rule IDs.
+strictly separates Classical and NEoWave knowledge, expands Persian/English
+domain terms using Chapter 50, persists/reloads index artifacts, and audits
+cross-school citation leakage, unpinned sources, and unimplemented rule IDs.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import os
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 TOKEN_RE = re.compile(r"[\w\u0600-\u06FF]+", re.UNICODE)
 RULE_ID_RE = re.compile(r"\b(?:CLASSIC|NEOWAVE)_[A-Z0-9_]+\b")
 HEADING_RE = re.compile(r"^(#{1,3})\s+(.+?)\s*$")
+TABLE_ROW_RE = re.compile(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|")
 
 NEOWAVE_CHAPTER_PREFIXES = (
     "18 -", "51 -", "55 -", "56 -", "57 -", "58 -", "59 -", "60 -",
@@ -26,6 +34,22 @@ NEOWAVE_CHAPTER_PREFIXES = (
 CLASSICAL_CHAPTER_PREFIXES = (
     "04 -", "05 -", "06 -", "07 -", "37 -", "38 -", "39 -", "42 -",
 )
+
+CORE_BILINGUAL_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "impulse": ("ایمپالس", "موج شتابدار", "جنبشی"),
+    "diagonal": ("مورب", "قطری", "دیاگونال"),
+    "zigzag": ("زیگزاگ",),
+    "flat": ("تخت", "فلت"),
+    "triangle": ("مثلث",),
+    "overlap": ("همپوشانی", "تداخل"),
+    "invalidation": ("ابطال", "نقض"),
+    "degree": ("درجه",),
+    "monowave": ("مونوموج", "تک موج"),
+    "diametric": ("دیامتریک",),
+    "symmetrical": ("متقارن",),
+    "neutral": ("خنثی",),
+    "retracement": ("اصلاح", "بازگشت"),
+}
 
 
 def _tokenize(text: str) -> list[str]:
@@ -45,6 +69,38 @@ def classify_markdown_school(rel_path: str) -> str:
     if name.startswith(CLASSICAL_CHAPTER_PREFIXES):
         return "CLASSICAL"
     return "GENERAL"
+
+
+def load_bilingual_glossary(root: Path = ROOT_DIR) -> dict[str, tuple[str, ...]]:
+    glossary: dict[str, set[str]] = {k: set(v) for k, v in CORE_BILINGUAL_SYNONYMS.items()}
+    for k, vals in CORE_BILINGUAL_SYNONYMS.items():
+        for v in vals:
+            glossary.setdefault(v, set()).add(k)
+
+    g_path = Path(root) / "50 - Bilingual Elliott Glossary.md"
+    if g_path.is_file():
+        for line in g_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = TABLE_ROW_RE.match(line.strip())
+            if not m:
+                continue
+            left, right = m.group(1).strip().lower(), m.group(2).strip().lower()
+            if not left or not right or left.startswith("---") or "english" in left or "اصطلاح" in left:
+                continue
+            glossary.setdefault(left, set()).add(right)
+            glossary.setdefault(right, set()).add(left)
+    return {k: tuple(sorted(v)) for k, v in glossary.items()}
+
+
+def expand_bilingual_query(query: str, glossary: dict[str, tuple[str, ...]] | None = None) -> str:
+    gloss = glossary or load_bilingual_glossary(ROOT_DIR)
+    q_low = query.lower()
+    expansions: list[str] = []
+    for term, synonyms in gloss.items():
+        if term in q_low:
+            expansions.extend(synonyms)
+    if not expansions:
+        return query
+    return query + " " + " ".join(sorted(set(expansions)))
 
 
 def build_knowledge_index(root: Path) -> list[dict[str, Any]]:
@@ -116,16 +172,40 @@ def build_knowledge_index(root: Path) -> list[dict[str, Any]]:
     return chunks
 
 
+def save_knowledge_index(chunks: list[dict[str, Any]], path: Path) -> dict[str, Any]:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw_chunks = json.dumps(chunks, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    digest = hashlib.sha256(raw_chunks).hexdigest()
+    payload = {"schema_version": "knowledge-index.v1", "chunk_count": len(chunks), "sha256": digest, "chunks": chunks}
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+    return {"path": str(path), "chunk_count": len(chunks), "sha256": digest}
+
+
+def load_knowledge_index(path: Path) -> list[dict[str, Any]]:
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    chunks = payload.get("chunks", [])
+    raw_chunks = json.dumps(chunks, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if hashlib.sha256(raw_chunks).hexdigest() != payload.get("sha256"):
+        raise ValueError("knowledge index checksum mismatch")
+    return chunks
+
+
 def search_knowledge(
     chunks: list[dict[str, Any]],
     query: str,
     school: str | None = None,
     strict_school: bool = False,
     top_k: int = 5,
+    bilingual_expand: bool = True,
+    glossary: dict[str, tuple[str, ...]] | None = None,
 ) -> list[dict[str, Any]]:
     if school is not None and school not in ("CLASSICAL", "NEOWAVE"):
         raise ValueError("school must be CLASSICAL, NEOWAVE, or None")
-    q_tokens = _tokenize(query)
+    effective_query = expand_bilingual_query(query, glossary) if bilingual_expand else query
+    q_tokens = _tokenize(effective_query)
     if not q_tokens:
         return []
 
@@ -172,18 +252,37 @@ def verify_citations(
     root: Path,
     cited_paths: list[str],
     cited_rule_ids: list[str],
+    expected_school: str | None = None,
 ) -> dict[str, Any]:
+    if expected_school is not None and expected_school not in ("CLASSICAL", "NEOWAVE"):
+        raise ValueError("expected_school must be CLASSICAL, NEOWAVE, or None")
     root = root.resolve()
     reg = json.loads((root / "rules" / "elliott_rules.v1.json").read_text(encoding="utf-8"))
-    valid_rules = {r["rule_id"] for r in reg.get("rules", [])}
+    rule_schools = {r["rule_id"]: r["school"] for r in reg.get("rules", [])}
     valid_md = {p.name for p in root.glob("*.md")} | {"rules/elliott_rules.v1.json", "rules/elliott_rules.schema.json"}
 
     missing_paths = [p for p in cited_paths if p not in valid_md and not (root / p).is_file()]
-    missing_rules = [r for r in cited_rule_ids if r not in valid_rules]
+    missing_rules = [r for r in cited_rule_ids if r not in rule_schools]
+
+    cross_school_rules: list[str] = []
+    cross_school_paths: list[str] = []
+    if expected_school is not None:
+        for r in cited_rule_ids:
+            if r in rule_schools and rule_schools[r] != expected_school:
+                cross_school_rules.append(r)
+        for p in cited_paths:
+            if p in valid_md and p.endswith(".md"):
+                p_school = classify_markdown_school(p)
+                if p_school in ("CLASSICAL", "NEOWAVE") and p_school != expected_school:
+                    cross_school_paths.append(p)
+
+    failed = bool(missing_paths or missing_rules or cross_school_rules or cross_school_paths)
     return {
-        "status": "FAIL" if (missing_paths or missing_rules) else "PASS",
+        "status": "FAIL" if failed else "PASS",
         "hallucinated_paths": missing_paths,
         "hallucinated_rule_ids": missing_rules,
+        "cross_school_rule_ids": cross_school_rules,
+        "cross_school_paths": cross_school_paths,
     }
 
 
@@ -199,6 +298,7 @@ def audit_knowledge_consistency(root: Path) -> dict[str, Any]:
 
     unpinned_rules = []
     unimplemented_rules = []
+    ambiguities = []
     by_status: Counter[str] = Counter()
     for r in rules:
         rid = r["rule_id"]
@@ -208,14 +308,20 @@ def audit_knowledge_consistency(root: Path) -> dict[str, Any]:
             unpinned_rules.append(rid)
         if rid not in combined_tools:
             unimplemented_rules.append(rid)
+        exc_joined = " ".join(r.get("exceptions", [])).lower()
+        if "inconsistency" in exc_joined or "unsettled" in exc_joined or "ambig" in exc_joined:
+            ambiguities.append(rid)
 
     md_files = sorted(root.glob("*.md"))
+    glossary = load_bilingual_glossary(root)
     return {
         "markdown_chapter_count": len(md_files),
         "total_registry_rules": len(rules),
         "verification_breakdown": dict(by_status),
         "unpinned_source_rules": unpinned_rules,
         "unimplemented_or_untagged_tool_rule_ids": unimplemented_rules,
+        "known_source_ambiguity_rules": ambiguities,
+        "bilingual_glossary_terms": len(glossary),
     }
 
 

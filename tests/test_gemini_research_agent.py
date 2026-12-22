@@ -5,7 +5,7 @@ import re
 import tempfile
 import unittest
 
-from tools.gemini_research_agent import critique_analyst_count, run_hybrid_research_agent
+from tools.gemini_research_agent import GeminiQuotaGuard, critique_analyst_count, run_hybrid_research_agent
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 NB3 = ROOT / "notebooks" / "03_elliott_gemini_rag_hybrid_agent.ipynb"
@@ -112,6 +112,50 @@ class TestGeminiResearchAgent(unittest.TestCase):
                 self.assertFalse(re.search(r"(?m)^\s*[%!]", src), msg=f"Magic found in cell {i}")
                 ast.parse(src, filename=f"{NB3.name}-cell-{i}")
 
+
+    def test_quota_guard_retries_429_and_enforces_cap(self):
+        attempts = {"n": 0}
+        def flaky():
+            attempts["n"] += 1
+            if attempts["n"] == 1:
+                raise RuntimeError("429 RESOURCE_EXHAUSTED")
+            return "See `04 - Impulse Wave Mastery.md`"
+        guard = GeminiQuotaGuard(max_live_calls=2, max_retries=1, sleep_fn=lambda _: None)
+        out = guard.execute(flaky)
+        self.assertIn("04 - Impulse Wave Mastery.md", out)
+        with self.assertRaises(RuntimeError):
+            guard.execute(lambda: "blocked")
+
+    def test_structured_json_mode_and_cross_school_audit(self):
+        def json_caller(prompt, system_prompt, model_name, api_key):
+            return json.dumps({
+                "school": "CLASSICAL",
+                "summary": "Cross-school test",
+                "cited_paths": ["78 - NEoWave Diametric and Symmetrical Structures.md"],
+                "cited_rule_ids": ["NEOWAVE_DIAMETRIC_SEVEN_LEGS"],
+                "invalidation_levels": [],
+                "uncertainty_notes": [],
+            })
+        res = run_hybrid_research_agent(
+            question="Impulse check",
+            root=ROOT,
+            school="CLASSICAL",
+            use_gemini=True,
+            api_key="dummy-key",
+            gemini_caller=json_caller,
+            structured_json=True,
+        )
+        self.assertIsInstance(res["structured_answer"], dict)
+        self.assertEqual(res["citation_audit"]["status"], "FAIL")
+        self.assertIn("NEOWAVE_DIAMETRIC_SEVEN_LEGS", res["citation_audit"]["cross_school_rule_ids"])
+
+    def test_critique_analyst_count_supports_rule_and_multidegree_modes(self):
+        res_rule = critique_analyst_count({
+            "school": "CLASSICAL",
+            "rule_id": "NEOWAVE_ZIGZAG_B_DURATION_QOW12",
+            "payload": {},
+        }, root=ROOT)
+        self.assertEqual(res_rule["status"], "NOT_APPLICABLE")
 
 if __name__ == "__main__":
     unittest.main()

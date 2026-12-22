@@ -1,5 +1,5 @@
 import unittest
-from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical, qow12_zigzag_b_duration, qow24_triangle, qow852_nested_triangle, qow16_triangle_alternation, qow98_similarity_family
+from tools.neo_wave_source_diagnostics import qow509, qow78_32, qow3_diametric, qow5_symmetrical, qow12_zigzag_b_duration, qow24_triangle, qow852_nested_triangle, qow16_triangle_alternation, qow98_similarity_family, qow32_complexity, qow98_early_correction
 
 class TestQOW509(unittest.TestCase):
     def test_b_equal_a_keeps_flat_zigzag_possible(self):
@@ -205,5 +205,20 @@ class TestRegressionGuards(unittest.TestCase):
         r=qow3_diametric({"segments":segs,"has_x_wave":"yes"})
         self.assertEqual(r["status"],"UNKNOWN")
         self.assertEqual(r["rule_id"],"NEOWAVE_DIAMETRIC_SEVEN_LEGS")
+
+    def test_qow32_complexity_standalone_pass_fail_unknown(self):
+        self.assertEqual(qow32_complexity({"group_1":{"monowave_count":3},"group_2":{"monowave_count":9}})["status"],"PASS")
+        self.assertEqual(qow32_complexity({"group_1":{"monowave_count":3},"group_2":{"monowave_count":12}})["status"],"FAIL")
+        self.assertEqual(qow32_complexity({"group_1":{"monowave_count":2.5},"group_2":{"monowave_count":8}})["status"],"UNKNOWN")
+
+    def test_qow98_early_correction_standalone_pass_not_applicable_unknown(self):
+        r_pass=qow98_early_correction({"A_duration":10,"B_duration":7,"A_price_span":100,"B_price_span":61.8})
+        self.assertEqual(r_pass["status"],"PASS")
+        self.assertEqual(r_pass["rule_id"],"NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98")
+        self.assertEqual(r_pass["excluded_families"],["FLAT","ZIGZAG","TRIANGLE"])
+        r_na=qow98_early_correction({"A_duration":10,"B_duration":12,"A_price_span":100,"B_price_span":38.2})
+        self.assertEqual(r_na["status"],"NOT_APPLICABLE")
+        self.assertIn("qualitative_38_2_note",r_na)
+        self.assertEqual(qow98_early_correction({"A_duration":10})["status"],"UNKNOWN")
 
 if __name__=="__main__": unittest.main()

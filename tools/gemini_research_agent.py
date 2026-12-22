@@ -3,8 +3,8 @@
 
 Deterministic structural checks, invalidation calculation, and school-isolated
 knowledge retrieval always execute locally in Python first. Gemini API calls
-are strictly optional, lazily imported, cached by SHA-256, and verified against
-repository citations to catch hallucinated chapters or rule IDs.
+are strictly optional, lazily imported, rate-limited, cached by SHA-256, and
+verified against repository citations to catch hallucinated or cross-school claims.
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Callable
 
@@ -22,9 +23,53 @@ if str(ROOT_DIR) not in sys.path:
 
 from tools.elliott_structural_pipeline import run_structural_pipeline
 from tools.knowledge_index import build_knowledge_index, search_knowledge, verify_citations
+from tools.recursive_multidegree import validate_recursive_wave_tree
+from tools.rule_engine import evaluate_rule
+from tools.runtime_logging import redact_secrets, reproducibility_manifest
 
 RULE_ID_RE = re.compile(r"\b(?:CLASSIC|NEOWAVE)_[A-Z0-9_]+\b")
 MD_CITE_RE = re.compile(r"""(?:\b[0-9]{2}\s-\s[^,\]`\n"']+?\.md|Elliott Wave Encyclopedia FA\.md|README\.md)""")
+
+
+class GeminiQuotaGuard:
+    """Protects free-tier Gemini API usage with call caps and backoff retries."""
+
+    def __init__(
+        self,
+        max_live_calls: int = 10,
+        min_interval_seconds: float = 0.0,
+        max_retries: int = 2,
+        sleep_fn: Callable[[float], None] = time.sleep,
+    ) -> None:
+        self.max_live_calls = max_live_calls
+        self.min_interval_seconds = min_interval_seconds
+        self.max_retries = max_retries
+        self.sleep_fn = sleep_fn
+        self.live_calls = 0
+        self._last_call_ts = 0.0
+
+    def execute(self, fn: Callable[[], str]) -> str:
+        if self.live_calls >= self.max_live_calls:
+            raise RuntimeError(f"GeminiQuotaGuard: max_live_calls ({self.max_live_calls}) reached")
+        if self.min_interval_seconds > 0 and self._last_call_ts > 0:
+            elapsed = time.monotonic() - self._last_call_ts
+            if elapsed < self.min_interval_seconds:
+                self.sleep_fn(self.min_interval_seconds - elapsed)
+
+        last_exc: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                self.live_calls += 1
+                self._last_call_ts = time.monotonic()
+                return fn()
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc).lower()
+                is_transient = ("429" in msg) or ("rate" in msg) or ("resource_exhausted" in msg) or ("503" in msg)
+                if not is_transient or attempt >= self.max_retries:
+                    raise
+                self.sleep_fn(float(2 ** attempt))
+        raise RuntimeError(str(last_exc))
 
 
 def _cache_key(payload: dict[str, Any]) -> str:
@@ -47,7 +92,9 @@ def _save_cache(cache_path: Path | None, cache: dict[str, Any]) -> None:
     if cache_path is None:
         return
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp = cache_path.with_name(f".{cache_path.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(redact_secrets(cache), ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(cache_path)
 
 
 def _extract_citations(text: str) -> tuple[list[str], list[str]]:
@@ -58,24 +105,32 @@ def _extract_citations(text: str) -> tuple[list[str], list[str]]:
         r"|README\.md)"
         r"(?=\s|[,.;:)\]}]|$)"
     )
-
     paths = sorted(set(pattern.findall(text)))
     rules = sorted(set(RULE_ID_RE.findall(text)))
     return paths, rules
 
 
-def _default_gemini_caller(prompt: str, system_prompt: str, model_name: str, api_key: str) -> str:
+def _default_gemini_caller(
+    prompt: str,
+    system_prompt: str,
+    model_name: str,
+    api_key: str,
+    structured_json: bool = False,
+) -> str:
     from google import genai
     from google.genai import types
 
     client = genai.Client(api_key=api_key)
+    cfg_kwargs: dict[str, Any] = {
+        "system_instruction": system_prompt,
+        "temperature": 0.1,
+    }
+    if structured_json:
+        cfg_kwargs["response_mime_type"] = "application/json"
     response = client.models.generate_content(
         model=model_name,
         contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=system_prompt,
-            temperature=0.1,
-        ),
+        config=types.GenerateContentConfig(**cfg_kwargs),
     )
     return (response.text or "").strip()
 
@@ -92,7 +147,10 @@ def run_hybrid_research_agent(
     api_key: str | None = None,
     cache_path: Path | None = None,
     gemini_caller: Callable[[str, str, str, str], str] | None = None,
+    quota_guard: GeminiQuotaGuard | None = None,
+    structured_json: bool = False,
 ) -> dict[str, Any]:
+    t0 = time.monotonic()
     if not isinstance(question, str) or not question.strip():
         raise ValueError("question must be a non-empty string")
     if school is not None and school not in ("CLASSICAL", "NEOWAVE"):
@@ -133,6 +191,7 @@ def run_hybrid_research_agent(
             "active_scenarios": [
                 {
                     "scenario_id": s["scenario_id"],
+                    "rank": s.get("rank"),
                     "school": s["school"],
                     "pattern": s["pattern"],
                     "hard_rule_summary": s["hard_rule_summary"],
@@ -149,6 +208,12 @@ def run_hybrid_research_agent(
         "separate. Never invent rule IDs, citations, prices, or confidence percentages. "
         "Cite exact markdown filenames and rule IDs. State UNKNOWN when evidence is insufficient."
     )
+    if structured_json:
+        system_prompt += (
+            " Return valid JSON with keys: school, summary, cited_paths, cited_rule_ids, "
+            "invalidation_levels, uncertainty_notes."
+        )
+
     prompt_payload = {
         "question": question,
         "school_filter": school or "BOTH_SEPARATED",
@@ -157,12 +222,18 @@ def run_hybrid_research_agent(
     }
     prompt_text = json.dumps(prompt_payload, ensure_ascii=False, indent=2)
 
-    key = _cache_key({"model": model_name, "system": system_prompt, "prompt": prompt_payload})
+    key = _cache_key({
+        "model": model_name,
+        "structured_json": structured_json,
+        "system": system_prompt,
+        "prompt": prompt_payload,
+    })
     cache = _load_cache(cache_path)
 
     llm_mode = "OFFLINE_DETERMINISTIC_ONLY"
     cache_hit = False
     answer_text = ""
+    guard_error: str | None = None
 
     if use_gemini:
         if key in cache:
@@ -174,11 +245,24 @@ def run_hybrid_research_agent(
             if not resolved_key:
                 llm_mode = "GEMINI_SKIPPED_NO_API_KEY"
             else:
-                caller = gemini_caller or _default_gemini_caller
-                answer_text = caller(prompt_text, system_prompt, model_name, resolved_key)
-                llm_mode = "GEMINI_API_LIVE"
-                cache[key] = {"model": model_name, "answer": answer_text}
-                _save_cache(cache_path, cache)
+                guard = quota_guard or GeminiQuotaGuard()
+                try:
+                    if gemini_caller is not None:
+                        answer_text = guard.execute(
+                            lambda: gemini_caller(prompt_text, system_prompt, model_name, resolved_key)
+                        )
+                    else:
+                        answer_text = guard.execute(
+                            lambda: _default_gemini_caller(
+                                prompt_text, system_prompt, model_name, resolved_key, structured_json=structured_json
+                            )
+                        )
+                    llm_mode = "GEMINI_API_LIVE"
+                    cache[key] = {"model": model_name, "answer": answer_text}
+                    _save_cache(cache_path, cache)
+                except Exception as exc:
+                    guard_error = str(exc)
+                    llm_mode = "GEMINI_QUOTA_OR_API_FALLBACK"
 
     if not answer_text:
         cited_list = ", ".join(sorted({s["source_path"] for s in compact_sources})) or "NONE"
@@ -193,18 +277,42 @@ def run_hybrid_research_agent(
                 f"rejected={compact_structural['rejected_count']}."
             )
 
+    structured_parsed = None
+    if structured_json:
+        try:
+            structured_parsed = json.loads(answer_text)
+        except Exception:
+            structured_parsed = None
+
     cited_paths, cited_rules = _extract_citations(answer_text)
-    citation_audit = verify_citations(root, cited_paths, cited_rules)
+    if isinstance(structured_parsed, dict):
+        cited_paths = sorted(set(cited_paths) | {str(x) for x in structured_parsed.get("cited_paths", []) if isinstance(x, str)})
+        cited_rules = sorted(set(cited_rules) | {str(x) for x in structured_parsed.get("cited_rule_ids", []) if isinstance(x, str)})
+
+    citation_audit = verify_citations(root, cited_paths, cited_rules, expected_school=school)
+    latency_ms = round((time.monotonic() - t0) * 1000.0, 2)
 
     return {
         "question": question,
         "school": school or "BOTH_SEPARATED",
         "llm_mode": llm_mode,
         "cache_hit": cache_hit,
+        "guard_error": guard_error,
         "answer": answer_text,
+        "structured_answer": structured_parsed,
         "retrieved_sources": compact_sources,
         "deterministic_pipeline": structural,
         "citation_audit": citation_audit,
+        "telemetry": {
+            "latency_ms": latency_ms,
+            "retrieved_count": len(compact_sources),
+            "cache_hit": cache_hit,
+        },
+        "manifest": reproducibility_manifest(
+            root,
+            data_hash=(structural or {}).get("data_snapshot", {}).get("bar_data_hash"),
+            model_name=model_name if use_gemini else None,
+        ),
     }
 
 
@@ -212,14 +320,40 @@ def critique_analyst_count(
     analyst_claim: dict[str, Any],
     root: Path = ROOT_DIR,
 ) -> dict[str, Any]:
-    """Deterministic training-mode critique for supervised analyst wave counts."""
+    """Deterministic training/validation critique for analyst wave counts and hierarchies."""
     school = analyst_claim.get("school")
     if school not in ("CLASSICAL", "NEOWAVE"):
         return {"status": "UNKNOWN", "reason": "analyst_claim.school must be CLASSICAL or NEOWAVE"}
+
+    chunks = build_knowledge_index(root)
+
+    # Mode 1: Specific rule claim evaluation
+    if "rule_id" in analyst_claim and "payload" in analyst_claim:
+        res = evaluate_rule(analyst_claim["rule_id"], analyst_claim["payload"], school=school, root=root)
+        guidance = search_knowledge(chunks, f"{school} {analyst_claim['rule_id']}", school=school, top_k=3)
+        return {
+            "status": res["status"],
+            "school": school,
+            "rule_evaluation": res,
+            "grounded_references": [{"source_path": g["source_path"], "section_title": g["section_title"]} for g in guidance],
+        }
+
+    # Mode 2: Recursive multidegree monowave tree evaluation
+    if "monowaves" in analyst_claim and "groups" in analyst_claim:
+        tree_res = validate_recursive_wave_tree(analyst_claim["monowaves"], analyst_claim["groups"])
+        guidance = search_knowledge(chunks, f"{school} multidegree impulse subdivision", school=school, top_k=3)
+        return {
+            "status": tree_res["status"],
+            "school": school,
+            "recursive_tree": tree_res,
+            "grounded_references": [{"source_path": g["source_path"], "section_title": g["section_title"]} for g in guidance],
+        }
+
+    # Mode 3: OHLCV bars + claimed_pattern
     bars = analyst_claim.get("bars")
     claimed_pattern = analyst_claim.get("claimed_pattern")
     if not isinstance(bars, list) or not bars:
-        return {"status": "UNKNOWN", "reason": "bars required for deterministic critique"}
+        return {"status": "UNKNOWN", "reason": "bars or (monowaves, groups) required for deterministic critique"}
 
     pipe = run_structural_pipeline({"bars": bars, "school_profiles": [school]})
     if pipe["status"] in ("FAIL", "UNKNOWN"):
@@ -229,8 +363,6 @@ def critique_analyst_count(
     rejected = pipe["rejected_scenarios"]
     matching_active = [s for s in active if s["pattern"] == claimed_pattern]
     matching_rejected = [s for s in rejected if s["pattern"] == claimed_pattern]
-
-    chunks = build_knowledge_index(root)
     guidance = search_knowledge(chunks, f"{school} {claimed_pattern or ''} invalidation", school=school, top_k=3)
 
     return {
@@ -256,6 +388,7 @@ def main() -> None:
             threshold_pct=obj.get("threshold_pct", 3.0),
             use_gemini=bool(obj.get("use_gemini", False)),
             model_name=obj.get("model_name", "gemini-3.5-flash-lite"),
+            structured_json=bool(obj.get("structured_json", False)),
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
     except Exception as exc:
