@@ -153,4 +153,34 @@ class TestNEoWaveTriangleRules(unittest.TestCase):
     def test_qow16_equal_b_and_d_unknown(self):
         self.assertEqual(qow16_triangle_alternation({"triangle_type":"NEUTRAL","B_price_span":5,"D_price_span":5})["status"],"UNKNOWN")
 
+
+class TestQOW98SimilarityFamily(unittest.TestCase):
+    def test_all_three_similar_is_symmetrical(self):
+        r=qow98_similarity_family({"price_similarity":True,"time_similarity":True,"complexity_similarity":True})
+        self.assertEqual(r["family_candidate"],"SYMMETRICAL_CANDIDATE")
+
+    def test_time_and_complexity_similar_but_not_price_is_diametric(self):
+        r=qow98_similarity_family({"price_similarity":False,"time_similarity":True,"complexity_similarity":True})
+        self.assertEqual(r["family_candidate"],"DIAMETRIC_CANDIDATE")
+
+    def test_complexity_only_is_triangle(self):
+        r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":True})
+        self.assertEqual(r["family_candidate"],"TRIANGLE_CANDIDATE")
+
+    def test_all_dimensions_different_and_b_below_618_is_zigzag(self):
+        r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False,"A_price_span":100,"B_price_span":50})
+        self.assertEqual(r["family_candidate"],"ZIGZAG_CANDIDATE")
+
+    def test_all_dimensions_different_and_b_at_618_is_flat(self):
+        r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False,"A_price_span":100,"B_price_span":61.8})
+        self.assertEqual(r["family_candidate"],"FLAT_CANDIDATE")
+
+    def test_unknown_similarity_assessment_is_unknown(self):
+        r=qow98_similarity_family({"price_similarity":None,"time_similarity":True,"complexity_similarity":True})
+        self.assertEqual(r["status"],"UNKNOWN")
+
+    def test_missing_ab_spans_for_flat_zigzag_split_is_unknown(self):
+        r=qow98_similarity_family({"price_similarity":False,"time_similarity":False,"complexity_similarity":False})
+        self.assertEqual(r["status"],"UNKNOWN")
+
 if __name__=="__main__": unittest.main()
