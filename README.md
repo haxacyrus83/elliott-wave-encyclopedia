@@ -35,6 +35,7 @@
 - [اعتبارسنجی تجربی و کالیبراسیون احتمال](<75 - Empirical Validation and Probability Calibration.md>)
 
 ## Step 2 — Knowledge Engineer و Rule Engine
+- [گزارش تحویل Step 2](<engine/STEP_2_REPORT_FA.md>)
 - [تعریف Agent تک‌وظیفه‌ای Step 2](<agent/STEP_2_KNOWLEDGE_ENGINEER.md>)
 - [موتور یکپارچه و راهنمای اجرا](<engine/README.md>)؛ [کد Rule Engine](<tools/elliott_rule_engine.py>)
 - [Evaluator مورب کلاسیک](<tools/classical_diagonal_screen.py>)؛ [تست‌ها](<tests/test_classical_diagonal_screen.py>)
