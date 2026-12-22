@@ -167,7 +167,7 @@
 
 
 ## ۱۱. پالایش QOW98
-قاعده `NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98` رابطه B/A price و time را برای پالایش QOW509 ثبت می‌کند. در B/A قیمتی حداقل 61.8% و مدت B کوتاه‌تر از A، Flat/Zigzag/Triangle از نامزدهای این تشخیص کنار می‌روند؛ Diametric/Symmetrical یا زیرموج a از B بزرگ‌تر بررسی می‌شود. مورد حدود 38.2% به علت نبود تلورانس عددی، یادداشت کیفی باقی می‌ماند.
+قاعده `NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98` اکنون evaluator مستقل `qow98_early_correction_diagnosis` در `tools/neo_wave_source_diagnostics.py` دارد. برای B/A قیمتی حداقل 61.8% و مدت B کوتاه‌تر از A، Flat/Zigzag/Triangle از نامزدهای این تشخیص کنار می‌روند؛ Diametric/Symmetrical یا احتمال اینکه B مشاهده‌شده فقط زیرموج a از B بزرگ‌تر باشد بررسی می‌شود. تابع `qow98_similarity_family` پیش از تقسیم Flat/Zigzag همین پالایش زمانی را اعمال می‌کند؛ بنابراین B عمیق و کوتاه‌مدت دیگر به اشتباه Flat طبقه‌بندی نمی‌شود. مورد حدود 38.2% به علت نبود تلورانس عددی، یادداشت کیفی باقی می‌ماند. تست‌های رگرسیون این تقدم در `tests/test_neo_wave_source_diagnostics.py` ثبت شده‌اند.
 
 
 فصل 78 مرجع آموزشی یکپارچه Diametric و Symmetrical است؛ predicateهای ماشین‌خوان مرتبط در رجیستری و ابزار منبع‌محور باقی می‌مانند.
