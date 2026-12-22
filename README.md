@@ -34,6 +34,7 @@
 - [اعتبارسنجی تجربی و کالیبراسیون احتمال](<75 - Empirical Validation and Probability Calibration.md>)
 
 ## ابزارهای محدود و تست‌ها
+- [غربال دستور زبان پنج قاعده کلاسیک](<tools/classical_pattern_grammar.py>) — [تست‌ها](<tests/test_classical_pattern_grammar.py>)؛ صفحه نسخه‌گذاری منابع: [CLASSICAL_SOURCE_PINNING.md](<docs/CLASSICAL_SOURCE_PINNING.md>)
 - [ارزیاب پنج قانون هندسی Impulse](<tools/classical_impulse_checks.py>) — [تست‌ها](<tests/test_classical_impulse_checks.py>)
 - [غربال Zigzag و Flat](<tools/classical_correction_screen.py>) — [تست‌ها](<tests/test_classical_correction_screen.py>)
 - [غربال هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) — [تست‌ها](<tests/test_classical_triangle_screen.py>)
