@@ -78,5 +78,23 @@ class TestDirectionalChangePivots(unittest.TestCase):
             self.assertGreater(pivot["confirmation_index"], pivot["pivot_index"])
 
 
+    def test_accepts_mixed_timezone_offsets_chronologically(self):
+        data = [
+            {"timestamp": "2026-01-01T01:00:00+02:00", "close": 100},
+            {"timestamp": "2026-01-01T00:30:00Z", "close": 110},
+            {"timestamp": "2026-01-01T01:00:00Z", "close": 104},
+        ]
+        res = directional_change_pivots(data, 5)
+        self.assertEqual(res["confirmed_pivots"][0]["kind"], "HIGH")
+
+    def test_rejects_timezone_naive_timestamp(self):
+        data = [
+            {"timestamp": "2026-01-01T00:00:00", "close": 100},
+            {"timestamp": "2026-01-02T00:00:00", "close": 110},
+        ]
+        with self.assertRaises(ValueError):
+            directional_change_pivots(data, 5)
+
+
 if __name__ == "__main__":
     unittest.main()

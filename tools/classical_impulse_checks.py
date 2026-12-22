@@ -95,7 +95,7 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
     length_method = data.get("wave3_measurement", "percentage")
     waves = data.get("waves")
     if direction not in {"up", "down"} or scale not in {"linear", "log"} or length_method not in {"percentage", "linear", "log"}:
-        return {"status": "UNKNOWN", "checks": [], "reason": "direction or price_scale is missing/unsupported"}
+        return {"status": "UNKNOWN", "checks": [], "reason": "direction, price_scale, or wave3_measurement is missing/unsupported"}
     if not isinstance(waves, list) or len(waves) != 5 or any(not isinstance(w, dict) for w in waves):
         return {"status": "UNKNOWN", "checks": [], "reason": "exactly five wave objects are required"}
     w1, w2, w3, w4, w5 = waves
@@ -137,7 +137,7 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
     else:
         shortest = lengths[1] < min(lengths[0], lengths[2])
         checks.append(result("CLASSIC_IMPULSE_W3_NOT_SHORTEST", "FAIL" if shortest else "PASS",
-                             {"wave1": lengths[0], "wave3": lengths[1], "wave5": lengths[2], "measurement": length_method},
+                             {"wave1": lengths[0], "wave3": lengths[1], "wave5": lengths[2], "measurement": length_method, "price_scale": scale},
                              "wave 3 is strictly shortest" if shortest else "wave 3 is not strictly shortest"))
 
     # Wave 4 may not enter wave 1 price territory. Touching the boundary is not entry.

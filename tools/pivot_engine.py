@@ -6,8 +6,19 @@ This is a candidate-pivot generator, not an Elliott wave counter.
 """
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 import math
+
+
+def _parse_aware_datetime(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt if dt.tzinfo is not None else None
 
 
 def _finite(value: Any) -> float | None:
@@ -33,6 +44,7 @@ def directional_change_pivots(
 
     closes: list[float] = []
     timestamps: list[str] = []
+    parsed_times: list[datetime] = []
     for index, bar in enumerate(bars):
         if not isinstance(bar, dict):
             raise ValueError(f"bar {index} must be an object")
@@ -40,12 +52,14 @@ def directional_change_pivots(
         timestamp = bar.get("timestamp")
         if close is None or close <= 0:
             raise ValueError(f"bar {index} close must be finite and positive")
-        if not isinstance(timestamp, str) or not timestamp.strip():
-            raise ValueError(f"bar {index} timestamp must be a non-empty string")
-        if timestamps and timestamp <= timestamps[-1]:
+        dt = _parse_aware_datetime(timestamp)
+        if dt is None:
+            raise ValueError(f"bar {index} timestamp must be a timezone-aware ISO-8601 string")
+        if parsed_times and dt <= parsed_times[-1]:
             raise ValueError("timestamps must be strictly increasing")
         closes.append(close)
         timestamps.append(timestamp)
+        parsed_times.append(dt)
 
     # Establish the initial direction from the first non-flat close change.
     direction = 0
