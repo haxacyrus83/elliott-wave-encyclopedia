@@ -447,6 +447,52 @@
         "boundary": "Exact touch at wave-3 origin fails under strict EWI profile",
         "unknown": "Wave-3 start or wave-4 internal extreme unavailable"
       }
+    },
+    {
+      "rule_id": "CLASSIC_IMPULSE_W3_SUBDIVISION",
+      "school": "CLASSICAL",
+      "source_profile": "EWI_WAVEOPEDIA_IMPULSE_2023",
+      "rule_class": "STRUCTURAL",
+      "scope": {
+        "pattern": "STANDARD_IMPULSE",
+        "position": "WAVE_3"
+      },
+      "predicate": "wave_3_subdivides_as_an_impulse",
+      "measurement": "Inspect the complete internal five-wave structure of wave 3; do not infer from endpoint geometry alone.",
+      "exceptions": [
+        "A caller-supplied label is not independent proof; retain child pivots and rule evidence."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "Elliott Wave International Waveopedia, Impulse: https://www.elliottwave.com/waveopedia/impulse/",
+      "tests": {
+        "positive": "Wave 3 internal structure is independently validated as an impulse",
+        "negative": "Wave 3 internal structure is corrective or violates impulse rules",
+        "boundary": "Wave 3 internal subdivisions incomplete",
+        "unknown": "Internal pivots/subwaves unavailable"
+      }
+    },
+    {
+      "rule_id": "CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION",
+      "school": "CLASSICAL",
+      "source_profile": "EWI_WAVEOPEDIA_IMPULSE_2023",
+      "rule_class": "STRUCTURAL",
+      "scope": {
+        "pattern": "STANDARD_IMPULSE",
+        "position": "WAVES_2_AND_4"
+      },
+      "predicate": "waves_2_and_4_subdivide_as_corrective_patterns",
+      "measurement": "Validate each correction's own internal pattern grammar and degree; a simple 3-label is not sufficient when the correction is complex.",
+      "exceptions": [
+        "A caller-supplied corrective label must be supported by internal pivots and a valid corrective grammar."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "Elliott Wave International Waveopedia, Impulse: https://www.elliottwave.com/waveopedia/impulse/",
+      "tests": {
+        "positive": "Waves 2 and 4 are independently validated corrective structures",
+        "negative": "Either wave 2 or wave 4 is motive or structurally invalid",
+        "boundary": "One correction has incomplete internal subdivisions",
+        "unknown": "Internal wave-2/wave-4 data unavailable"
+      }
     }
   ]
 }
