@@ -54,7 +54,7 @@
 
 ## 5. CI و آزمون
 
-آخرین CI تأییدشده: **run 320 — SUCCESS**، commit `b8aa690e561be02de90efa6b18cbf367daced39f`.
+آخرین CI تأییدشده: **run 322 — SUCCESS**، commit `3aaeb09f00ff74ce033bfa695fde0a6a21495d30`.
 
 - JSON Schema رجیستری: PASS
 - اعتبارسنجی metadata و ۲۱ Rule: PASS
