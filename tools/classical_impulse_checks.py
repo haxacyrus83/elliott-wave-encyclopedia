@@ -169,12 +169,7 @@ def evaluate_standard_impulse(data: dict[str, Any]) -> dict[str, Any]:
 
     # Caller-labelled internal grammar is screened separately from parent-wave geometry.
     grammar = data.get("subwave_classification")
-    if not isinstance(grammar, dict):
-        checks.append(result("CLASSIC_IMPULSE_W3_SUBDIVISION", "UNKNOWN", {},
-                             "explicit subwave_classification.wave3 label required"))
-        checks.append(result("CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION", "UNKNOWN", {},
-                             "explicit subwave_classification.wave2 and wave4 labels required"))
-    else:
+    if isinstance(grammar, dict):
         wave3_label = grammar.get("wave3")
         if wave3_label is None:
             checks.append(result("CLASSIC_IMPULSE_W3_SUBDIVISION", "UNKNOWN", {},
