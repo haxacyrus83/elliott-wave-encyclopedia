@@ -45,10 +45,11 @@
 
 ## آزمایشگاه پژوهشی Colab بدون API
 - [Notebook آزمایشگاه پژوهش و آموزش در Google Colab](<notebooks/01_elliott_wave_research_training_lab.ipynb>)
+- [Notebook دستیار محلی RAG با مدل وزن‌باز، بدون API](<notebooks/02_elliott_local_rag_agent_no_api.ipynb>)
 - [راهنمای راه‌اندازی Hybrid بدون API](<docs/HYBRID_COLAB_BOOTSTRAP.md>)
 - [تست ساختار Notebook و نبود Secret](<tests/test_colab_research_notebook.py>)
 
-این نسخه بدون Gemini API کار می‌کند: تست‌های موجود، گیت کیفیت OHLCV و تولید pivotهای کاندید را اجرا می‌کند. هنوز LLM Agent، فاین‌تیون یا تحلیل کامل خودکار نیست. Colab باید توسط صاحب حساب باز و اجرا شود؛ در این محیط اتصال مستقیم به Google Drive/Colab موجود نیست.
+نسخه اول بدون Gemini API، گیت کیفیت OHLCV و تولید pivotهای کاندید را اجرا می‌کند. نسخه دوم یک دستیار RAG محلی با مدل وزن‌باز کوچک می‌سازد؛ این نمونه اولیه، فاین‌تیون یا تحلیل کامل و تاییدشده بازار نیست. Colab باید توسط صاحب حساب باز و اجرا شود؛ در این محیط اتصال مستقیم به Google Drive/Colab موجود نیست.
 
 ## اعتبارسنجی خودکار
 آخرین اجرای ثبت‌شده GitHub Actions: **run 120 — موفق**. اعتبارسنجی JSON Schema، metadata رجیستری، تمام لینک‌های داخلی Markdown و **۱۰۲ تست واحد** موفق شدند. پوشش فعلی شامل ۲۱ قاعده رجیستری و ابزارهای محدود بالا است.
