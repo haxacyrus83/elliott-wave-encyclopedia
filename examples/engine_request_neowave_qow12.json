@@ -1,0 +1,14 @@
+{
+  "school": "NEOWAVE",
+  "rules": [
+    "NEOWAVE_ZIGZAG_B_DURATION_QOW12",
+    "NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS"
+  ],
+  "data": {
+    "A_duration": 10,
+    "B_duration": 7,
+    "C_duration": 12,
+    "C_complete": true,
+    "B_complete": true
+  }
+}
