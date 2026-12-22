@@ -48,7 +48,7 @@ class TestKnowledgeIndex(unittest.TestCase):
         self.assertNotIn("CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION", audit["unimplemented_or_untagged_tool_rule_ids"])
         self.assertNotIn("CLASSIC_ZIGZAG_INTERNAL_STRUCTURE", audit["unimplemented_or_untagged_tool_rule_ids"])
         self.assertNotIn("CLASSIC_FLAT_INTERNAL_STRUCTURE", audit["unimplemented_or_untagged_tool_rule_ids"])
-        self.assertIn("NEOWAVE_COMPLEXITY_QOW32", audit["unimplemented_or_untagged_tool_rule_ids"])
+        self.assertEqual(audit["unimplemented_or_untagged_tool_rule_ids"], [])
 
 
 if __name__ == "__main__":

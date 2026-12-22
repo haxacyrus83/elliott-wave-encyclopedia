@@ -43,6 +43,7 @@ def qow509(data: dict[str,Any]) -> dict[str,Any]:
         if price_ratio>=0.618 and b<a:
             result["early_family_diagnostic"]="DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B"
             result["deep_B_shorter_time_note"]="QOW 509's broad family filter is refined by QOW 98: Flat, Zigzag and Triangle are not forming; consider Diametric, Symmetrical, or the possibility that observed B is only subwave-a of a larger B."
+            result["qow98_rule_id"]="NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98"
             result["qow98_refined_family_diagnostic"]="DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B"
         result["38_2_percent_note"]="If B is approximately 38.2% of A in price, QOW 509 says a NEoWave Neutral Triangle requires B to take less time than A; QOW 98 says if B instead takes more time than A, Triangle is not forming and Zigzag may be forming. The sources supply no universal numeric tolerance for 'approximately'; assess manually."
     segs=data.get("triangle_segments")
@@ -93,6 +94,7 @@ def qow78_32(data: dict[str,Any]) -> dict[str,Any]:
         result["qow32_complexity_similarity"]="UNKNOWN"
     else:
         cr=ratio_small_large(n1,n2)
+        result["qow32_rule_id"]="NEOWAVE_COMPLEXITY_QOW32"
         result["complexity_similarity_ratio"]=cr
         result["qow32_complexity_similarity"]="PASS" if cr>=1/3 else "FAIL"
     return result
@@ -241,6 +243,55 @@ def qow98_similarity_family(data: dict[str,Any]) -> dict[str,Any]:
             "similarity_assessment":{"price":price,"time":time,"complexity":complexity},
             "limitation":"Similarity flags are human-assessed; QOW98 supplies no universal numeric tolerance for 'similar' or 'vast differences'. This is an early family diagnostic, not structural confirmation."}
 
+
+def qow32_complexity(data: dict[str,Any]) -> dict[str,Any]:
+    g1=data.get("group_1"); g2=data.get("group_2")
+    if not isinstance(g1,dict) or not isinstance(g2,dict):
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_COMPLEXITY_QOW32","reason":"two wave-group records required"}
+    n1=positive_count(g1.get("monowave_count")); n2=positive_count(g2.get("monowave_count"))
+    if n1 is None or n2 is None:
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_COMPLEXITY_QOW32","reason":"positive integer monowave_count required for both groups"}
+    cr=ratio_small_large(n1,n2)
+    return {
+        "status":"PASS" if cr>=1/3 else "FAIL",
+        "rule_id":"NEOWAVE_COMPLEXITY_QOW32",
+        "monowave_counts":{"group_1":n1,"group_2":n2},
+        "complexity_similarity_ratio":cr,
+        "limitation":"Later NEoWave supplement (QOW 32, 2007); do not attribute to Mastering Elliott Wave 1990 or Classical Elliott."
+    }
+
+def qow98_early_correction(data: dict[str,Any]) -> dict[str,Any]:
+    a=positive(data.get("A_duration")); b=positive(data.get("B_duration"))
+    pa=positive(data.get("A_price_span")); pb=positive(data.get("B_price_span"))
+    if None in (a,b,pa,pb):
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98","reason":"positive A/B durations and price spans required"}
+    price_ratio=pb/pa
+    dur_ratio=b/a
+    if price_ratio>=0.618 and b<a:
+        return {
+            "status":"PASS",
+            "rule_id":"NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98",
+            "B_to_A_price_ratio":price_ratio,
+            "B_to_A_duration_ratio":dur_ratio,
+            "excluded_families":["FLAT","ZIGZAG","TRIANGLE"],
+            "candidate_families":["DIAMETRIC","SYMMETRICAL","SUBWAVE_A_OF_LARGER_B"],
+            "qow98_diagnostic":"DIAMETRIC_OR_SYMMETRICAL_OR_SUBWAVE_A_OF_LARGER_B",
+            "limitation":"Post-1990 NEoWave early diagnostic refining QOW 509; not standalone structural proof or Classical Elliott."
+        }
+    out={
+        "status":"NOT_APPLICABLE",
+        "rule_id":"NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98",
+        "B_to_A_price_ratio":price_ratio,
+        "B_to_A_duration_ratio":dur_ratio,
+        "excluded_families":[],
+        "candidate_families":[],
+        "qow98_diagnostic":"QOW98_DEEP_B_SHORTER_TIME_CONDITION_NOT_MET",
+        "limitation":"Post-1990 NEoWave early diagnostic; deep-B (>=61.8%) with B_duration < A_duration condition did not trigger."
+    }
+    if b>a and 0.30<=price_ratio<=0.46:
+        out["qualitative_38_2_note"]="When B is around 38.2% of A in price and takes more time than A, QOW 98 indicates Triangle is not forming and Zigzag may be forming; no numeric tolerance is invented."
+    return out
+
 def main():
     try:
         x=json.load(sys.stdin)
@@ -255,6 +306,8 @@ def main():
         elif mode=="QOW852_NESTING": out=qow852_nested_triangle(x)
         elif mode=="QOW16_ALTERNATION": out=qow16_triangle_alternation(x)
         elif mode=="QOW98_SIMILARITY": out=qow98_similarity_family(x)
+        elif mode=="QOW32_COMPLEXITY": out=qow32_complexity(x)
+        elif mode=="QOW98_EARLY": out=qow98_early_correction(x)
         else: raise ValueError("mode must be QOW509, QOW78_32, QOW3_DIAMETRIC, QOW5_SYMMETRICAL, QOW12_ZIGZAG, QOW16_ALTERNATION, QOW24_TRIANGLE, QOW852_NESTING or QOW98_SIMILARITY")
         print(json.dumps(out,ensure_ascii=False,indent=2))
     except Exception as e:
