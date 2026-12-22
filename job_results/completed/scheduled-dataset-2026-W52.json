@@ -1,0 +1,45 @@
+{
+  "schema_version": "colab-job-result.v1",
+  "job_id": "scheduled-dataset-2026-W52",
+  "status": "completed",
+  "outcome": {
+    "job_id": "scheduled-dataset-2026-W52",
+    "status": "completed",
+    "result": {
+      "artifact_type": "EVALUATION_AND_SUPERVISED_TRAINING_DATASET_ONLY_NO_MODEL_TRAINING",
+      "record_count": 118,
+      "jsonl_sha256": "9ad731f7dd6a7a8bf6a51670d9175226dbdf4066bad4e70059bd6076a718d2e3",
+      "manifest": {
+        "timestamp_utc": "2026-12-22T18:50:34.759663Z",
+        "git_commit": "be22356d7e89953eeff549f812b893ad83403e28",
+        "registry_schema_version": "1.0.0",
+        "registry_status": "PARTIAL",
+        "registry_rule_count": 21,
+        "data_hash": "9ad731f7dd6a7a8bf6a51670d9175226dbdf4066bad4e70059bd6076a718d2e3",
+        "model_name": null,
+        "extra": {}
+      },
+      "jsonl_path": "/content/drive/MyDrive/ElliottWaveResearch/store/datasets/elliott_eval_dataset.v1.jsonl",
+      "manifest_artifact": {
+        "relative_path": "datasets/elliott_eval_dataset_manifest.json",
+        "sha256": "12397f4eb89018a8f7a979ff537c2fca640f3d03d7e07909bbec7da220e5e1a3",
+        "path": "/content/drive/MyDrive/ElliottWaveResearch/store/datasets/elliott_eval_dataset_manifest.json"
+      },
+      "backup": {
+        "status": "PASS",
+        "backed_up_count": 9,
+        "files": [
+          "alerts/ops_smoke_invalidation_alerts.json",
+          "analysis/ops_smoke_structural.json",
+          "datasets/elliott_eval_dataset.v1.jsonl",
+          "datasets/elliott_eval_dataset_manifest.json",
+          "replay/ops_smoke_replay.json",
+          "reports/benchmark_report.json",
+          "reports/ops_health_report.json",
+          "reports/ops_smoke_summary.json",
+          "snapshots/ops_smoke_ohlcv_snapshot.json"
+        ]
+      }
+    }
+  }
+}
