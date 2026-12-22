@@ -73,5 +73,16 @@ class TestElliottStructuralPipeline(unittest.TestCase):
         self.assertEqual(r1["data_snapshot"]["bar_data_hash"], r2["data_snapshot"]["bar_data_hash"])
 
 
+    def test_ranks_scenarios_and_includes_manifest(self):
+        res = run_structural_pipeline({
+            "bars": make_bars([110, 100, 120, 108, 145, 130, 153, 140]),
+            "threshold_pct": 3.0,
+            "school_profiles": ["CLASSICAL"],
+        })
+        self.assertIn("manifest", res)
+        self.assertEqual(res["scenarios"][0]["rank"], 1)
+        ranks = [s["rank"] for s in res["scenarios"]]
+        self.assertEqual(ranks, sorted(ranks))
+
 if __name__ == "__main__":
     unittest.main()

@@ -25,6 +25,7 @@ from tools.monowave_engine import segment_monowaves
 from tools.neo_wave_source_diagnostics import qow12_zigzag_b_duration, qow509
 from tools.ohlcv_integrity_gate import parse_time, validate_ohlcv
 from tools.pivot_engine import directional_change_pivots
+from tools.runtime_logging import reproducibility_manifest
 
 
 def _canonical_hash(payload: Any) -> str:
@@ -71,6 +72,29 @@ def _build_wave_dicts(bars: list[dict[str, Any]], monowaves: list[dict[str, Any]
             "monowave_id": mw["monowave_id"],
         })
     return out
+
+
+
+def _rank_scenarios(scenarios: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def score_tuple(s: dict[str, Any]) -> tuple[int, int, int, int]:
+        rules = s.get("rules", [])
+        passes = sum(1 for r in rules if r.get("status") == "PASS")
+        fails = sum(1 for r in rules if r.get("status") == "FAIL")
+        unknowns = sum(1 for r in rules if r.get("status") == "UNKNOWN")
+        span = len(s.get("monowave_ids", []))
+        return (passes, -fails, -unknowns, span)
+
+    ranked = sorted(scenarios, key=lambda s: (*score_tuple(s), s["scenario_id"]), reverse=True)
+    # Assign tie-preserving ranks
+    last_score = None
+    current_rank = 0
+    for i, item in enumerate(ranked, start=1):
+        sc = score_tuple(item)
+        if sc != last_score:
+            current_rank = i
+            last_score = sc
+        item["rank"] = current_rank
+    return ranked
 
 
 def _normalize_schools(school_profiles: list[str] | None) -> list[str]:
@@ -220,6 +244,13 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
                             "level": a0,
                             "condition": f"wave_B_beyond_{a0}" if da != 0 else "UNSPECIFIED",
                         })
+                    elif cand["candidate"] == "FLAT_3_3_5" and da != 0:
+                        min_b_level = a0 - 0.10 * da
+                        inv.append({
+                            "rule_id": "FLAT_B_RETRACE_AT_LEAST_90_PERCENT",
+                            "level": min_b_level,
+                            "condition": f"wave_B_retrace < 0.90 * wave_A ({min_b_level})",
+                        })
                     scenario = {
                         "scenario_id": f"C_CORR_{idx}",
                         "school": "CLASSICAL",
@@ -255,7 +286,13 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
                     "status": "REJECTED" if tri.get("status") == "FAIL" else "PROVISIONAL",
                     "hard_rule_summary": tri.get("status", "UNKNOWN"),
                     "rules": tri.get("checks", []),
-                    "invalidation": [],
+                    "invalidation": [
+                        {
+                            "rule_id": "TRIANGLE_B_D_PRICE_OVERLAP",
+                            "level": (tri.get("measurements") or {}).get("B_range"),
+                            "condition": "B and D price territories must overlap",
+                        }
+                    ] if tri.get("measurements") else [],
                     "limitations": [
                         "5-leg triangle screen only; position, internal 3-wave grammar and thrust unverified",
                     ],
@@ -310,6 +347,7 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
             })
             idx += 1
 
+    scenarios = _rank_scenarios(scenarios)
     overall = "PROVISIONAL_COUNT_AVAILABLE" if scenarios else ("NO_ACTIVE_SCENARIOS" if rejected else "INSUFFICIENT_MONOWAVES")
     return {
         **base,
@@ -318,6 +356,7 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
         "monowaves": monowaves_res,
         "scenarios": scenarios,
         "rejected_scenarios": rejected,
+        "manifest": reproducibility_manifest(Path(__file__).resolve().parents[1], data_hash=bar_hash),
     }
 
 
