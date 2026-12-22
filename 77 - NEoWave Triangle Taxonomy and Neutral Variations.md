@@ -102,3 +102,6 @@ QOW 98 غربال زودهنگام A/B را دقیق‌تر می‌کند: اگ�
 
 
 برای افتراق مثلث از خانواده‌های هفت‌شاخه و نه‌شاخه، به [فصل 78 — Diametric و Symmetrical](<78 - NEoWave Diametric and Symmetrical Structures.md>) مراجعه کن.
+
+
+برای تفکیک Triangle از Flat/Zigzag/Diametric/Symmetrical، ماتریس سه‌بعدی QOW98 در [فصل 67](<67 - NEoWave Similarity, Supplemental Price-Time and X-Wave Limits.md>) را نیز اجرا کن؛ پیچیدگی مشابه به تنهایی می‌تواند Triangle را مطرح کند، اما جایگزین قواعد پنج شاخه و جایگاه والد نیست.
