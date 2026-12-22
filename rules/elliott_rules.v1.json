@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_status": "PARTIAL",
-  "description": "Machine-readable starter registry. Rules marked PARTIAL or UNVERIFIED must not be represented as fully source-verified.",
+  "description": "Machine-readable starter registry. Rules marked PARTIAL or UNVERIFIED must not be represented as fully source-verified. Primary source pages for each listed rule were directly reviewed on 2026-12-22; verification_status remains PARTIAL where edition pinning, executable predicate fixtures, or full exception coverage is incomplete.",
   "result_enum": [
     "PASS",
     "FAIL",
@@ -37,7 +37,9 @@
         "negative": "Wave 2 touches or passes wave-1 origin under strict EWI profile",
         "boundary": "Exact touch fails strict profile; explicit allow_touch profile may pass",
         "unknown": "Wave-1 origin, wave-2 extreme or boundary profile unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W3_NOT_SHORTEST",
@@ -58,7 +60,9 @@
         "negative": "W3 is strictly shorter than both W1 and W5",
         "boundary": "W3 ties the shorter comparison within declared precision",
         "unknown": "Wave endpoints or measurement convention missing"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W3_BEYOND_W1",
@@ -79,7 +83,9 @@
         "negative": "W3 terminates before W1 endpoint",
         "boundary": "W3 exactly equals W1 endpoint",
         "unknown": "W1 or W3 endpoint unresolved"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W4_NO_OVERLAP",
@@ -103,7 +109,9 @@
         "negative": "W4 enters W1 territory",
         "boundary": "W4 touches territory boundary without entering",
         "unknown": "Intrabar extreme ordering unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_ZIGZAG_INTERNAL_STRUCTURE",
@@ -124,7 +132,9 @@
         "negative": "A3-B3-C5",
         "boundary": "A or C subdivision incomplete",
         "unknown": "Only ABC endpoints supplied"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_FLAT_INTERNAL_STRUCTURE",
@@ -149,7 +159,9 @@
         "negative": "A5-B3-C5",
         "boundary": "B retracement near source threshold",
         "unknown": "Internal subdivisions unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_SIMILARITY_QOW78",
@@ -173,7 +185,9 @@
         "negative": "Neither dimension meets criterion",
         "boundary": "Ratio exactly at one-third",
         "unknown": "Anchor definitions or units unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_COMPLEXITY_QOW32",
@@ -196,7 +210,9 @@
         "negative": "Complexity outside source-defined range",
         "boundary": "At declared boundary",
         "unknown": "Segmentation or complexity method unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_ZIGZAG_B_DURATION_QOW12",
@@ -221,7 +237,9 @@
         "negative": "B duration is shorter than both A and C",
         "boundary": "B duration equals the shorter of A/C",
         "unknown": "Any of A/B/C completion times unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_DIAMETRIC_SEVEN_LEGS",
@@ -247,7 +265,9 @@
         "negative": "Wrong leg count or X-wave used in the claimed Diametric",
         "boundary": "Seven legs/no X but similarity remains unquantified",
         "unknown": "Segment boundaries or X-wave status unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS",
@@ -273,7 +293,9 @@
         "negative": "Treat the QOW509 early clue as final structural confirmation or as a completed-B hard rule",
         "boundary": "B duration exactly equals A duration; Flat/Zigzag remain possible",
         "unknown": "A/B time anchors or elapsed durations unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_SYMMETRICAL_NINE_LEGS_QOW5",
@@ -298,7 +320,9 @@
         "negative": "Wrong segment count or an X-wave is used within the claimed Symmetrical",
         "boundary": "Nine legs and no X but similarity evidence is incomplete or unquantified",
         "unknown": "Segment boundaries or X-wave status unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_TRIANGLE_CLASSIFICATION_QOW24",
@@ -323,7 +347,9 @@
         "negative": "Classify type using B or D as the decisive largest segment",
         "boundary": "A, C and E tied or too close for a unique classification",
         "unknown": "One or more A/C/E price spans missing"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_NESTED_TRIANGLE_VARIATIONS_QOW852",
@@ -347,7 +373,9 @@
         "negative": "Child family occupies a position excluded by the source table",
         "boundary": "Incomplete child or parent type",
         "unknown": "Parent or child type/position not established"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_TRIANGLE_REVERSE_ALTERNATION_QOW16",
@@ -371,7 +399,9 @@
         "negative": "B/D relation is incorrectly mapped for the selected type",
         "boundary": "B equals D so alternation direction is not distinguished",
         "unknown": "Triangle type or B/D price spans unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_EARLY_CORRECTION_DIAGNOSIS_QOW98",
@@ -397,7 +427,9 @@
         "negative": "Classify the same deep/short B as Flat, Zigzag or Triangle under this QOW refinement",
         "boundary": "B/A price exactly 61.8% with B shorter in time; threshold is inclusive",
         "unknown": "A/B price spans or durations unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_DIAGONAL_GRAMMAR_EWI",
@@ -423,7 +455,9 @@
         "negative": "Wrong parent position or a required diagonal condition is contradicted",
         "boundary": "Leading subdivision label disputed between source-observed variants",
         "unknown": "Internal subwaves or parent position unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W4_NOT_FULL_RETRACE",
@@ -447,7 +481,9 @@
         "negative": "Wave 4 touches or passes the start of wave 3",
         "boundary": "Exact touch at wave-3 origin fails under strict EWI profile",
         "unknown": "Wave-3 start or wave-4 internal extreme unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W3_SUBDIVISION",
@@ -470,7 +506,9 @@
         "negative": "Wave 3 internal structure is corrective or violates impulse rules",
         "boundary": "Wave 3 internal subdivisions incomplete",
         "unknown": "Internal pivots/subwaves unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION",
@@ -493,7 +531,9 @@
         "negative": "Either wave 2 or wave 4 is motive or structurally invalid",
         "boundary": "One correction has incomplete internal subdivisions",
         "unknown": "Internal wave-2/wave-4 data unavailable"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+      "source_review_date": "2026-12-22"
     },
     {
       "rule_id": "NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98",
@@ -518,7 +558,9 @@
         "negative": "Map an explicitly incompatible similarity combination to a family",
         "boundary": "B/A price exactly 61.8% under all-different case maps to Flat",
         "unknown": "Similarity assessment or A/B price spans missing"
-      }
+      },
+      "source_review_status": "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+      "source_review_date": "2026-12-22"
     }
   ]
 }
