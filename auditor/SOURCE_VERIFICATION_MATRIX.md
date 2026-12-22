@@ -41,4 +41,4 @@
 
 
 ## وضعیت پیاده‌سازی اجرایی
-رجیستری اکنون برای هر Rule فیلدهای `implementation_status` و `implementation_locator` دارد. اینها به یک غربال‌گر محدود اشاره می‌کنند، نه یک RuleEngine جامع. `CLASSIC_DIAGONAL_GRAMMAR_EWI` عمداً `NOT_IMPLEMENTED` مانده است؛ هیچ پیاده‌سازی کاملی برای ارزیابی مستقل ساختار مورب در ابزارهای فعلی مشاهده نشد. برای سایر قواعد نیز وضعیت `LIMITED_SCREEN_IMPLEMENTED` به معنی پوشش تمام استثناها/درجات نیست.
+در Step 2 همه ۲۱ Rule به Rule Engine یکپارچه dispatch می‌شوند و برای هرکدام evaluator یا خروجی UNKNOWN مستند وجود دارد. `CLASSIC_DIAGONAL_GRAMMAR_EWI` اکنون غربال‌گر محدود در `tools/classical_diagonal_screen.py` دارد؛ اختلاف Leading Diagonal و فرم‌های نادر همچنان نیازمند بازبینی انسانی است. وضعیت `LIMITED_SCREEN_IMPLEMENTED` برای هیچ قاعده‌ای به معنی پوشش همه استثناها/درجات نیست.
