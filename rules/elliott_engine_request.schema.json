@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haxacyrus83/elliott-wave-encyclopedia/blob/agent/step-2-knowledge-engineer/rules/elliott_engine_request.schema.json",
+  "title": "Elliott Wave Rule Engine Request",
+  "type": "object",
+  "required": [
+    "school",
+    "rules",
+    "data"
+  ],
+  "properties": {
+    "school": {
+      "enum": [
+        "CLASSICAL",
+        "NEOWAVE"
+      ]
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
