@@ -207,6 +207,32 @@ def qow16_triangle_alternation(data: dict[str,Any]) -> dict[str,Any]:
             "alternation_candidate":"STANDARD" if observed==standard else "REVERSE",
             "limitation":"B/D relation identifies the alternation variation only; it does not determine the triangle type, which is based on A/C/E."}
 
+
+def qow98_similarity_family(data: dict[str,Any]) -> dict[str,Any]:
+    keys=("price_similarity","time_similarity","complexity_similarity")
+    vals=[data.get(k) for k in keys]
+    if any(v not in (True,False) for v in vals):
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"explicit human-assessed price/time/complexity similarity booleans required"}
+    price,time,complexity=vals
+    family=None
+    if price and time and complexity:
+        family="SYMMETRICAL_CANDIDATE"
+    elif (not price) and time and complexity:
+        family="DIAMETRIC_CANDIDATE"
+    elif (not price) and (not time) and complexity:
+        family="TRIANGLE_CANDIDATE"
+    elif (not price) and (not time) and (not complexity):
+        a=positive(data.get("A_price_span")); b=positive(data.get("B_price_span"))
+        if a is None or b is None:
+            return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"A/B price spans required to separate Zigzag and Flat when all three similarity dimensions differ"}
+        family="ZIGZAG_CANDIDATE" if b/a<0.618 else "FLAT_CANDIDATE"
+    if family is None:
+        return {"status":"UNKNOWN","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98","reason":"this combination is not explicitly mapped by QOW98"}
+    return {"status":"SCREENED","rule_id":"NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98",
+            "family_candidate":family,
+            "similarity_assessment":{"price":price,"time":time,"complexity":complexity},
+            "limitation":"Similarity flags are human-assessed; QOW98 supplies no universal numeric tolerance for 'similar' or 'vast differences'. This is an early family diagnostic, not structural confirmation."}
+
 def main():
     try:
         x=json.load(sys.stdin)
@@ -220,7 +246,8 @@ def main():
         elif mode=="QOW24_TRIANGLE": out=qow24_triangle(x)
         elif mode=="QOW852_NESTING": out=qow852_nested_triangle(x)
         elif mode=="QOW16_ALTERNATION": out=qow16_triangle_alternation(x)
-        else: raise ValueError("mode must be QOW509, QOW78_32, QOW3_DIAMETRIC, QOW5_SYMMETRICAL, QOW12_ZIGZAG, QOW16_ALTERNATION, QOW24_TRIANGLE or QOW852_NESTING")
+        elif mode=="QOW98_SIMILARITY": out=qow98_similarity_family(x)
+        else: raise ValueError("mode must be QOW509, QOW78_32, QOW3_DIAMETRIC, QOW5_SYMMETRICAL, QOW12_ZIGZAG, QOW16_ALTERNATION, QOW24_TRIANGLE, QOW852_NESTING or QOW98_SIMILARITY")
         print(json.dumps(out,ensure_ascii=False,indent=2))
     except Exception as e:
         print(json.dumps({"status":"UNKNOWN","reason":str(e)},ensure_ascii=False,indent=2));raise SystemExit(2)
