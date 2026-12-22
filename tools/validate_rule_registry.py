@@ -12,7 +12,7 @@ from pathlib import Path
 REQUIRED = {
     "rule_id", "school", "source_profile", "rule_class", "scope",
     "predicate", "measurement", "exceptions", "verification_status",
-    "source_locator", "tests",
+    "source_locator", "tests", "source_review_status", "source_review_date", "implementation_status", "implementation_locator",
 }
 TESTS = {"positive", "negative", "boundary", "unknown"}
 SCHOOLS = {"CLASSICAL", "NEOWAVE"}
@@ -68,6 +68,14 @@ def main() -> None:
             errors.append(f"{rid}: tests must contain exactly {sorted(TESTS)}")
         elif any(not isinstance(v, str) or not v.strip() for v in rule["tests"].values()):
             errors.append(f"{rid}: every test fixture must be a non-empty string")
+        if rule.get("source_review_status") not in {"DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA", "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW", "NOT_REVIEWED"}:
+            errors.append(f"{rid}: invalid or missing source_review_status")
+        if rule.get("implementation_status") not in {"LIMITED_SCREEN_IMPLEMENTED", "NOT_IMPLEMENTED"}:
+            errors.append(f"{rid}: invalid or missing implementation_status")
+        if rule.get("implementation_status") == "LIMITED_SCREEN_IMPLEMENTED" and not rule.get("implementation_locator"):
+            errors.append(f"{rid}: implemented rule requires implementation_locator")
+        if rule.get("implementation_status") == "NOT_IMPLEMENTED" and rule.get("implementation_locator") is not None:
+            errors.append(f"{rid}: NOT_IMPLEMENTED rule must not claim implementation_locator")
         for field in ("source_profile", "rule_class", "predicate", "measurement", "source_locator"):
             if not isinstance(rule[field], str) or not rule[field].strip():
                 errors.append(f"{rid}: {field} must be non-empty text")
@@ -76,7 +84,7 @@ def main() -> None:
         for error in errors:
             print(f"ERROR: {error}")
         raise SystemExit(1)
-    print(f"PASS: {len(seen)} rules; unique IDs; all required metadata and four fixture descriptions present.")
+    print(f"PASS: {len(seen)} rules; unique IDs; source provenance, implementation mapping and four fixture descriptions present.")
     print("LIMITATION: this is a structural metadata check, not a rule-engine or source-authenticity test.")
     if any(r["verification_status"] != "VERIFIED" for r in data["rules"]):
         print("NOTICE: one or more rules remain non-VERIFIED; do not treat the registry as fully audited.")
