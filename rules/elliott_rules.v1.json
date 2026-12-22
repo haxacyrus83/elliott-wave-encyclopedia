@@ -490,8 +490,8 @@
       },
       "source_review_status": "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
       "source_review_date": "2026-12-22",
-      "implementation_locator": null,
-      "implementation_status": "NOT_IMPLEMENTED"
+      "implementation_locator": "tools/classical_diagonal_screen.py::screen_classical_diagonal",
+      "implementation_status": "LIMITED_SCREEN_IMPLEMENTED"
     },
     {
       "rule_id": "CLASSIC_IMPULSE_W4_NOT_FULL_RETRACE",
