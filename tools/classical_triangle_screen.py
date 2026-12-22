@@ -2,8 +2,8 @@
 """Five-leg classical triangle geometry screen (not a full recognizer).
 
 Input is six ordered alternating pivots p0..p5 and five caller-labelled
-subdivisions. The screen checks alternation, continuity, 3-wave labels and
-contracting/expanding endpoint geometry. Barrier/irregular variants, nesting,
+subdivisions. The screen checks alternation, B/D overlap, caller-supplied 3-wave labels and
+convergence/divergence of the time-stamped A-C and B-D boundary lines. Barrier/irregular variants, nesting,
 position and all source-specific exceptions remain for expert review.
 """
 from __future__ import annotations
