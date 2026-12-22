@@ -369,3 +369,7 @@ GitHub Actions run 91 روی commit `76ef0e26aa048eeafe221c55eb80ae4ab88a528f` �
 
 ## ۵۳) اجرای هم‌زمان نهایی اسناد اصلی
 GitHub Actions run 92 روی commit `fba2f75e2d504fc45a6f41e2aef5ed0f9c4b8db5` با نتیجه success کامل شد: Schema، metadata رجیستری، پیوندهای داخلی Markdown و ۹۲ تست واحد موفق شدند.
+
+
+## ۵۴) اجرای CI پس از بازسازی هندسه مثلث
+GitHub Actions run 99 روی commit `b70053060a01bdc988061bf1d61d5def9a6c0bb9` با نتیجه success کامل شد: Schema، metadata رجیستری، پیوندهای داخلی Markdown و **۹۵ تست واحد** موفق شدند. هندسه مثلث اکنون از خطوط زمان‌دار AC و BD محاسبه می‌شود؛ Running و Barrier نیز آزمون‌های مستقل دارند.
