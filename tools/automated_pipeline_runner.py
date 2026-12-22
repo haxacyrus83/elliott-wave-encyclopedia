@@ -44,6 +44,7 @@ def run_market_analysis_job(
     store_dir: Path | None = None,
     backup_dir: Path | None = None,
     job_name: str = "market_analysis",
+    master_root: Path | None = None,
 ) -> dict[str, Any]:
     logger = get_logger("elliott_market_job")
     md_scales = multidegree_thresholds if multidegree_thresholds is not None else [6.0, 2.5]
@@ -78,14 +79,21 @@ def run_market_analysis_job(
         return blocked
 
     norm_bars = snapshot["bars"]
-    structural = run_structural_pipeline({
+    chart = {
         **(metadata or {}),
         "bars": norm_bars,
         "threshold_pct": threshold_pct,
         "school_profiles": schools,
         "auto_multidegree": "CLASSICAL" in schools,
         "multidegree_thresholds": md_scales,
-    })
+    }
+    if master_root is None:
+        structural = run_structural_pipeline(chart)
+    else:
+        from tools.master_agent import Memory, analyze, digest, VERSION
+        memory = Memory(master_root)
+        case_id, case = analyze(chart, memory, digest([VERSION, chart]))
+        structural = memory.get(case["pipeline"], "pipeline")["report"]
     replay = run_causal_replay(
         norm_bars,
         threshold_pct=threshold_pct,
@@ -132,6 +140,9 @@ def run_market_analysis_job(
         "manifest": reproducibility_manifest(ROOT_DIR, data_hash=snapshot["normalized_data_hash"]),
     }
 
+    if master_root is not None:
+        summary["master_case"] = case_id
+        summary["master_decision"] = case["decision"]
     if store is not None:
         store.save_artifact("analysis", f"{job_name}_structural", structural)
         store.save_artifact("replay", f"{job_name}_replay", replay)

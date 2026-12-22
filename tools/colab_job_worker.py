@@ -33,6 +33,7 @@ def execute_job(job: dict[str, Any], repo_root: str | Path, store_dir: str | Pat
             csv_source=source, metadata=metadata,
             threshold_pct=float(payload.get("threshold_pct", 6.0)),
             store_dir=store, backup_dir=drive, job_name=source.stem,
+            master_root=drive / "master" if payload.get("master_agent") is True else None,
         )
     raise ValueError(f"Unsupported job type: {kind}")
 
