@@ -29,6 +29,6 @@ jobs:
         run: python -m pip install --no-build-isolation --no-deps -e .
       - name: Compile infrastructure modules
         run: |
-          python -m py_compile tools/job_queue.py tools/colab_job_worker.py tools/github_job_bridge.py tools/github_result_bridge.py tools/training_pipeline_orchestrator.py
+          python -m py_compile tools/job_queue.py tools/colab_job_worker.py tools/checkpoint_manager.py tools/github_job_bridge.py tools/github_result_bridge.py tools/training_pipeline_orchestrator.py
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
