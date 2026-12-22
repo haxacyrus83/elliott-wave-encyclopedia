@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/mb6226/elliott-wave-encyclopedia/blob/main/rules/elliott_rules.schema.json",
+  "$id": "https://github.com/haxacyrus83/elliott-wave-encyclopedia/blob/main/rules/elliott_rules.schema.json",
   "title": "Elliott Wave Rule Registry",
   "type": "object",
   "required": ["schema_version", "registry_status", "result_enum", "verification_enum", "rules"],
