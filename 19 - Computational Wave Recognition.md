@@ -37,7 +37,7 @@ Coverage، نرخ ابطال، پایداری، calibration، lead time و مق�
 
 
 ## ارزیاب محدود مثلث کلاسیک
-[tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) پنج ضلع A تا E را از شش پیوت متوالی می‌گیرد و تناوب جهت، برچسب‌های ورودی 3-3-3-3-3 و روند انقباض/انبساط دامنه نوسان را غربال می‌کند. ورودی نمونه: `{"pivots":[0,10,2,8,4,6],"subdivisions":["3","3","3","3","3"]}`. اجرا: `python tools/classical_triangle_screen.py < triangle.json`.
+[tools/classical_triangle_screen.py](<tools/classical_triangle_screen.py>) پنج ضلع A تا E را از شش پیوت قیمت و شش timestamp متوالی می‌گیرد. خط AC از انتهای A/C و خط BD از انتهای B/D ساخته می‌شوند؛ فاصله دو خط در زمان‌های B و D برای تشخیص همگرایی/واگرایی سنجیده می‌شود. تناوب جهت، هم‌پوشانی B/D و برچسب‌های ورودی 3-3-3-3-3 نیز بررسی می‌شوند. نمونه: `{"pivots":[0,10,2,8,4,6],"times":[0,1,2,3,4,5],"subdivisions":["3","3","3","3","3"]}`. اجرا: `python tools/classical_triangle_screen.py < triangle.json`.
 این ابزار Barrier Triangle، موقعیت مجاز، زیرساخت واقعی، درجه، خط روند، تکمیل E و thrust پس از مثلث را تایید نمی‌کند. دامنه ثابت یا هندسه نامشخص را UNKNOWN نگه می‌دارد؛ برچسب‌های تقسیم داخلی نیز ورودی‌اند نه خروجی کشف‌شده.
 
 
