@@ -43,6 +43,7 @@
 - [تشخیص‌های محدود NEoWave: QOW 3/5/12/16/24/32/78/98/509/852](<tools/neo_wave_source_diagnostics.py>) — [تست‌ها](<tests/test_neo_wave_source_diagnostics.py>)
 - [اعتبارسنج پیوندهای داخلی Markdown](<tools/validate_internal_links.py>) — [تست‌ها](<tests/test_validate_internal_links.py>)
 - [JSON Schema](<rules/elliott_rules.schema.json>)؛ [رجیستری ۲۱ قاعده](<rules/elliott_rules.v1.json>)؛ [اعتبارسنج Schema](<tools/validate_rule_schema.py>)؛ [اعتبارسنج metadata](<tools/validate_rule_registry.py>)
+- [ماتریس بازبینی منبع و پوشش evaluatorها](<auditor/SOURCE_VERIFICATION_MATRIX.md>)؛ [گزارش ممیزی Step 1](<auditor/ENCYCLOPEDIA_AUDIT_REPORT_FA.md>)؛ [تست یکپارچگی ممیزی](<tests/test_repository_audit_integrity.py>)
 
 ## اعتبارسنجی خودکار
 آخرین اجرای ثبت‌شده GitHub Actions در این شاخه: **run 251 — موفق** (commit `8a0b90e`). اعتبارسنجی JSON Schema، metadata رجیستری، تمام لینک‌های داخلی Markdown و تمام تست‌های واحد موجود موفق شدند. پوشش فعلی شامل ۲۱ قاعده رجیستری و ابزارهای محدود بالا است.
