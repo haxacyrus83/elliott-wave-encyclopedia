@@ -7,7 +7,7 @@
 
 ## Scope (allowed)
 1. Implement or improve deterministic evaluators for registry rules using only source-scoped definitions already recorded in the encyclopedia.
-2. Connect evaluators through `tools/elliott_rule_engine.py`.
+2. Connect evaluators through `tools/elliott_rule_engine.py`, including caller-labelled impulse subwave grammar checks.
 3. Define and validate request/response schemas.
 4. Add positive, negative, boundary and unknown tests for executable predicates.
 5. Preserve source profile, verification status, exceptions, and implementation coverage in every output.
