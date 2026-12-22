@@ -494,6 +494,31 @@
         "boundary": "One correction has incomplete internal subdivisions",
         "unknown": "Internal wave-2/wave-4 data unavailable"
       }
+    },
+    {
+      "rule_id": "NEOWAVE_PATTERN_FAMILY_SIMILARITY_QOW98",
+      "school": "NEOWAVE",
+      "source_profile": "QOW_98_2006-10-25_POST_1990",
+      "rule_class": "SOURCE_SPECIFIC_PATTERN_FAMILY_DIAGNOSTIC",
+      "scope": {
+        "pattern": "CORRECTIVE_FAMILY",
+        "position": "ADJACENT_WAVE_GROUPS"
+      },
+      "predicate": "similarity_of_price_time_complexity_distinguishes_symmetrical_diametric_triangle; when_all_three_dimensions_differ_B_price_ratio_below_61_8_percent_of_A_favors_zigzag_otherwise_flat",
+      "measurement": "Price, elapsed time and complexity are assessed across adjacent segments. QOW98 gives qualitative 'similar'/'vast differences' language without universal numeric tolerance. When all three dimensions differ, compare B/A price ratio to 61.8%.",
+      "exceptions": [
+        "Early family diagnostic only; not structural confirmation.",
+        "Similarity booleans must be explicitly assessed and documented; do not fabricate thresholds.",
+        "NEoWave-specific; not Classical Elliott."
+      ],
+      "verification_status": "PARTIAL",
+      "source_locator": "NEoWave QOW 98, 2006-10-25: https://www.neowave.com/qow/qow-archive-98.asp",
+      "tests": {
+        "positive": "All dimensions similar => Symmetrical; time+complexity similar without price => Diametric; complexity alone similar => Triangle; all differ with B/A<61.8% => Zigzag, otherwise Flat",
+        "negative": "Map an explicitly incompatible similarity combination to a family",
+        "boundary": "B/A price exactly 61.8% under all-different case maps to Flat",
+        "unknown": "Similarity assessment or A/B price spans missing"
+      }
     }
   ]
 }
