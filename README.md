@@ -34,7 +34,7 @@
 - [اعتبارسنجی تجربی و کالیبراسیون احتمال](<75 - Empirical Validation and Probability Calibration.md>)
 
 ## ابزارهای محدود و تست‌ها
-- [ارزیاب چهار قانون هندسی Impulse](<tools/classical_impulse_checks.py>) — [تست‌ها](<tests/test_classical_impulse_checks.py>)
+- [ارزیاب پنج قانون هندسی Impulse](<tools/classical_impulse_checks.py>) — [تست‌ها](<tests/test_classical_impulse_checks.py>)
 - [غربال Zigzag و Flat](<tools/classical_correction_screen.py>) — [تست‌ها](<tests/test_classical_correction_screen.py>)
 - [غربال هندسه مثلث کلاسیک](<tools/classical_triangle_screen.py>) — [تست‌ها](<tests/test_classical_triangle_screen.py>)
 - [گیت یکپارچگی OHLCV](<tools/ohlcv_integrity_gate.py>) — [تست‌ها](<tests/test_ohlcv_integrity_gate.py>)
