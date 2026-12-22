@@ -17,11 +17,11 @@ class TestTriangleScreen(unittest.TestCase):
         self.assertEqual(r["status"],"FAIL")
 
     def test_wrong_subdivision_fails(self):
-        r=screen_triangle({"pivots":[0,10,2,8,4,6],"subdivisions":["3","3","5","3","3"]})
+        r=screen_triangle({"pivots":[0,10,2,8,4,6],"times":[0,1,2,3,4,5],"subdivisions":["3","3","5","3","3"]})
         self.assertEqual(r["status"],"FAIL")
 
     def test_missing_subdivision_unknown(self):
-        r=screen_triangle({"pivots":[0,10,2,8,4,6],"subdivisions":["3","3",None,"3","3"]})
+        r=screen_triangle({"pivots":[0,10,2,8,4,6],"times":[0,1,2,3,4,5],"subdivisions":["3","3",None,"3","3"]})
         self.assertEqual(r["status"],"UNKNOWN")
 
     def test_equal_ranges_not_forced_into_contracting(self):
