@@ -42,8 +42,13 @@ class TestKnowledgeIndex(unittest.TestCase):
     def test_audit_reports_unpinned_and_unimplemented_rules(self):
         audit = audit_knowledge_consistency(ROOT)
         self.assertEqual(audit["total_registry_rules"], 21)
-        self.assertIn("CLASSIC_IMPULSE_W2_ORIGIN", audit["unpinned_source_rules"])
-        self.assertIn("CLASSIC_DIAGONAL_GRAMMAR_EWI", audit["unimplemented_or_untagged_tool_rule_ids"])
+        self.assertNotIn("CLASSIC_IMPULSE_W2_ORIGIN", audit["unpinned_source_rules"])
+        self.assertNotIn("CLASSIC_DIAGONAL_GRAMMAR_EWI", audit["unimplemented_or_untagged_tool_rule_ids"])
+        self.assertNotIn("CLASSIC_IMPULSE_W3_SUBDIVISION", audit["unimplemented_or_untagged_tool_rule_ids"])
+        self.assertNotIn("CLASSIC_IMPULSE_W2_W4_CORRECTIVE_SUBDIVISION", audit["unimplemented_or_untagged_tool_rule_ids"])
+        self.assertNotIn("CLASSIC_ZIGZAG_INTERNAL_STRUCTURE", audit["unimplemented_or_untagged_tool_rule_ids"])
+        self.assertNotIn("CLASSIC_FLAT_INTERNAL_STRUCTURE", audit["unimplemented_or_untagged_tool_rule_ids"])
+        self.assertIn("NEOWAVE_COMPLEXITY_QOW32", audit["unimplemented_or_untagged_tool_rule_ids"])
 
 
 if __name__ == "__main__":
