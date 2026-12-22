@@ -19,15 +19,18 @@ jobs:
       - name: Download public MEGA folder
         env:
           MEGA_FOLDER_URL: https://mega.nz/folder/3zxSzQSC#Xkvn3xbnmjNNrPRTwZykLA
+          MEGA_EMAIL: ${{ secrets.MEGA_EMAIL }}
+          MEGA_PASSWORD: ${{ secrets.MEGA_PASSWORD }}
         run: |
+          test -n "$MEGA_EMAIL" || { echo "::error::Missing GitHub secret MEGA_EMAIL"; exit 1; }
+          test -n "$MEGA_PASSWORD" || { echo "::error::Missing GitHub secret MEGA_PASSWORD"; exit 1; }
           mkdir -p "$RUNNER_TEMP/mega-source"
           python - <<'PY'
           import os
           from mega import Mega
           url = os.environ["MEGA_FOLDER_URL"]
           destination = os.path.join(os.environ["RUNNER_TEMP"], "mega-source")
-          mega = Mega()
-          client = mega.login()
+          client = Mega().login(os.environ["MEGA_EMAIL"], os.environ["MEGA_PASSWORD"])
           client.download_url(url, dest_path=destination)
           PY
 
