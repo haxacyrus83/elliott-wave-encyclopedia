@@ -140,6 +140,10 @@
 `NEOWAVE_QOW509_EARLY_CORRECTION_DIAGNOSIS` یک تشخیص اولیه و مختص NEoWave است: اگر مدت B مساوی یا بیشتر از A باشد، Flat/Zigzag هنوز ممکن‌اند؛ اگر B کوتاه‌تر باشد، Triangle/Diametric/Symmetrical باید بررسی شوند. در Triangleهای انقباضی/انبساطی، A از نظر قیمت به زمان باید شدیدترین شاخه باشد؛ در غیر این صورت Neutral Triangle یا ساختار غیرمثلثی بررسی می‌شود. این predicate ساختار نهایی را اثبات نمی‌کند و به کلاسیک تعمیم نمی‌یابد. منبع: https://www.neowave.com/qow/qow-archive-509.asp .
 
 ## ۶. پیوند رجیستری به ابزارهای غربال
+
+هر Rule در JSON علاوه بر `source_locator` دارای `source_review_status` و `source_review_date` است تا بررسی منبع رسمی EWI از پاسخ مستقیم نویسنده NEoWave تفکیک شود. همچنین `implementation_status` و `implementation_locator` مشخص می‌کنند که آیا غربال‌گر محدودی برای آن وجود دارد یا خیر. این وضعیت‌ها جایگزین `verification_status` نیستند: یک منبع ممکن است بررسی شده باشد، اما پیاده‌سازی همچنان ناقص یا فاقد پوشش تمام استثناها باشد. ماتریس تفصیلی در `auditor/SOURCE_VERIFICATION_MATRIX.md` است.
+
+
 - Impulse: `tools/classical_impulse_checks.py`
 - Zigzag/Flat: `tools/classical_correction_screen.py`
 - Triangle: `tools/classical_triangle_screen.py`
