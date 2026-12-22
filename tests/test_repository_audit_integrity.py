@@ -28,13 +28,16 @@ class TestRepositoryAuditIntegrity(unittest.TestCase):
             self.assertIn(
                 rule.get("source_review_status"),
                 {
-                    "DIRECT_PRIMARY_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
-                    "DIRECT_PRIMARY_SOURCE_REVIEWED_NEOWAVE_QOW",
+                    "DIRECT_OFFICIAL_SOURCE_REVIEWED_EWI_WAVEOPEDIA",
+                    "DIRECT_AUTHOR_SOURCE_REVIEWED_NEOWAVE_QOW",
                 },
                 rule["rule_id"],
             )
             self.assertEqual(rule.get("source_review_date"), "2026-12-22")
             self.assertTrue(rule.get("source_locator"), rule["rule_id"])
+            self.assertIn(rule.get("implementation_status"), {"LIMITED_SCREEN_IMPLEMENTED", "NOT_IMPLEMENTED"})
+            if rule["implementation_status"] == "LIMITED_SCREEN_IMPLEMENTED":
+                self.assertTrue(rule.get("implementation_locator"), rule["rule_id"])
 
     def test_source_matrix_covers_every_rule_id(self):
         registry = json.loads((ROOT / "rules/elliott_rules.v1.json").read_text(encoding="utf-8"))
