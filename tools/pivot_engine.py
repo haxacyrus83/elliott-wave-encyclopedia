@@ -7,18 +7,15 @@ This is a candidate-pivot generator, not an Elliott wave counter.
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 import math
+import sys
 
-
-def _parse_aware_datetime(value: Any) -> datetime | None:
-    if not isinstance(value, str) or not value.strip():
-        return None
-    try:
-        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    return dt if dt.tzinfo is not None else None
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from tools.runtime_logging import parse_aware_datetime as _parse_aware_datetime
 
 
 def _finite(value: Any) -> float | None:

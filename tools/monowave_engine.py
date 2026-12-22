@@ -7,19 +7,21 @@ pattern membership, or theoretical validity.
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 import math
+import sys
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from tools.runtime_logging import parse_aware_datetime as _shared_parse_dt
 
 
 def _parse_aware_datetime(value: Any, field: str) -> datetime:
-    if not isinstance(value, str) or not value.strip():
-        raise ValueError(f"{field} must be non-empty")
-    try:
-        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-    except ValueError:
-        raise ValueError(f"{field} must be a valid ISO-8601 timestamp") from None
-    if dt.tzinfo is None:
-        raise ValueError(f"{field} must be timezone-aware")
+    dt = _shared_parse_dt(value)
+    if dt is None:
+        raise ValueError(f"{field} must be a non-empty timezone-aware ISO-8601 timestamp")
     return dt
 
 

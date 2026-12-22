@@ -26,55 +26,18 @@ from tools.artifact_store import write_json_atomic
 from tools.knowledge_index import get_cached_knowledge_index, search_knowledge, verify_citations
 from tools.recursive_multidegree import validate_recursive_wave_tree
 from tools.rule_engine import evaluate_rule
-from tools.runtime_logging import redact_secrets, reproducibility_manifest
+from tools.llm_provider import (
+    FallbackProviderChain,
+    GeminiAPIProvider,
+    GeminiQuotaGuard,
+    OfflineDeterministicProvider,
+)
+from tools.runtime_logging import canonical_sha256, redact_secrets, reproducibility_manifest
 
 RULE_ID_RE = re.compile(r"\b(?:CLASSIC|NEOWAVE)_[A-Z0-9_]+\b")
 
 
-class GeminiQuotaGuard:
-    """Protects free-tier Gemini API usage with call caps and backoff retries."""
-
-    def __init__(
-        self,
-        max_live_calls: int = 10,
-        min_interval_seconds: float = 0.0,
-        max_retries: int = 2,
-        sleep_fn: Callable[[float], None] = time.sleep,
-    ) -> None:
-        self.max_live_calls = max_live_calls
-        self.min_interval_seconds = min_interval_seconds
-        self.max_retries = max_retries
-        self.sleep_fn = sleep_fn
-        self.live_calls = 0
-        self._last_call_ts = 0.0
-
-    def execute(self, fn: Callable[[], str]) -> str:
-        if self.live_calls >= self.max_live_calls:
-            raise RuntimeError(f"GeminiQuotaGuard: max_live_calls ({self.max_live_calls}) reached")
-        if self.min_interval_seconds > 0 and self._last_call_ts > 0:
-            elapsed = time.monotonic() - self._last_call_ts
-            if elapsed < self.min_interval_seconds:
-                self.sleep_fn(self.min_interval_seconds - elapsed)
-
-        last_exc: Exception | None = None
-        for attempt in range(self.max_retries + 1):
-            try:
-                self.live_calls += 1
-                self._last_call_ts = time.monotonic()
-                return fn()
-            except Exception as exc:
-                last_exc = exc
-                msg = str(exc).lower()
-                is_transient = ("429" in msg) or ("rate" in msg) or ("resource_exhausted" in msg) or ("503" in msg)
-                if not is_transient or attempt >= self.max_retries:
-                    raise
-                self.sleep_fn(float(2 ** attempt))
-        raise RuntimeError(str(last_exc))
-
-
-def _cache_key(payload: dict[str, Any]) -> str:
-    raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha256(raw).hexdigest()
+_cache_key = canonical_sha256
 
 
 def _load_cache(cache_path: Path | None) -> dict[str, Any]:
@@ -105,31 +68,6 @@ def _extract_citations(text: str) -> tuple[list[str], list[str]]:
     paths = sorted(set(pattern.findall(text)))
     rules = sorted(set(RULE_ID_RE.findall(text)))
     return paths, rules
-
-
-def _default_gemini_caller(
-    prompt: str,
-    system_prompt: str,
-    model_name: str,
-    api_key: str,
-    structured_json: bool = False,
-) -> str:
-    from google import genai
-    from google.genai import types
-
-    client = genai.Client(api_key=api_key)
-    cfg_kwargs: dict[str, Any] = {
-        "system_instruction": system_prompt,
-        "temperature": 0.1,
-    }
-    if structured_json:
-        cfg_kwargs["response_mime_type"] = "application/json"
-    response = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config=types.GenerateContentConfig(**cfg_kwargs),
-    )
-    return (response.text or "").strip()
 
 
 def run_hybrid_research_agent(
@@ -232,6 +170,21 @@ def run_hybrid_research_agent(
     answer_text = ""
     guard_error: str | None = None
 
+    def _build_offline_answer() -> str:
+        cited_list = ", ".join(sorted({s["source_path"] for s in compact_sources})) or "NONE"
+        msg = (
+            f"Deterministic & RAG Summary (Offline Mode | School={school or 'CLASSICAL+NEOWAVE'}): "
+            f"Retrieved {len(compact_sources)} grounded source excerpts from [{cited_list}]."
+        )
+        if compact_structural:
+            msg += (
+                f" Structural pipeline status={compact_structural['status']}, "
+                f"active_scenarios={len(compact_structural['active_scenarios'])}, "
+                f"rejected={compact_structural['rejected_count']}."
+            )
+        return msg
+
+    offline_provider = OfflineDeterministicProvider(_build_offline_answer)
     if use_gemini:
         if key in cache:
             answer_text = cache[key]["answer"]
@@ -241,38 +194,26 @@ def run_hybrid_research_agent(
             resolved_key = api_key or os.environ.get("GEMINI_API_KEY")
             if not resolved_key:
                 llm_mode = "GEMINI_SKIPPED_NO_API_KEY"
+                answer_text = offline_provider.generate(prompt_text, system_prompt, structured_json).text
             else:
-                guard = quota_guard or GeminiQuotaGuard()
-                try:
-                    if gemini_caller is not None:
-                        answer_text = guard.execute(
-                            lambda: gemini_caller(prompt_text, system_prompt, model_name, resolved_key)
-                        )
-                    else:
-                        answer_text = guard.execute(
-                            lambda: _default_gemini_caller(
-                                prompt_text, system_prompt, model_name, resolved_key, structured_json=structured_json
-                            )
-                        )
-                    llm_mode = "GEMINI_API_LIVE"
+                chain = FallbackProviderChain(
+                    primary=GeminiAPIProvider(
+                        model_name=model_name,
+                        api_key=resolved_key,
+                        quota_guard=quota_guard or GeminiQuotaGuard(),
+                        caller=gemini_caller,
+                    ),
+                    fallback=offline_provider,
+                )
+                prov_res = chain.generate(prompt_text, system_prompt, structured_json=structured_json)
+                answer_text = prov_res.text
+                llm_mode = prov_res.mode
+                guard_error = prov_res.error
+                if not prov_res.fallback_used:
                     cache[key] = {"model": model_name, "answer": answer_text}
                     _save_cache(cache_path, cache)
-                except Exception as exc:
-                    guard_error = str(exc)
-                    llm_mode = "GEMINI_QUOTA_OR_API_FALLBACK"
-
-    if not answer_text:
-        cited_list = ", ".join(sorted({s["source_path"] for s in compact_sources})) or "NONE"
-        answer_text = (
-            f"Deterministic & RAG Summary (Offline Mode | School={school or 'CLASSICAL+NEOWAVE'}): "
-            f"Retrieved {len(compact_sources)} grounded source excerpts from [{cited_list}]."
-        )
-        if compact_structural:
-            answer_text += (
-                f" Structural pipeline status={compact_structural['status']}, "
-                f"active_scenarios={len(compact_structural['active_scenarios'])}, "
-                f"rejected={compact_structural['rejected_count']}."
-            )
+    else:
+        answer_text = offline_provider.generate(prompt_text, system_prompt, structured_json).text
 
     structured_parsed = None
     structured_schema_valid: bool | None = None

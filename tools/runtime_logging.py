@@ -1,6 +1,7 @@
 """Shared runtime logging, canonical ResultStatus, secret redaction, and manifests."""
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -113,3 +114,25 @@ def reproducibility_manifest(
         "model_name": model_name,
         "extra": redact_secrets(extra or {}),
     }
+
+
+def canonical_sha256(payload: Any) -> str:
+    raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def parse_aware_datetime(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except (ValueError, OverflowError):
+        return None
+    return dt if dt.tzinfo is not None else None
+
+
+def to_utc_iso(value: Any) -> Any:
+    dt = parse_aware_datetime(value)
+    if dt is None:
+        return value
+    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")

@@ -7,9 +7,14 @@ convergence/divergence of the time-stamped A-C and B-D boundary lines. Barrier/i
 position and all source-specific exceptions remain for expert review.
 """
 from __future__ import annotations
-from datetime import datetime
+from pathlib import Path
 import json, math, sys
 from typing import Any
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from tools.runtime_logging import parse_aware_datetime
 
 def num(x: Any) -> float | None:
     if isinstance(x,bool) or x is None: return None
@@ -20,12 +25,8 @@ def num(x: Any) -> float | None:
 def time_val(x: Any) -> float | None:
     n=num(x)
     if n is not None: return n
-    if not isinstance(x,str) or not x.strip(): return None
-    try:
-        dt=datetime.fromisoformat(x.strip().replace("Z","+00:00"))
-    except ValueError:
-        return None
-    return dt.timestamp() if dt.tzinfo is not None else None
+    dt=parse_aware_datetime(x)
+    return dt.timestamp() if dt is not None else None
 
 
 def screen_triangle(data: dict[str,Any]) -> dict[str,Any]:

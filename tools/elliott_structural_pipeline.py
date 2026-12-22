@@ -23,6 +23,7 @@ from tools.classical_correction_screen import screen_classical_correction
 from tools.classical_impulse_checks import evaluate_standard_impulse
 from tools.classical_triangle_screen import screen_triangle
 from tools.data_adapter import normalize_ohlcv_bars
+from tools.multidegree_discovery import discover_multidegree_hierarchy
 from tools.monowave_engine import segment_monowaves
 from tools.ohlcv_integrity_gate import parse_time
 from tools.pivot_engine import directional_change_pivots
@@ -204,6 +205,12 @@ def run_structural_pipeline(data: dict[str, Any]) -> dict[str, Any]:
     multidegree_res: dict[str, Any] | None = None
     if isinstance(data.get("multidegree_groups"), list):
         multidegree_res = validate_recursive_wave_tree(monowaves, data["multidegree_groups"])
+    elif data.get("auto_multidegree") and "CLASSICAL" in schools:
+        multidegree_res = discover_multidegree_hierarchy(
+            norm_bars,
+            thresholds=data.get("multidegree_thresholds"),
+            school="CLASSICAL",
+        )
 
     scenarios: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []

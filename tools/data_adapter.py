@@ -21,6 +21,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from tools.ohlcv_integrity_gate import finite, validate_ohlcv
+from tools.runtime_logging import canonical_sha256, to_utc_iso
 
 DEFAULT_METADATA = {
     "instrument": "UNSPECIFIED",
@@ -37,21 +38,8 @@ DEFAULT_METADATA = {
 }
 
 
-def _to_utc_iso(value: Any) -> Any:
-    if not isinstance(value, str) or not value.strip():
-        return value
-    try:
-        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-    except ValueError:
-        return value
-    if dt.tzinfo is None:
-        return value
-    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
-
-
-def _canonical_sha256(obj: Any) -> str:
-    raw = json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha256(raw).hexdigest()
+_to_utc_iso = to_utc_iso
+_canonical_sha256 = canonical_sha256
 
 
 def normalize_ohlcv_bars(
