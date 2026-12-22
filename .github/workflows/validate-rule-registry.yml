@@ -52,3 +52,11 @@ jobs:
         with:
           name: benchmark-report
           path: benchmark_report.json
+      - name: Run automated ops & dataset bundle check
+        run: python tools/colab_ops_runner.py --root . --store-dir /tmp/ew_ci_artifacts --skip-unittest
+      - name: Upload ops health report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ops-health-report
+          path: /tmp/ew_ci_artifacts/reports/ops_health_report.json

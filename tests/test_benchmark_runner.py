@@ -10,7 +10,9 @@ class TestBenchmarkRunner(unittest.TestCase):
     def test_all_benchmark_cases_pass(self):
         report = run_benchmark_suite(ROOT)
         self.assertTrue(report["all_passed"], msg=report)
-        self.assertGreaterEqual(report["total_cases"], 18)
+        self.assertGreaterEqual(report["total_cases"], 26)
+        self.assertIn("ADVERSARIAL_INDEPENDENCE", report["category_breakdown"])
+        self.assertIn("UNKNOWN_DISCIPLINE", report["category_breakdown"])
 
     def test_exports_84_supervised_eval_examples_from_21_rules(self):
         ds = export_training_examples(ROOT)
