@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transparent geometry checks for four classical standard-Impulse hard rules.
+"""Transparent geometry and caller-labelled grammar checks for classical standard-Impulse rules.
 
 This module does NOT identify pivots, validate subwave grammar, determine degree,
 or prove that a complete five-wave structure is an Impulse. It only checks the
