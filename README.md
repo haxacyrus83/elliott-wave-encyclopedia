@@ -34,6 +34,14 @@
 - [مهندسی داده و Data Quality Gate](<74 - Market Data Engineering and Integrity Protocol.md>)
 - [اعتبارسنجی تجربی و کالیبراسیون احتمال](<75 - Empirical Validation and Probability Calibration.md>)
 
+## Step 2 — Knowledge Engineer و Rule Engine
+- [تعریف Agent تک‌وظیفه‌ای Step 2](<agent/STEP_2_KNOWLEDGE_ENGINEER.md>)
+- [موتور یکپارچه و راهنمای اجرا](<engine/README.md>)؛ [کد Rule Engine](<tools/elliott_rule_engine.py>)
+- [Evaluator مورب کلاسیک](<tools/classical_diagonal_screen.py>)؛ [تست‌ها](<tests/test_classical_diagonal_screen.py>)
+- [قرارداد درخواست](<rules/elliott_engine_request.schema.json>)؛ [قرارداد پاسخ](<rules/elliott_engine_result.schema.json>)
+- [نمونه درخواست اجرایی](<examples/engine_request_neowave_qow12.json>)؛ [اعتبارسنج قرارداد](<tools/validate_engine_contracts.py>)
+- [تست یکپارچه Rule Engine](<tests/test_elliott_rule_engine.py>)
+
 ## ابزارهای محدود و تست‌ها
 - [ارزیاب پنج قانون هندسی Impulse](<tools/classical_impulse_checks.py>) — [تست‌ها](<tests/test_classical_impulse_checks.py>)
 - [غربال Zigzag و Flat](<tools/classical_correction_screen.py>) — [تست‌ها](<tests/test_classical_correction_screen.py>)
@@ -46,9 +54,9 @@
 - [ماتریس بازبینی منبع و پوشش evaluatorها](<auditor/SOURCE_VERIFICATION_MATRIX.md>)؛ [گزارش ممیزی Step 1](<auditor/ENCYCLOPEDIA_AUDIT_REPORT_FA.md>)؛ [تست یکپارچگی ممیزی](<tests/test_repository_audit_integrity.py>)
 
 ## اعتبارسنجی خودکار
-آخرین اجرای ثبت‌شده GitHub Actions در این شاخه: **run 281 — موفق** (commit `0913790`). اعتبارسنجی JSON Schema، metadata رجیستری، تمام لینک‌های داخلی Markdown و **۱۱۰ تست واحد** موفق شدند. پوشش فعلی شامل ۲۱ قاعده رجیستری و ابزارهای محدود بالا است.
+Step 2، CI علاوه بر Schema رجیستری، metadata، لینک‌های داخلی و تست‌های واحد، قراردادهای ورودی/خروجی Rule Engine و اجرای نمونه واقعی را نیز اعتبارسنجی می‌کند. نتیجه CI این شاخه باید پس از پایان اجرای GitHub Actions در همین بخش ثبت شود.
 
-این نتیجه فقط صحت ساختار رجیستری و رفتار تست‌شده ابزارها را نشان می‌دهد؛ به معنی ممیزی کامل تمام قواعد نظری، تایید تمام منابع کتابی، یا اثبات قدرت پیش‌بینی و سودآوری نظریه نیست. وضعیت هر قاعده در رجیستری و فصل 68 حفظ می‌شود. در نبود منبع، داده یا ترتیب زمانی کافی، Agent باید UNKNOWN بدهد.
+این نتیجه فقط صحت ساختار رجیستری، قراردادها و رفتار تست‌شده evaluatorها را نشان می‌دهد؛ به معنی ممیزی کامل تمام قواعد نظری، تأیید تمام منابع کتابی، تشخیص خودکار نمودار یا اثبات قدرت پیش‌بینی و سودآوری نظریه نیست. وضعیت هر قاعده در رجیستری و فصل 68 حفظ می‌شود. در نبود منبع، داده یا ترتیب زمانی کافی، Agent باید UNKNOWN بدهد.
 
 ## منابع
 [کتابشناسی و منابع اولیه کلاسیک و NEoWave](<28 - References and Bibliography.md>)؛ [دفتر ثبت منبع و وضعیت ممیزی](<54 - Source Register and Curriculum Addendum.md>).
