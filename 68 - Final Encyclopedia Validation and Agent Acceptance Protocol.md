@@ -357,3 +357,7 @@ GitHub Actions run 73 روی commit `a14b0e4cdb00cbeff278015c81b170395d6005d5` �
 
 ## ۵۰) گیت B در حال تشکیل برای QOW509
 ابزار QOW509 اکنون وضعیت B را COMPLETE/IN_PROGRESS/UNSPECIFIED ثبت می‌کند. در حالت IN_PROGRESS، خروجی صریحاً provisional است؛ این تغییر مانع تبدیل مدت جاری موج B به ابطال نهایی ساختار ناتمام می‌شود.
+
+
+## ۵۱) اجرای CI پس از provisional شدن QOW509
+GitHub Actions run 89 روی commit `c0947f7aad8fb2cf85491c599707947b4332f131` با نتیجه success کامل شد: Schema، metadata رجیستری، پیوندهای داخلی Markdown و **۹۲ تست واحد** موفق شدند. آزمون جدید وضعیت B در حال تشکیل را برای QOW509 به صورت IN_PROGRESS و provisional ثبت می‌کند.
