@@ -18,7 +18,7 @@ jobs:
 
       - name: Install MEGA downloader and rclone
         run: |
-          python -m pip install --upgrade mega.py
+          python -m pip install --upgrade Mega.pyFork==2.2.1
           curl https://rclone.org/install.sh | sudo bash
 
       - name: Download public MEGA folder
