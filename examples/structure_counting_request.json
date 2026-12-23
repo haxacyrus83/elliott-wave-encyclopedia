@@ -1,0 +1,144 @@
+{
+  "symbol": "DEMO",
+  "timeframe": "M1",
+  "left_bars": 2,
+  "right_bars": 2,
+  "bars": [
+    {
+      "timestamp": 0,
+      "open": 10,
+      "high": 10.5,
+      "low": 9.5,
+      "close": 10,
+      "volume": 1
+    },
+    {
+      "timestamp": 1,
+      "open": 11,
+      "high": 11.5,
+      "low": 10.5,
+      "close": 11,
+      "volume": 1
+    },
+    {
+      "timestamp": 2,
+      "open": 13,
+      "high": 13.5,
+      "low": 12.5,
+      "close": 13,
+      "volume": 1
+    },
+    {
+      "timestamp": 3,
+      "open": 11,
+      "high": 11.5,
+      "low": 10.5,
+      "close": 11,
+      "volume": 1
+    },
+    {
+      "timestamp": 4,
+      "open": 9,
+      "high": 9.5,
+      "low": 8.5,
+      "close": 9,
+      "volume": 1
+    },
+    {
+      "timestamp": 5,
+      "open": 10,
+      "high": 10.5,
+      "low": 9.5,
+      "close": 10,
+      "volume": 1
+    },
+    {
+      "timestamp": 6,
+      "open": 14,
+      "high": 14.5,
+      "low": 13.5,
+      "close": 14,
+      "volume": 1
+    },
+    {
+      "timestamp": 7,
+      "open": 12,
+      "high": 12.5,
+      "low": 11.5,
+      "close": 12,
+      "volume": 1
+    },
+    {
+      "timestamp": 8,
+      "open": 8,
+      "high": 8.5,
+      "low": 7.5,
+      "close": 8,
+      "volume": 1
+    },
+    {
+      "timestamp": 9,
+      "open": 9,
+      "high": 9.5,
+      "low": 8.5,
+      "close": 9,
+      "volume": 1
+    },
+    {
+      "timestamp": 10,
+      "open": 15,
+      "high": 15.5,
+      "low": 14.5,
+      "close": 15,
+      "volume": 1
+    },
+    {
+      "timestamp": 11,
+      "open": 12,
+      "high": 12.5,
+      "low": 11.5,
+      "close": 12,
+      "volume": 1
+    },
+    {
+      "timestamp": 12,
+      "open": 7,
+      "high": 7.5,
+      "low": 6.5,
+      "close": 7,
+      "volume": 1
+    },
+    {
+      "timestamp": 13,
+      "open": 9,
+      "high": 9.5,
+      "low": 8.5,
+      "close": 9,
+      "volume": 1
+    },
+    {
+      "timestamp": 14,
+      "open": 16,
+      "high": 16.5,
+      "low": 15.5,
+      "close": 16,
+      "volume": 1
+    },
+    {
+      "timestamp": 15,
+      "open": 13,
+      "high": 13.5,
+      "low": 12.5,
+      "close": 13,
+      "volume": 1
+    },
+    {
+      "timestamp": 16,
+      "open": 6,
+      "high": 6.5,
+      "low": 5.5,
+      "close": 6,
+      "volume": 1
+    }
+  ]
+}
