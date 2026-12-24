@@ -55,7 +55,8 @@ def fetch(key: str, delay: float):
     meta = {}
     try:
         req=urllib.request.Request(BASE+key, headers={"Accept":"application/octet-stream","User-Agent":"HistoricalTickArchive/1.0"})
-        with OPENER.open(req,timeout=25) as resp:
+        print(f"REQUEST {started} | {key} | timeout 90s",flush=True)
+        with OPENER.open(req,timeout=90) as resp:
             status=resp.status
             raw=resp.read(MAX_BODY+1)
             elapsed=time.monotonic()-last_request
@@ -80,7 +81,7 @@ def fetch(key: str, delay: float):
     except Halt:
         raise
     except (OSError,ValueError,lzma.LZMAError) as ex:
-        raise Halt(f"Request failed after {time.monotonic()-last_request:.3f}s: {type(ex).__name__}. Pausing; no automatic retry.") from None
+        raise Halt(f"{key}: request failed after {time.monotonic()-last_request:.3f}s: {type(ex).__name__}. Pausing; no automatic retry.") from None
 
 def rc(*args, capture=False):
     p=subprocess.run(["rclone",*args,"--retries","2","--low-level-retries","2","--contimeout","15s","--timeout","60s"],
