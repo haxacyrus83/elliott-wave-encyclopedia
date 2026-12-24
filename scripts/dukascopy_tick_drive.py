@@ -11,9 +11,9 @@ MIN_DELAY = 10.0
 MAX_BODY = 20 * 1024**2
 MAX_RAW = 100 * 1024**2
 TOTAL_SECONDS = 5 * 3600
-DEFAULT_START = "2025-12-24"
+DEFAULT_START = "2025-12-01"
 DEFAULT_END = "2026-12-23"
-DEFAULT_REMOTE = "gdrive:DukascopyTickData/2025-12-24_to_2026-12-23"
+DEFAULT_REMOTE = None
 
 class Halt(Exception): pass
 
@@ -130,9 +130,9 @@ def config_load(args):
     start=dt.date.fromisoformat(cfg.get("start_date",args.start_date))
     end=dt.date.fromisoformat(cfg.get("end_date",args.end_date))
     delay=float(cfg.get("delay_seconds",args.delay_seconds))
-    dest=cfg.get("drive_path",args.drive_path)
-    if start>end or (end-start).days>366 or end>=dt.datetime.now(dt.timezone.utc).date():
-        raise ValueError("Choose <=367 complete UTC days; end date is inclusive.")
+    dest=cfg.get("drive_path",args.drive_path) or f"gdrive:DukascopyTickData/{start.isoformat()}_to_{end.isoformat()}"
+    if start>end or (end-start).days>399 or end>=dt.datetime.now(dt.timezone.utc).date():
+        raise ValueError("Choose <=400 complete UTC days; end date is inclusive.")
     if not 10<=delay<=600:raise ValueError("delay_seconds must be 10–600.")
     if not re.fullmatch(r"gdrive:[A-Za-z0-9_/-]+",dest) or ".." in dest:
         raise ValueError("Use a private gdrive: folder; other remotes are not supported.")
