@@ -1,0 +1,105 @@
+name: Dukascopy tick archive to Google Drive
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_provider_ready:
+        description: "Confirm Dukascopy normal access is restored (no 429/503)"
+        type: boolean
+        default: false
+      start_date:
+        description: "UTC first day (YYYY-MM-DD, inclusive)"
+        type: string
+        default: "2025-12-24"
+      end_date:
+        description: "UTC last complete day (inclusive)"
+        type: string
+        default: "2026-12-23"
+      delay_seconds:
+        description: "Minimum spacing, 10–600 seconds"
+        type: string
+        default: "10"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dukascopy-tick-drive-single
+  cancel-in-progress: false
+
+jobs:
+  download:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout isolated downloader branch
+        uses: actions/checkout@v4
+        with:
+          ref: dukascopy-tick-drive
+          persist-credentials: false
+
+      - name: Validate explicit launch request
+        id: request
+        env:
+          EVENT: ${{ github.event_name }}
+          CONFIRM: ${{ inputs.confirm_provider_ready }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ "$CONFIRM" = "true" ]; then echo "mode=download" >> "$GITHUB_OUTPUT"; else echo "mode=validate" >> "$GITHUB_OUTPUT"; fi
+          else
+            python - <<'PY'
+          import json, os
+          d = json.load(open("config/dukascopy-run.json"))
+          if d.get("validation_only") is True:
+              mode = "validate"
+          elif d.get("confirmed_provider_ready") is True:
+              mode = "download"
+          else:
+              raise SystemExit("Set validation_only=true or explicitly confirm normal provider access.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"mode={mode}\n")
+          PY
+          fi
+
+      - name: Install rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rclone
+
+      - name: Restore private Drive configuration
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RCLONE_CONFIG_B64" ]; then
+            echo "Missing Actions secret: RCLONE_CONFIG_B64"
+            exit 1
+          fi
+          umask 077
+          export RCLONE_CONFIG="$RUNNER_TEMP/dukascopy-rclone.conf"
+          printf '%s\n' "RCLONE_CONFIG=$RCLONE_CONFIG" >> "$GITHUB_ENV"
+          printf '%s' "$RCLONE_CONFIG_B64" | base64 --decode > "$RCLONE_CONFIG"
+          rclone listremotes | grep -Fxq 'gdrive:' || { echo "Missing gdrive remote."; exit 1; }
+
+      - name: Validate Drive only (no Dukascopy requests)
+        if: steps.request.outputs.mode == 'validate'
+        run: |
+          set -euo pipefail
+          rclone lsd gdrive: --max-depth 1 > /dev/null
+          echo "Drive authentication verified. No Dukascopy requests sent."
+
+      - name: Download verified daily archives and checkpoint to Drive
+        if: steps.request.outputs.mode == 'download'
+        env:
+          EVENT: ${{ github.event_name }}
+          START: ${{ inputs.start_date }}
+          END: ${{ inputs.end_date }}
+          DELAY: ${{ inputs.delay_seconds }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            python -u scripts/dukascopy_tick_drive.py --confirm-provider-ready --start-date "$START" --end-date "$END" --delay-seconds "$DELAY"
+          else
+            python -u scripts/dukascopy_tick_drive.py --config config/dukascopy-run.json
+          fi
