@@ -1,0 +1,84 @@
+name: Dukascopy tick archive to Google Drive
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_provider_ready:
+        description: "Confirm Dukascopy normal access is restored (no 429/503)"
+        type: boolean
+        default: false
+      start_date:
+        description: "UTC first day (YYYY-MM-DD, inclusive)"
+        default: "2025-12-24"
+      end_date:
+        description: "UTC last complete day (inclusive)"
+        default: "2026-12-23"
+      delay_seconds:
+        description: "Minimum spacing, 10–600 seconds"
+        default: "10"
+  push:
+    branches: [dukascopy-tick-drive]
+    paths: ["config/dukascopy-run.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dukascopy-tick-drive-single
+  cancel-in-progress: false
+
+jobs:
+  download:
+    if: github.ref == 'refs/heads/dukascopy-tick-drive'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      RCLONE_CONFIG: ${{ runner.temp }}/dukascopy-rclone.conf
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate explicit launch request
+        env:
+          EVENT: ${{ github.event_name }}
+          CONFIRM: ${{ inputs.confirm_provider_ready }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            test "$CONFIRM" = "true" || { echo "Confirm provider is available before launch."; exit 1; }
+          else
+            python -c 'import json; d=json.load(open("config/dukascopy-run.json")); assert d.get("confirmed_provider_ready") is True, "Confirm provider access first"'
+          fi
+
+      - name: Install rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rclone
+
+      - name: Restore private Drive configuration
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RCLONE_CONFIG_B64" ]; then
+            echo "Missing Actions secret: RCLONE_CONFIG_B64"
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$RCLONE_CONFIG_B64" | base64 --decode > "$RCLONE_CONFIG"
+          rclone listremotes | grep -Fxq 'gdrive:' || { echo "Missing gdrive remote."; exit 1; }
+
+      - name: Download verified daily archives and checkpoint to Drive
+        env:
+          EVENT: ${{ github.event_name }}
+          START: ${{ inputs.start_date }}
+          END: ${{ inputs.end_date }}
+          DELAY: ${{ inputs.delay_seconds }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            python -u scripts/dukascopy_tick_drive.py --confirm-provider-ready --start-date "$START" --end-date "$END" --delay-seconds "$DELAY"
+          else
+            python -u scripts/dukascopy_tick_drive.py --config config/dukascopy-run.json
+          fi
