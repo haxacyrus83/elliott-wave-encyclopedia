@@ -2,12 +2,12 @@
 """Resumable public Dukascopy archive -> private Google Drive, one request at a time."""
 from __future__ import annotations
 import argparse, csv, datetime as dt, hashlib, io, json, lzma, os, pathlib, re
-import subprocess, sys, tempfile, time, urllib.error, urllib.request, zipfile
+import subprocess, sys, tempfile, time, urllib.error, urllib.request, zipfile, http.client
 
 HOST = "datafeed.dukascopy.com"
 BASE = f"https://{HOST}/datafeed/"
 SYMBOLS = ("EURUSD","XAUUSD","BTCUSD","DOLLARIDXUSD","LIGHTCMDUSD","BRENTCMDUSD","USA30IDXUSD")
-MIN_DELAY = 10.0
+MIN_DELAY = 5.0
 MAX_BODY = 20 * 1024**2
 MAX_RAW = 100 * 1024**2
 TOTAL_SECONDS = 5 * 3600
@@ -24,6 +24,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 OPENER = urllib.request.build_opener(NoRedirect())
 last_request = 0.0
+last_completed = None
 
 def day_keys(day: dt.date):
     for hour in range(24):
@@ -44,8 +45,9 @@ def validate(data: bytes):
     return len(raw)//20
 
 def fetch(key: str, delay: float):
-    global last_request
-    time.sleep(max(0, last_request + delay - time.monotonic()))
+    global last_request, last_completed
+    if last_completed is not None:
+        time.sleep(max(0, last_completed + delay - time.monotonic()))
     last_request = time.monotonic()
     started = dt.datetime.now(dt.timezone.utc).isoformat()
     raw = b""
@@ -55,13 +57,16 @@ def fetch(key: str, delay: float):
     meta = {}
     try:
         req=urllib.request.Request(BASE+key, headers={"Accept":"application/octet-stream","User-Agent":"HistoricalTickArchive/1.0"})
-        print(f"REQUEST {started} | {key} | timeout 90s",flush=True)
+        print(f"REQUEST {started} | {key} | one in flight | timeout 90s | post-response delay {delay:g}s",flush=True)
         with OPENER.open(req,timeout=90) as resp:
             status=resp.status
             raw=resp.read(MAX_BODY+1)
             elapsed=time.monotonic()-last_request
             if len(raw)>MAX_BODY:
                 raise ValueError("Oversized response")
+            declared=resp.headers.get("Content-Length")
+            if declared is not None and len(raw)!=int(declared):
+                raise ValueError("Incomplete HTTP body")
             if status != 200: raise Halt(f"HTTP {status}")
             ticks=validate(raw)
             note="validated" if ticks else "empty response / zero ticks"
@@ -72,16 +77,19 @@ def fetch(key: str, delay: float):
     except urllib.error.HTTPError as ex:
         status=ex.code
         elapsed=time.monotonic()-last_request
+        retry_after=ex.headers.get("Retry-After")
+        ex.close()
         if status==404:
             return b"",{"status":"missing","http":404,"bytes":0,"ticks":0,
                 "request_utc":started,"elapsed_s":round(elapsed,3),
                 "note":"HTTP 404; not proof of market closure"}
-        retry_after=ex.headers.get("Retry-After")
         raise Halt(f"HTTP {status} after {elapsed:.3f}s; Retry-After={retry_after or 'not supplied'}. Pausing; no automatic retry.") from None
     except Halt:
         raise
-    except (OSError,ValueError,lzma.LZMAError) as ex:
+    except (OSError,ValueError,lzma.LZMAError,http.client.HTTPException) as ex:
         raise Halt(f"{key}: request failed after {time.monotonic()-last_request:.3f}s: {type(ex).__name__}. Pausing; no automatic retry.") from None
+    finally:
+        last_completed = time.monotonic()
 
 def rc(*args, capture=False):
     p=subprocess.run(["rclone",*args,"--retries","2","--low-level-retries","2","--contimeout","15s","--timeout","60s"],
@@ -134,7 +142,7 @@ def config_load(args):
     dest=cfg.get("drive_path",args.drive_path) or f"gdrive:DukascopyTickData/{start.isoformat()}_to_{end.isoformat()}"
     if start>end or (end-start).days>399 or end>=dt.datetime.now(dt.timezone.utc).date():
         raise ValueError("Choose <=400 complete UTC days; end date is inclusive.")
-    if not 10<=delay<=600:raise ValueError("delay_seconds must be 10–600.")
+    if not MIN_DELAY<=delay<=600:raise ValueError("delay_seconds must be 5–600.")
     if not re.fullmatch(r"gdrive:[A-Za-z0-9_/-]+",dest) or ".." in dest:
         raise ValueError("Use a private gdrive: folder; other remotes are not supported.")
     return start,end,delay,dest.rstrip("/")
@@ -197,7 +205,7 @@ def main():
     p.add_argument("--config")
     p.add_argument("--start-date",default=DEFAULT_START)
     p.add_argument("--end-date",default=DEFAULT_END)
-    p.add_argument("--delay-seconds",type=float,default=10)
+    p.add_argument("--delay-seconds",type=float,default=MIN_DELAY)
     p.add_argument("--drive-path",default=DEFAULT_REMOTE)
     p.add_argument("--confirm-provider-ready",action="store_true")
     args=p.parse_args()
