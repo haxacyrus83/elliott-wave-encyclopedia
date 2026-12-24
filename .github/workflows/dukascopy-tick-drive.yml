@@ -15,9 +15,9 @@ on:
         type: string
         default: "2026-12-23"
       delay_seconds:
-        description: "Minimum spacing, 10–600 seconds"
+        description: "Wait after full response, 5–600 seconds (one request at a time)"
         type: string
-        default: "10"
+        default: "5"
   push:
     branches: [dukascopy-tick-drive]
     paths: ["config/dukascopy-run.json"]
